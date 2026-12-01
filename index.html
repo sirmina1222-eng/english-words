@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>YUNU' STUDY ROOM(v.18) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.19) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v19 (2026-12-01): 영어 시험 탭 콤보 강화 — (1) 배틀 아레나 중앙(HP 아래)에 3칸 콤보 게이지 추가, 정답마다 1칸(1→2→3) 차오르고 오답이면 0칸으로 초기화. (2) 정답마다 아레나 중앙에 영어 단어 COMBO + 횟수('1 COMBO!', '2 COMBO!', '3 COMBO!'…)가 네온 글로우·충격파 링·스파크·확대/타격 흔들림과 함께 뜨고, 3의 배수 콤보는 크기·색·파편이 더 강한 필살기 버전으로 터진다. (3) 3콤보마다 일반 공격 대신 현재 영웅 고유 필살기 발동 — 스파이더맨 웹 토네이도 포박(3갈래 굵은 거미줄 + 거대 그물) / 아이언맨 풀파워 유니빔(충전 링 → 굵은 빔 + 폭발) / 슈퍼키티 초고속 클로 슬래시(3연속 참격 + 발도장) / PJ 마스크 문빔·날개 회오리(달빛 빔 + 회전 회오리) / 헐크 대지 강타(점프 → 대지 스매시 + 균열 + 바위 파편 2연타). 악당은 hit-strong 강타 피격·화면 흔들림(quake-big)·색 플래시, 필살기 전용 효과음(playFinisherSfx). 콤보는 3콤보 뒤에도 4·5·6…으로 이어지고 3의 배수마다 필살기. 중복 증가 방지 — 이미 채점·판정된 문제 재클릭/저장으로는 콤보가 오르지 않음. window.__vocabApp.version = 'v19'. -->
+<!-- v19b (2026-12-01): 사용자 요청 — 시험 탭 잠금 해제 조건 변경. v18k에서는 연습 탭 단어를 다 채우기만 하면(또는 이전 시험이 남아 있으면) 상단 「시험」 탭이 저절로 열렸는데, 이제는 연습을 모두 마친 뒤 연습 탭 아래 「🚀 단어 시험」 버튼을 눌러야 상단 「시험」 탭이 열린다. 연습이 끝나기 전에는 단어 시험 버튼과 시험 탭 모두 잠금, 연습이 끝나면 단어 시험 버튼만 활성화되고 시험 탭은 잠금 유지(누르면 「연습 마무리 후 아래 「단어 시험」 버튼을 눌러 주세요」 안내). 단어 시험 버튼을 누른 학습 사이클에서만 잠금 해제되며(state.cycle.examUnlocked + 그때의 단어 목록 서명 examUnlockedFor), 복습 초기화(resetCycle)나 단어가 바뀌어 새 학습 사이클이 시작되면 다시 잠긴다. 랜덤 시험·새 문제·복습 다시 시험처럼 시험이 새로 시작되는 경로에서도 함께 열린다. -->
 <!-- v18k (2026-12-01): 순차 학습 사이클 — 영어 학습지에 들어오면 입력만 열려 있고, (1) 단어 4개 이상 → 연습, (2) 연습 탭 모든 단어에 4선 노트 필기 1획 이상 또는 🔊 발음 듣기 → 단어 시험·시험 탭, (3) 시험 10문제 전부 저장/정답·오답 → 단어 정리·정리 탭, (4) 정리 탭 모든 단어에 한 줄 노트 필기·단어/대화 듣기·녹음 → 복습 탭·단어 복습 버튼, (5) 복습 탭 틀린 단어 모두 필기/듣기 → 하단 초기화 버튼 해금. 완료 전 클릭은 이동 대신 남은 일 안내 토스트. 앞 단계로 돌아가기는 자유. 입력 탭 초기화는 단어·진행 상태를 모두 리셋(학습 기록·예전 단어는 유지). 복습 탭 하단은 다시 시험(왼쪽) + 초기화(오른쪽)로 재배치, 초기화를 누르면 단어를 비우고 입력 탭으로. -->
 <!-- v18j (2026-12-01): 홈 달력을 2주 높이(스크롤 컨테이너)로 두고, 가장 오래된 학습 기록의 주(최소 12주 전)부터 이번 달 말/다음 주까지 모든 주를 렌더. 홈 진입 시 전주+이번주(맨 아래 2줄)로 자동 스크롤, 위로 올리면 과거 날짜·도장·과목 배지가 그대로 보임. 오른쪽 위 'M월 D일 (요일)' 배지를 버튼으로 만들어 누르면 오늘 2줄 위치로 부드럽게 복귀하고, 스크롤 위치에 따라 제목 옆 'YYYY년 M월' 라벨이 바뀜. -->
 <!-- v18i (2026-12-01): 첫 화면 영어 과목 카드 심플화 — 책 아이콘(📘) 대신 알파벳 아이콘(🔤), 카드에는 '영어'만 남기고 '단어 학습 · 연습 · 시험 · 복습'·'학습지 열기 →(N개 단어)' 문구 삭제. -->
@@ -2155,6 +2157,260 @@
     #homeBtn .hlb{display:none}
     #homeBtn .hic{font-size:18px;line-height:1}
   }
+
+  /* =====================================================================
+     v19 · 콤보 게이지 (3칸) · 아레나 COMBO 임팩트 · 영웅별 필살기 연출
+     ===================================================================== */
+
+  /* ---------- (1) 3칸 콤보 게이지 — 아레나 중앙, HP 아래 ---------- */
+  .combogauge{
+    position:relative;z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    margin:0 auto 1px;padding:0;
+    transform-origin:50% 60%;
+  }
+  .combogauge .cg-word{
+    font-size:8.5px;font-weight:900;letter-spacing:.16em;line-height:1;
+    color:#c7d2fe;text-shadow:0 1px 2px #000,0 0 6px rgba(99,102,241,.8);opacity:.9;
+  }
+  .combogauge .cg-cells{display:flex;gap:3px}
+  .combogauge .cg-cell{
+    display:block;width:20px;height:9px;border-radius:3px;
+    background:linear-gradient(180deg,#141926 0%,#0b1020 58%,#05070d 100%);
+    box-shadow:inset 0 2px 3px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.55);
+    transition:background .16s ease-out,box-shadow .16s ease-out,transform .16s ease-out;
+  }
+  .combogauge .cg-cell.on{
+    background:linear-gradient(180deg,#fffbe6 0%,#fde047 38%,#f97316 100%);
+    box-shadow:0 0 10px rgba(250,204,21,.95),0 0 20px rgba(249,115,22,.55),
+               inset 0 1px 0 rgba(255,255,255,.95);
+    transform:scaleY(1.12);
+  }
+  .combogauge.full .cg-cell.on{animation:cgPulse .62s ease-in-out infinite alternate}
+  @keyframes cgPulse{
+    0%{box-shadow:0 0 10px rgba(250,204,21,.9),0 0 18px rgba(249,115,22,.5),inset 0 1px 0 rgba(255,255,255,.95)}
+    100%{box-shadow:0 0 20px rgba(255,255,255,1),0 0 34px rgba(249,115,22,.9),inset 0 1px 0 #fff}
+  }
+  .combogauge.ult .cg-cell.on{
+    background:linear-gradient(180deg,#ffffff 0%,#fde047 30%,#f43f5e 100%);
+    box-shadow:0 0 18px #fff,0 0 34px #fbbf24,0 0 52px rgba(244,63,94,.8);
+    transform:scaleY(1.3) scaleX(1.06);
+  }
+  .combogauge.pop{animation:cgPop .34s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes cgPop{0%{transform:scale(1)}42%{transform:scale(1.22)}100%{transform:scale(1)}}
+
+  /* ---------- (2) 아레나 중앙 COMBO 임팩트 ---------- */
+  .combofx{
+    position:absolute;left:50%;top:50%;z-index:12;pointer-events:none;
+    transform:translate(-50%,-4px) scale(.35);opacity:0;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    white-space:nowrap;text-align:center;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.75));
+  }
+  .battle.combo-fx .timerwrap,
+  .battle.combo-fx .battle-status,
+  .battle.combo-fx .web-track{opacity:.14;transition:opacity .14s ease}
+  .combofx .cf-main{display:flex;align-items:baseline;gap:5px;line-height:1}
+  .combofx .cf-n{
+    font-size:44px;font-weight:900;font-style:italic;letter-spacing:-2px;color:#ffffff;
+    -webkit-text-stroke:1.7px rgba(3,7,18,.72);
+    text-shadow:0 0 8px #fff,0 0 18px #fde047,0 0 34px #f59e0b,
+                0 2px 4px rgba(0,0,0,.95),0 -2px 4px rgba(0,0,0,.85);
+  }
+  .combofx .cf-w{
+    font-size:23px;font-weight:900;font-style:italic;letter-spacing:2px;color:#fde68a;
+    -webkit-text-stroke:1.1px rgba(3,7,18,.62);
+    text-shadow:0 0 8px #f59e0b,0 0 20px rgba(244,63,94,.9),
+                0 2px 4px rgba(0,0,0,.95),0 -2px 4px rgba(0,0,0,.85);
+  }
+  .combofx .cf-sub{
+    display:none;margin-top:3px;
+    font-size:11.5px;font-weight:900;letter-spacing:-.2px;color:#fff;
+    background:linear-gradient(135deg,#f97316 0%,#e11d48 100%);
+    border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 10px;
+    box-shadow:0 0 16px rgba(249,115,22,.85),0 2px 6px rgba(0,0,0,.45);
+  }
+  .combofx.ult .cf-sub{display:inline-block}
+  .combofx.ult .cf-n{
+    font-size:54px;
+    text-shadow:0 0 10px #fff,0 0 22px #fde047,0 0 44px #fb923c,0 5px 5px rgba(0,0,0,.85);
+  }
+  .combofx.ult .cf-w{
+    font-size:27px;letter-spacing:3px;color:#fff8d6;
+    text-shadow:0 0 10px #f97316,0 0 26px #e11d48,0 2px 4px rgba(0,0,0,.85);
+  }
+  .combofx.show{animation:cfImpact .92s cubic-bezier(.16,1.1,.3,1) both}
+  .combofx.show.ult{animation:cfImpactUlt 1.5s cubic-bezier(.16,1.1,.3,1) both}
+  @keyframes cfImpact{
+    0%{opacity:0;transform:translate(-50%,-4px) scale(.28) rotate(-14deg)}
+    16%{opacity:1;transform:translate(-50%,-4px) scale(1.44) rotate(5deg)}
+    30%{transform:translate(-50%,-4px) scale(.92) rotate(-3deg)}
+    44%{transform:translate(-50%,-4px) scale(1.08) rotate(0deg)}
+    68%{opacity:1;transform:translate(-50%,-4px) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-14px) scale(1.24)}
+  }
+  @keyframes cfImpactUlt{
+    0%{opacity:0;transform:translate(-50%,-4px) scale(.2) rotate(-22deg) skewX(-14deg)}
+    12%{opacity:1;transform:translate(-50%,-4px) scale(1.7) rotate(7deg) skewX(8deg)}
+    22%{transform:translate(-50%,-4px) scale(1.1) rotate(-5deg) skewX(-4deg)}
+    32%{transform:translate(-50%,-4px) scale(1.42) rotate(3deg) skewX(3deg)}
+    46%{transform:translate(-50%,-4px) scale(1.28) rotate(0deg) skewX(0)}
+    58%{transform:translate(-50%,-4px) scale(1.34) rotate(0deg)}
+    80%{opacity:1;transform:translate(-50%,-4px) scale(1.22)}
+    100%{opacity:0;transform:translate(-50%,-16px) scale(1.6)}
+  }
+  .fin-star{
+    position:absolute;z-index:8;pointer-events:none;font-size:16px;line-height:1;
+    filter:drop-shadow(0 0 8px rgba(253,224,71,.95));
+  }
+
+  /* ---------- (3) 필살기 빔·슬래시·회오리 ---------- */
+  .fx-beam{
+    fill:none;stroke-linecap:round;path-length:1;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(255,255,255,.55));
+  }
+  .fx-slash-line{
+    fill:none;stroke-linecap:round;
+    filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,255,255,.7));
+  }
+  .fx-vortex ellipse{
+    fill:none;
+    filter:drop-shadow(0 0 8px rgba(147,197,253,.95));
+  }
+  .web-net.big{stroke-width:3.2;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #38bdf8)}
+
+  /* ---------- (4) 영웅별 필살기 모션 ---------- */
+  .fighter .hero-body{transform-box:fill-box;transform-origin:50% 92%}
+  .t-spidey .spidey.finisher svg{animation:finSpidey .95s cubic-bezier(.2,1.25,.3,1) both}
+  .t-spidey .spidey.finisher .sp-arm-r{animation:finSpideyArm .95s cubic-bezier(.2,1.4,.4,1) both}
+  .t-spidey .spidey.finisher .sp-arm-l{animation:finSpideyArmL .95s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes finSpidey{
+    0%{transform:translate(0,0) rotate(0deg) scale(1)}
+    16%{transform:translate(-7px,-7px) rotate(-7deg) scale(1.06)}
+    38%{transform:translate(17px,-11px) rotate(9deg) scale(1.18)}
+    62%{transform:translate(10px,2px) rotate(-4deg) scale(1.1)}
+    100%{transform:translate(0,0) rotate(0deg) scale(1)}
+  }
+  @keyframes finSpideyArm{
+    0%{transform:rotate(0deg)}
+    18%{transform:rotate(40deg) translateX(-4px)}
+    40%{transform:rotate(-78deg) translateX(12px)}
+    68%{transform:rotate(-34deg) translateX(5px)}
+    100%{transform:rotate(0deg)}
+  }
+  @keyframes finSpideyArmL{
+    0%{transform:rotate(0deg)}
+    40%{transform:rotate(58deg) translateX(-8px)}
+    100%{transform:rotate(0deg)}
+  }
+
+  .t-iron .spidey.finisher svg{animation:finIron .98s ease both}
+  .t-iron .spidey.finisher .hero-arm{animation:finIronArm .98s cubic-bezier(.2,1.3,.35,1) both}
+  @keyframes finIron{
+    0%{transform:translate(0,0) scale(1)}
+    18%{transform:translate(-5px,2px) scale(.95)}
+    38%{transform:translate(8px,-3px) scale(1.16)}
+    62%{transform:translate(5px,0) scale(1.08)}
+    100%{transform:translate(0,0) scale(1)}
+  }
+  @keyframes finIronArm{
+    0%{transform:rotate(0deg)}
+    26%{transform:rotate(34deg) translateX(-6px)}
+    42%{transform:rotate(-56deg) translateX(10px)}
+    74%{transform:rotate(-40deg) translateX(6px)}
+    100%{transform:rotate(0deg)}
+  }
+
+  .t-kitty .spidey.finisher .kitten{animation:kittyFin .92s cubic-bezier(.2,1.45,.4,1) both}
+  .t-kitty .spidey.finisher .k0{animation-delay:0s}
+  .t-kitty .spidey.finisher .k1{animation-delay:.06s}
+  .t-kitty .spidey.finisher .k2{animation-delay:.12s}
+  .t-kitty .spidey.finisher .k3{animation-delay:.18s}
+  .t-kitty .spidey.finisher .k4{animation-delay:.24s}
+  @keyframes kittyFin{
+    0%{transform:translate(0,0) scale(1) rotate(0deg)}
+    32%{transform:translate(-9px,-18px) scale(1.2) rotate(-12deg)}
+    58%{transform:translate(30px,-7px) scale(1.12) rotate(10deg)}
+    78%{transform:translate(16px,0) scale(1.04) rotate(-4deg)}
+    100%{transform:translate(0,0) scale(1) rotate(0deg)}
+  }
+
+  .t-pj .spidey.finisher .pj{animation:pjFin .96s cubic-bezier(.2,1.4,.4,1) both}
+  .t-pj .spidey.finisher .p0{animation-delay:0s}
+  .t-pj .spidey.finisher .p1{animation-delay:.07s}
+  .t-pj .spidey.finisher .p2{animation-delay:.14s}
+  @keyframes pjFin{
+    0%{transform:translate(0,0) scale(1) rotate(0deg)}
+    30%{transform:translate(-7px,-20px) scale(1.2) rotate(-8deg)}
+    56%{transform:translate(26px,-9px) scale(1.12) rotate(8deg)}
+    80%{transform:translate(14px,-2px) scale(1.05) rotate(-3deg)}
+    100%{transform:translate(0,0) scale(1) rotate(0deg)}
+  }
+
+  .t-hulk .spidey.finisher svg{animation:hulkFin .98s cubic-bezier(.2,.95,.3,1) both}
+  .t-hulk .spidey.finisher .hero-arm{animation:hulkFinPunch .98s cubic-bezier(.3,1,.4,1) both}
+  @keyframes hulkFin{
+    0%{transform:translateY(0) scale(1) rotate(0deg)}
+    22%{transform:translateY(-40px) scale(1.1) rotate(-9deg)}
+    46%{transform:translateY(-45px) scale(1.16) rotate(0deg)}
+    68%{transform:translateY(9px) scale(.9) rotate(6deg)}
+    82%{transform:translateY(2px) scale(.98) rotate(2deg)}
+    100%{transform:translateY(0) scale(1) rotate(0deg)}
+  }
+  @keyframes hulkFinPunch{
+    0%{transform:rotate(0deg)}
+    42%{transform:rotate(-82deg) translateY(-10px)}
+    70%{transform:rotate(44deg) translateY(12px)}
+    100%{transform:rotate(0deg)}
+  }
+
+  /* ---------- (5) 악당 강타 피격 · 화면 흔들림 · 색 플래시 ---------- */
+  .villain.hit-strong svg{animation:bossHitStrong 1.05s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes bossHitStrong{
+    0%{transform:translate(0,0) rotate(0deg) scale(1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+    9%{transform:translate(24px,-8px) rotate(15deg) scale(.9);filter:drop-shadow(0 0 22px #fff) brightness(2.3) saturate(1.5)}
+    24%{transform:translate(-18px,5px) rotate(-11deg) scale(1.05);filter:drop-shadow(0 0 18px #fde047) brightness(1.8)}
+    42%{transform:translate(14px,-4px) rotate(9deg) scale(.97);filter:drop-shadow(0 0 16px #f87171) brightness(1.45)}
+    62%{transform:translate(-9px,3px) rotate(-5deg) scale(1.02)}
+    80%{transform:translate(4px,-1px) rotate(2deg)}
+    100%{transform:translate(0,0) rotate(0deg) scale(1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+  }
+  .battle.quake-big{animation:battleQuakeBig .66s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes battleQuakeBig{
+    0%{transform:translate3d(0,0,0) rotate(0deg)}
+    10%{transform:translate3d(-13px,7px,0) rotate(-.9deg)}
+    24%{transform:translate3d(14px,-9px,0) rotate(1deg)}
+    38%{transform:translate3d(-11px,6px,0) rotate(-.7deg)}
+    54%{transform:translate3d(9px,-5px,0) rotate(.55deg)}
+    72%{transform:translate3d(-6px,3px,0) rotate(-.3deg)}
+    100%{transform:translate3d(0,0,0) rotate(0deg)}
+  }
+  .battle.flash-ult::after{
+    content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:18px;
+    background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.98),rgba(253,224,71,.62) 28%,rgba(249,115,22,.34) 54%,rgba(249,115,22,0) 76%);
+    animation:battleFlashFx .56s ease-out forwards;
+  }
+  .battle.flash-pink::after{
+    content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:18px;
+    background:radial-gradient(circle at 74% 46%,rgba(255,255,255,.95),rgba(249,168,212,.6) 32%,rgba(244,114,182,0) 68%);
+    animation:battleFlashFx .46s ease-out forwards;
+  }
+  .fx-pop.ult{
+    color:#fff;background:linear-gradient(135deg,#f97316,#e11d48);border-color:#fde047;
+    box-shadow:0 0 0 3px rgba(253,224,71,.55),0 10px 26px rgba(225,29,72,.42);
+    font-size:16.5px;
+  }
+
+  @media (max-width:560px){
+    .combogauge .cg-cell{width:15px;height:8px}
+    .combogauge .cg-word{font-size:7.5px;letter-spacing:.1em}
+    .combofx{top:50%;max-width:96%}
+    .combofx .cf-n{font-size:34px}
+    .combofx .cf-w{font-size:18px;letter-spacing:1.4px}
+    .combofx.ult .cf-n{font-size:44px}
+    .combofx.ult .cf-w{font-size:22px;letter-spacing:2px}
+    .combofx .cf-sub{font-size:9.5px;padding:2px 7px;max-width:92vw;white-space:normal;line-height:1.25;letter-spacing:-.4px}
+  }
 </style>
 </head>
 <body>
@@ -2163,7 +2419,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.18)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.19)</span></h1>
         <p>학습 → 연습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -2418,6 +2674,11 @@
         </div>
 
         <div class="battle-mid">
+        <div class="combogauge" id="comboGauge" role="img" aria-label="콤보 게이지 0 / 3"
+             title="정답을 맞히면 1칸씩 차오르고, 3칸이 차면 영웅 필살기가 발동해요!">
+          <span class="cg-word">COMBO</span>
+          <span class="cg-cells"><i class="cg-cell" data-k="1"></i><i class="cg-cell" data-k="2"></i><i class="cg-cell" data-k="3"></i></span>
+        </div>
           <div class="timerwrap">
             <div class="stopwatch" id="stopwatch" title="시험이 길어질수록 스파이더맨 HP가 30초마다 1%씩 줄어듭니다">
               <span class="ico">⏱</span><b id="swTime">00:00</b>
@@ -2560,6 +2821,10 @@
         </div>
         </div><!-- /.battle-stage -->
         <svg class="fx-layer" id="fxLayer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="combofx" id="comboFx" aria-hidden="true">
+          <span class="cf-main"><b class="cf-n" id="comboFxNum">1</b><b class="cf-w">COMBO</b></span>
+          <span class="cf-sub" id="comboFxSub">필살기</span>
+        </div>
       </div>
       <div class="qlist" id="qlist"></div>
       <div class="submitbar">
@@ -4196,7 +4461,10 @@ async function startRandomHistoryExam(){
   } finally {
     skipSetSave = false;
   }
-  if(state.exam) toast('예전 단어 ' + picked.length + '개로 랜덤 시험을 시작했어요!', 'good');
+  if(state.exam){
+    setExamUnlocked(true);     /* v19b: 랜덤 시험도 시험이 시작된 것이므로 시험 탭 열기 */
+    toast('예전 단어 ' + picked.length + '개로 랜덤 시험을 시작했어요!', 'good');
+  }
 }
 
 function useWordSet(set){
@@ -4901,14 +5169,34 @@ function cycleGates(){
   const wrong = wrongWords();
   const review = cycleProgress('review', wrong);
   const reviewReady = !examExists ? false : (wrong.length === 0 ? true : review.left === 0);
+  const examUnlocked = examIsUnlocked();
   return {
     words: words.length,
     practice: practice, practiceReady: practiceReady,
-    examExists: examExists, examReady: examReady,
+    examExists: examExists, examReady: examReady, examUnlocked: examUnlocked,
     summary: summary, summaryReady: summaryReady,
     wrongCount: wrong.length, review: review, reviewReady: reviewReady
   };
 }
+/* v19b · 시험 탭 잠금 해제 — 「🚀 단어 시험」을 누른 그 학습 사이클에서만 열린다 */
+function wordsSignature(){
+  return practiceWords().map(function(w){ return String(w.en).toLowerCase() + '|' + String(w.ko); })
+    .sort().join('~');
+}
+function examIsUnlocked(){
+  const c = cycleData();
+  if(!c.examUnlocked) return false;
+  return c.examUnlockedFor === wordsSignature();   /* 단어가 바뀌면 새 사이클 → 다시 잠금 */
+}
+function setExamUnlocked(on){
+  const c = cycleData();
+  c.examUnlocked = !!on;
+  c.examUnlockedFor = on ? wordsSignature() : '';
+  saveState();
+  refreshTabs();
+  return !!c.examUnlocked;
+}
+
 function tabGate(t){
   const g = cycleGates();
   if(t === 'input') return { ok: true };
@@ -4917,9 +5205,13 @@ function tabGate(t){
     return { ok: true };
   }
   if(t === 'exam'){
-    if(g.examExists || g.practiceReady) return { ok: true };   /* 연습을 모두 마치면 시험 탭도 열린다 */
-    return { ok: false, msg: '연습 탭에서 모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 「단어 시험」이 열려요.' +
-      (g.practice.left ? ' (남은 단어 ' + g.practice.left + '개)' : '') };
+    /* v19b: 연습을 다 마친 뒤에도 연습 탭의 「🚀 단어 시험」 버튼을 눌러야 시험 탭이 열린다 */
+    if(g.examUnlocked) return { ok: true };
+    if(!g.practiceReady){
+      return { ok: false, msg: '연습 탭에서 모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 「단어 시험」이 열려요.' +
+        (g.practice.left ? ' (남은 단어 ' + g.practice.left + '개)' : '') };
+    }
+    return { ok: false, msg: '연습 마무리 후 아래 「🚀 단어 시험」 버튼을 눌러 주세요. 버튼을 누르면 시험 탭이 열려요!' };
   }
   if(t === 'summary'){
     if(!g.examExists) return { ok: false, msg: '먼저 시험을 봐 주세요.' };
@@ -4944,7 +5236,9 @@ function updateCycleHints(g){
   if(pl) pl.innerHTML = g.words < MIN_WORDS
     ? '단어를 <b>' + MIN_WORDS + '개 이상</b> 입력하면 연습이 열려요. (지금 ' + g.words + '개)'
     : (g.practiceReady
-      ? '✅ 모든 단어 연습 완료! <b>단어 시험</b>과 <b>시험</b> 탭이 열렸어요.'
+      ? (g.examUnlocked
+        ? '✅ 모든 단어 연습 완료! <b>시험</b> 탭이 열렸어요.'
+        : '✅ 모든 단어 연습 완료! 아래 <b>🚀 단어 시험</b> 버튼을 누르면 <b>시험</b> 탭이 열려요.')
       : '연습한 단어 <b>' + g.practice.done + ' / ' + g.practice.total + '</b> · 남은 <b>' + g.practice.left + '개</b> 단어를 4선 노트에 써 보거나 🔊 발음을 들어 보세요.');
   const sl = $('#cycleSummaryLine');
   if(sl) sl.innerHTML = g.summaryReady
@@ -4969,7 +5263,7 @@ function paintCycleDoneMarks(){
 function resetCycle(showToast){
   state.words = Array.from({ length: 5 }, function(){ return { en:'', ko:'' }; });
   state.exam = null;
-  state.cycle = { practice:{}, summary:{}, review:{} };
+  state.cycle = { practice:{}, summary:{}, review:{}, examUnlocked:false, examUnlockedFor:'' };
   try{ clearRecordings(); }catch(e){}
   renderRows();
   renderExam();
@@ -5701,7 +5995,7 @@ function renderPracticeRecordPages(rec){
   const words = (rec.words || []);
   const perPage = Math.max(1, Math.floor((H - M * 2 - HDR) / BLOCK));
   const totalPages = Math.max(1, Math.ceil(words.length / perPage));
-  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v18';
+  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v19';
   const pages = [];
   for(let p = 0; p < totalPages; p++){
     const cv = document.createElement('canvas');
@@ -7852,6 +8146,7 @@ let bgmEnabled = true;
 
 function updateComboPill(){
   const pill = $('#comboPill');
+  updateComboGauge();          /* v19: 3칸 콤보 게이지도 같은 값으로 갱신 */
   if(!pill) return;
   if(examCombo >= 2){
     pill.textContent = '🔥 ' + examCombo + '연속!';
@@ -7871,11 +8166,9 @@ function triggerCorrectFx(i, combo){
     card.classList.add('just-correct');
 
     const pop = document.createElement('div');
-    pop.className = 'fx-pop' + (combo >= 2 ? ' combo' : '');
-    if(combo >= 5) pop.textContent = 'PERFECT x' + combo + '! ⚡';
-    else if(combo >= 3) pop.textContent = 'COMBO x' + combo + '! 🔥';
-    else if(combo === 2) pop.textContent = '2연속 정답! ✨';
-    else pop.textContent = '+100점! 👏';
+    const isUltPop = (combo % COMBO_MAX === 0);
+    pop.className = 'fx-pop' + (combo >= 2 ? ' combo' : '') + (isUltPop ? ' ult' : '');
+    pop.textContent = combo + ' COMBO!' + (isUltPop ? ' ⚡' : (combo >= 2 ? ' 🔥' : ' ✨'));
     card.appendChild(pop);
     setTimeout(function(){ pop.remove(); }, 1100);
 
@@ -7896,14 +8189,26 @@ function triggerCorrectFx(i, combo){
     card.appendChild(burst);
     setTimeout(function(){ burst.remove(); }, 800);
   }
-  updateComboPill();
+  const ult = (combo % COMBO_MAX === 0);
+  updateComboPill();                       /* 연속 배지 + 3칸 게이지(1·2·3) */
   updateBattle(true);
   GameAudio.playWebSfx();
   GameAudio.playCorrectSfx(combo);
-  fireHeroAttack();
-  sayBubble('spidey', pickPhrase(SPIDEY_CHEER, 'cheer'), 2200);
-  sayBubble('goblin', pickPhrase(GOBLIN_HIT, 'ghit'), 2200);
-  if((state.hero || 'spidey') === 'spidey') setTimeout(function(){ showFaceZoom('spidey'); }, 150);
+  showComboFx(combo, ult);                /* 아레나 중앙 COMBO! 임팩트 */
+  if(ult){
+    /* v19: 3의 배수 콤보 → 일반 공격 대신 영웅 고유 필살기 */
+    comboGaugeUlt();
+    comboGaugeSettle(1150);
+    fireFinisher();
+    sayBubble('spidey', pickPhrase(SPIDEY_CHEER, 'cheer'), 2400);
+    sayBubble('goblin', pickPhrase(GOBLIN_HIT, 'ghit'), 2400);
+    if((state.hero || 'spidey') === 'spidey') setTimeout(function(){ showFaceZoom('spidey'); }, 300);
+  } else {
+    fireHeroAttack();
+    sayBubble('spidey', pickPhrase(SPIDEY_CHEER, 'cheer'), 2200);
+    sayBubble('goblin', pickPhrase(GOBLIN_HIT, 'ghit'), 2200);
+    if((state.hero || 'spidey') === 'spidey') setTimeout(function(){ showFaceZoom('spidey'); }, 150);
+  }
 }
 
 function triggerWrongFx(i){
@@ -8019,12 +8324,12 @@ function fxQuake(cls){
   b.classList.remove(k); void b.offsetWidth; b.classList.add(k);
   setTimeout(function(){ b.classList.remove(k); }, 420);
 }
-function fxFlash(cls){
+function fxFlash(cls, ms){
   const b = battleEl();
   if(!b) return;
   const k = cls || 'flash';
   b.classList.remove(k); void b.offsetWidth; b.classList.add(k);
-  setTimeout(function(){ b.classList.remove(k); }, 420);
+  setTimeout(function(){ b.classList.remove(k); }, ms || 420);
 }
 function fxDebris(x, y, colors, count, spread){
   const layer = battleEl();
@@ -8265,6 +8570,517 @@ function showFaceZoom(who){
     root.classList.remove('on');
     root.setAttribute('aria-hidden', 'true');
   }, 1080);
+}
+
+/* =========================================================
+   8.8 v19 · 3칸 콤보 게이지 · 아레나 COMBO 임팩트 · 영웅별 필살기
+   ========================================================= */
+const COMBO_MAX = 3;
+let comboFxTimer = null;
+
+const FINISHER_INFO = {
+  spidey: { label: '웹 토네이도 포박',   shout: 'THWIP!! WEB TORNADO! 🕸️', color: '#38bdf8' },
+  iron:   { label: '풀파워 유니빔',       shout: 'UNIBEAM!! FULL POWER! ⚡', color: '#67e8f9' },
+  kitty:  { label: '초고속 클로 슬래시', shout: 'SUPER CLAW SLASH! 🐾',    color: '#f9a8d4' },
+  pj:     { label: '문빔 · 날개 회오리', shout: 'MOON BEAM VORTEX! 🌙',    color: '#93c5fd' },
+  hulk:   { label: '헐크 대지 강타',     shout: 'HULK SMAAAASH!! 💥',      color: '#bef264' }
+};
+function finisherInfo(){ return FINISHER_INFO[state.hero || 'spidey'] || FINISHER_INFO.spidey; }
+
+/* ---------- (1) 콤보 게이지: 1·2·3칸 (3의 배수 콤보에서 가득 찬 뒤 비워진다) ---------- */
+function comboLitFor(combo){
+  const n = Math.max(0, combo | 0);
+  return n === 0 ? 0 : ((n - 1) % COMBO_MAX) + 1;
+}
+function paintComboGauge(lit, bump){
+  const g = $('#comboGauge');
+  if(!g) return;
+  const n = Math.max(0, Math.min(COMBO_MAX, lit | 0));
+  const cells = g.querySelectorAll('.cg-cell');
+  for(let i = 0; i < cells.length; i++) cells[i].classList.toggle('on', i < n);
+  g.classList.toggle('full', n >= COMBO_MAX);
+  if(n < COMBO_MAX) g.classList.remove('ult');
+  g.dataset.lit = String(n);
+  g.setAttribute('aria-label', '콤보 게이지 ' + n + ' / ' + COMBO_MAX);
+  if(bump){
+    g.classList.remove('pop');
+    void g.offsetWidth;
+    g.classList.add('pop');
+  }
+}
+function updateComboGauge(){ paintComboGauge(comboLitFor(examCombo), true); }
+function comboGaugeUlt(){
+  const g = $('#comboGauge');
+  if(!g) return;
+  paintComboGauge(COMBO_MAX, false);
+  g.classList.add('full', 'ult');
+}
+function comboGaugeSettle(ms){
+  setTimeout(function(){
+    const g = $('#comboGauge');
+    if(g) g.classList.remove('ult');
+    paintComboGauge(0, false);
+  }, ms || 1050);
+}
+
+/* ---------- (2) 아레나 중앙 COMBO 이펙트 ---------- */
+function comboFxAnchor(){
+  const st = $('#battleStage');
+  if(!st) return { x: 0, y: 0 };
+  const br = st.getBoundingClientRect();
+  const v = figureRect('#villainBox');
+  const h = figureRect('#spideyBox');
+  let y = br.height * 0.34;
+  if(v && h) y = Math.min(h.y, v.y) + Math.max(20, (h.h + v.h) * 0.17);
+  return { x: br.width / 2, y: y };
+}
+function showComboFx(n, ult){
+  const box = $('#comboFx');
+  if(!box) return;
+  const num = $('#comboFxNum');
+  const sub = $('#comboFxSub');
+  if(num) num.textContent = String(n);
+  if(sub) sub.textContent = ult ? ('필살기 · ' + finisherInfo().label) : '';
+  box.classList.remove('show', 'ult', 'n1', 'n2', 'n3');
+  void box.offsetWidth;
+  box.classList.add('show', 'n' + ((n % COMBO_MAX) || COMBO_MAX));
+  if(ult) box.classList.add('ult');
+  const battle = battleEl();
+  if(battle) battle.classList.add('combo-fx');
+  clearTimeout(comboFxTimer);
+  comboFxTimer = setTimeout(function(){
+    box.classList.remove('show', 'ult');
+    const b2 = battleEl();
+    if(b2) b2.classList.remove('combo-fx');
+  }, ult ? 1520 : 960);
+
+  const a = comboFxAnchor();
+  fxRing(a.x, a.y, '#ffffff', ult ? 58 : 34);
+  fxRing(a.x, a.y, ult ? '#fde047' : '#7dd3fc', ult ? 94 : 58);
+  if(ult){
+    fxRing(a.x, a.y, '#f472b6', 128);
+    fxDebris(a.x, a.y, ['#fde047', '#f97316', '#f472b6', '#38bdf8', '#ffffff'], 24, 98);
+    fxFlash('flash-ult', 620);
+    fxQuake('quake-big');
+  } else {
+    fxDebris(a.x, a.y, ['#ffffff', '#7dd3fc', '#fde047'], 10, 50);
+    fxQuake('quake');
+  }
+}
+
+/* ---------- (3) 필살기 공용 연출 도구 ---------- */
+function finShout(txt){
+  const tw = $('#thwipTxt');
+  if(!tw) return;
+  tw.textContent = txt;
+  tw.classList.remove('fire');
+  void tw.offsetWidth;
+  tw.classList.add('fire');
+}
+function fxBeam(from, to, color, width, bend, ms){
+  const svg = fxLayer();
+  if(!svg || !from || !to) return null;
+  const mx = (from.x + to.x) / 2;
+  const my = (from.y + to.y) / 2 - (bend || 0);
+  const p = document.createElementNS(NS_SVG, 'path');
+  p.setAttribute('d', 'M' + Math.round(from.x) + ' ' + Math.round(from.y) + ' Q' + Math.round(mx) + ' ' + Math.round(my) + ' ' + Math.round(to.x) + ' ' + Math.round(to.y));
+  p.setAttribute('stroke', color || '#ffffff');
+  p.setAttribute('stroke-width', String(width || 8));
+  p.setAttribute('class', 'fx-beam');
+  p.setAttribute('pathLength', '1');
+  p.style.strokeDasharray = '1';
+  p.style.strokeDashoffset = '1';
+  svg.appendChild(p);
+  const dur = ms || 640;
+  if(p.animate){
+    p.animate([
+      { strokeDashoffset: 1, opacity: 1 },
+      { strokeDashoffset: 0, opacity: 1, offset: 0.42 },
+      { strokeDashoffset: 0, opacity: 0 }
+    ], { duration: dur, easing: 'ease-out', fill: 'both' }).onfinish = function(){ p.remove(); };
+  } else {
+    p.style.strokeDashoffset = '0';
+    setTimeout(function(){ p.remove(); }, dur);
+  }
+  return p;
+}
+function finStars(x, y, n, chars){
+  const layer = battleEl();
+  if(!layer) return;
+  const list = chars || ['⭐', '💫', '✨'];
+  const count = n || 6;
+  for(let k = 0; k < count; k++){
+    const el = document.createElement('div');
+    el.className = 'fin-star';
+    el.textContent = list[k % list.length];
+    el.style.left = Math.round(x + (Math.random() - 0.5) * 56) + 'px';
+    el.style.top = Math.round(y - 8 + (Math.random() - 0.5) * 26) + 'px';
+    layer.appendChild(el);
+    const dx = Math.round((Math.random() - 0.5) * 62);
+    const dy = -Math.round(32 + Math.random() * 48);
+    if(el.animate){
+      el.animate([
+        { transform: 'translate(0,0) scale(.4) rotate(0deg)', opacity: 0 },
+        { transform: 'translate(' + Math.round(dx * 0.4) + 'px,' + Math.round(dy * 0.5) + 'px) scale(1.15) rotate(' + Math.round(Math.random() * 140 - 70) + 'deg)', opacity: 1, offset: 0.35 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.6) rotate(' + Math.round(Math.random() * 280 - 140) + 'deg)', opacity: 0 }
+      ], { duration: 760 + Math.random() * 340, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' }).onfinish = function(){ el.remove(); };
+    } else {
+      setTimeout(function(){ el.remove(); }, 980);
+    }
+  }
+}
+
+/* ---------- (4) 영웅 5종 고유 필살기 ---------- */
+function finisherSpidey(){
+  const from = spideyHandPoint(), to = goblinBodyPoint();
+  if(!from || !to) return;
+  [0, 1, 2].forEach(function(k){
+    setTimeout(function(){
+      const t = { x: to.x, y: to.y + (k - 1) * 26 };
+      const soft = fxBeam(from, t, '#e0f2fe', 24, 12 + k * 8, 680);
+      if(soft) soft.style.opacity = '0.3';
+      fxBeam(from, t, k === 1 ? '#ffffff' : '#bae6fd', k === 1 ? 10 : 7, 6 + k * 5, 680);
+      fxStreaks(from, t, '#bae6fd');
+    }, 90 * k);
+  });
+  setTimeout(function(){
+    const svg = fxLayer();
+    if(!svg) return;
+    const net = document.createElementNS(NS_SVG, 'g');
+    net.setAttribute('class', 'web-net big');
+    const R = 70;
+    for(let ring = 1; ring <= 4; ring++){
+      const c = document.createElementNS(NS_SVG, 'circle');
+      c.setAttribute('cx', to.x);
+      c.setAttribute('cy', to.y);
+      c.setAttribute('r', R * ring / 4);
+      net.appendChild(c);
+    }
+    for(let k = 0; k < 12; k++){
+      const a = Math.PI * 2 * k / 12;
+      const ln = document.createElementNS(NS_SVG, 'line');
+      ln.setAttribute('x1', to.x);
+      ln.setAttribute('y1', to.y);
+      ln.setAttribute('x2', to.x + Math.cos(a) * R);
+      ln.setAttribute('y2', to.y + Math.sin(a) * R);
+      net.appendChild(ln);
+      const a2 = Math.PI * 2 * (k + 0.5) / 12;
+      const chord = document.createElementNS(NS_SVG, 'line');
+      chord.setAttribute('x1', to.x + Math.cos(a) * R * 0.62);
+      chord.setAttribute('y1', to.y + Math.sin(a) * R * 0.62);
+      chord.setAttribute('x2', to.x + Math.cos(a2) * R * 0.62);
+      chord.setAttribute('y2', to.y + Math.sin(a2) * R * 0.62);
+      net.appendChild(chord);
+    }
+    net.style.transformOrigin = to.x + 'px ' + to.y + 'px';
+    svg.appendChild(net);
+    if(net.animate){
+      net.animate([
+        { opacity: 0, transform: 'scale(.2) rotate(-40deg)' },
+        { opacity: 1, transform: 'scale(1.05) rotate(0deg)', offset: 0.3 },
+        { opacity: 0.95, transform: 'scale(1.1) rotate(9deg)', offset: 0.72 },
+        { opacity: 0, transform: 'scale(1.2) rotate(18deg)' }
+      ], { duration: 1120, easing: 'ease-out', fill: 'both' }).onfinish = function(){ net.remove(); };
+    } else {
+      setTimeout(function(){ net.remove(); }, 1120);
+    }
+    fxFlash('flash-blue', 560);
+    fxQuake('quake-big');
+    fxRing(to.x, to.y, '#ffffff', 64);
+    fxRing(to.x, to.y, '#38bdf8', 98);
+    fxRing(to.x, to.y, '#a78bfa', 130);
+    fxDebris(to.x, to.y, ['#ffffff', '#e0f2fe', '#bae6fd', '#38bdf8', '#a78bfa'], 26, 98);
+    const vBox = $('#villainBox');
+    if(vBox){
+      vBox.classList.remove('wrapped');
+      void vBox.offsetWidth;
+      vBox.classList.add('wrapped');
+      setTimeout(function(){ vBox.classList.remove('wrapped'); }, 1120);
+    }
+  }, 380);
+}
+
+function finisherIron(){
+  const f = figureRect('#spideyBox');
+  const from = f ? { x: f.x + f.w * 0.56, y: f.y + f.h * 0.42 } : null;
+  const to = goblinBodyPoint();
+  if(!from || !to) return;
+  [0, 1, 2].forEach(function(k){
+    setTimeout(function(){ fxRing(from.x, from.y, '#a5f3fc', 14 + k * 9); }, 70 * k);
+  });
+  setTimeout(function(){
+    const soft = fxBeam(from, to, '#22d3ee', 38, 0, 700);
+    if(soft) soft.style.opacity = '0.35';
+    fxBeam(from, to, '#67e8f9', 18, 0, 700);
+    const core = fxBeam(from, to, '#ffffff', 7, 0, 700);
+    if(core) core.style.filter = 'drop-shadow(0 0 10px #fff) drop-shadow(0 0 26px #67e8f9)';
+    fxFlash('flash-blue', 520);
+    fxQuake('quake-big');
+    setTimeout(function(){
+      fxRing(to.x, to.y, '#ffffff', 48);
+      fxRing(to.x, to.y, '#67e8f9', 84);
+      fxRing(to.x, to.y, '#fde047', 118);
+      fxDebris(to.x, to.y, ['#ffffff', '#a5f3fc', '#67e8f9', '#fde047', '#fbbf24'], 30, 106);
+      boomAt(to.x, to.y, ['#ffffff', '#a5f3fc', '#67e8f9', '#fde047', '#fbbf24']);
+      const vBox = $('#villainBox');
+      if(vBox){
+        vBox.classList.remove('wrapped');
+        void vBox.offsetWidth;
+        vBox.classList.add('wrapped');
+        setTimeout(function(){ vBox.classList.remove('wrapped'); }, 1000);
+      }
+    }, 210);
+  }, 300);
+}
+
+function finisherKitty(){
+  const to = goblinBodyPoint();
+  if(!to) return;
+  const cols = ['#f9a8d4', '#fde047', '#7dd3fc'];
+  for(let k = 0; k < 3; k++){
+    (function(k){
+      setTimeout(function(){
+        const svg = fxLayer();
+        if(!svg) return;
+        const g = document.createElementNS(NS_SVG, 'g');
+        /* 나란한 3줄 = 발톱 자국 */
+        const ang = -58 * Math.PI / 180;
+        const off = (k - 1) * 17;
+        const cx = to.x + Math.cos(ang + Math.PI / 2) * off;
+        const cy = to.y + Math.sin(ang + Math.PI / 2) * off;
+        const L = 100;
+        const p1 = document.createElementNS(NS_SVG, 'path');
+        p1.setAttribute('d', 'M' + Math.round(cx - Math.cos(ang) * L) + ' ' + Math.round(cy - Math.sin(ang) * L) + ' L' + Math.round(cx + Math.cos(ang) * L) + ' ' + Math.round(cy + Math.sin(ang) * L));
+        p1.setAttribute('stroke', cols[k]);
+        p1.setAttribute('stroke-width', '15');
+        p1.setAttribute('class', 'fx-slash-line');
+        p1.setAttribute('pathLength', '1');
+        p1.style.strokeDasharray = '1';
+        p1.style.strokeDashoffset = '1';
+        const p2 = p1.cloneNode(false);
+        p2.setAttribute('stroke', '#ffffff');
+        p2.setAttribute('stroke-width', '6');
+        p2.style.strokeDashoffset = '1';
+        g.appendChild(p1);
+        g.appendChild(p2);
+        svg.appendChild(g);
+        [p1, p2].forEach(function(p){
+          if(p.animate){
+            p.animate([
+              { strokeDashoffset: 1, opacity: 1 },
+              { strokeDashoffset: 0, opacity: 1, offset: 0.4 },
+              { strokeDashoffset: 0, opacity: 0 }
+            ], { duration: 460, easing: 'ease-out', fill: 'both' });
+          } else {
+            p.style.strokeDashoffset = '0';
+          }
+        });
+        setTimeout(function(){ g.remove(); }, 500);
+        fxDebris(cx, cy, [cols[k], '#ffffff'], 10, 64);
+        fxRing(cx, cy, cols[k], 30 + k * 14);
+      }, 155 * k);
+    })(k);
+  }
+  setTimeout(function(){
+    /* 마무리 X 참격 — 굵고 밝게 */
+    const svg = fxLayer();
+    if(svg){
+      const g = document.createElementNS(NS_SVG, 'g');
+      [45, -45].forEach(function(deg, k){
+        const a = deg * Math.PI / 180;
+        const L2 = 104;
+        const ln = document.createElementNS(NS_SVG, 'line');
+        ln.setAttribute('x1', Math.round(to.x - Math.cos(a) * L2));
+        ln.setAttribute('y1', Math.round(to.y - Math.sin(a) * L2));
+        ln.setAttribute('x2', Math.round(to.x + Math.cos(a) * L2));
+        ln.setAttribute('y2', Math.round(to.y + Math.sin(a) * L2));
+        ln.setAttribute('stroke', k ? '#ffffff' : '#fde047');
+        ln.setAttribute('stroke-width', '18');
+        ln.setAttribute('class', 'fx-slash-line');
+        ln.setAttribute('pathLength', '1');
+        ln.style.strokeDasharray = '1';
+        ln.style.strokeDashoffset = '1';
+        g.appendChild(ln);
+        if(ln.animate){
+          ln.animate([{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: 0.35 }, { strokeDashoffset: 0, opacity: 0 }],
+            { duration: 620, easing: 'ease-out', fill: 'both' });
+        } else { ln.style.strokeDashoffset = '0'; }
+      });
+      svg.appendChild(g);
+      setTimeout(function(){ g.remove(); }, 660);
+    }
+    fxRing(to.x, to.y, '#ffffff', 74);
+    fxFlash('flash-pink', 520);
+    fxQuake('quake-big');
+    fxDebris(to.x, to.y, ['#f9a8d4', '#fde047', '#7dd3fc', '#ffffff', '#f472b6'], 30, 108);
+    finStars(to.x, to.y - 20, 7, ['🐾', '✨', '🐾']);
+    const vBox = $('#villainBox');
+    if(vBox){
+      vBox.classList.remove('wrapped');
+      void vBox.offsetWidth;
+      vBox.classList.add('wrapped');
+      setTimeout(function(){ vBox.classList.remove('wrapped'); }, 900);
+    }
+  }, 470);
+}
+
+function finisherPj(){
+  const to = goblinBodyPoint();
+  if(!to || !battleEl()) return;
+  const from = { x: to.x, y: -6 };
+  setTimeout(function(){
+    const soft = fxBeam(from, to, '#93c5fd', 30, 0, 820);
+    if(soft) soft.style.opacity = '0.4';
+    fxBeam(from, to, '#ffffff', 10, 0, 820);
+    fxFlash('flash-blue', 520);
+  }, 150);
+  setTimeout(function(){
+    const svg = fxLayer();
+    if(!svg) return;
+    const g = document.createElementNS(NS_SVG, 'g');
+    g.setAttribute('class', 'fx-vortex');
+    [46, 68, 90].forEach(function(R, k){
+      const e = document.createElementNS(NS_SVG, 'ellipse');
+      e.setAttribute('cx', to.x);
+      e.setAttribute('cy', to.y);
+      e.setAttribute('rx', R * 0.62);
+      e.setAttribute('ry', R);
+      e.setAttribute('stroke', ['#60a5fa', '#f87171', '#4ade80'][k]);
+      e.setAttribute('stroke-width', '4');
+      g.appendChild(e);
+    });
+    g.style.transformOrigin = to.x + 'px ' + to.y + 'px';
+    svg.appendChild(g);
+    if(g.animate){
+      g.animate([
+        { opacity: 0, transform: 'rotate(0deg) scale(.4)' },
+        { opacity: 1, transform: 'rotate(200deg) scale(1)', offset: 0.5 },
+        { opacity: 0, transform: 'rotate(460deg) scale(1.3)' }
+      ], { duration: 940, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' }).onfinish = function(){ g.remove(); };
+    } else {
+      setTimeout(function(){ g.remove(); }, 940);
+    }
+    fxQuake('quake-big');
+    fxRing(to.x, to.y, '#93c5fd', 122);
+    fxDebris(to.x, to.y, ['#60a5fa', '#f87171', '#4ade80', '#ffffff'], 18, 86);
+  }, 430);
+  setTimeout(function(){
+    fxDebris(to.x, to.y, ['#60a5fa', '#f87171', '#4ade80', '#ffffff', '#fde047'], 24, 100);
+    fxRing(to.x, to.y, '#ffffff', 70);
+    const vBox = $('#villainBox');
+    if(vBox){
+      vBox.classList.remove('wrapped');
+      void vBox.offsetWidth;
+      vBox.classList.add('wrapped');
+      setTimeout(function(){ vBox.classList.remove('wrapped'); }, 860);
+    }
+  }, 900);
+}
+
+function finisherHulk(){
+  const hero = $('#spideyBox'), layer = battleEl(), svg = fxLayer();
+  if(!hero || !layer || !svg) return;
+  const f = figureRect('#spideyBox');
+  const br = layer.getBoundingClientRect();
+  const x = f ? f.x + f.w * 0.62 : br.width * 0.3;
+  const y = br.height - 10;
+  const to = goblinBodyPoint();
+  setTimeout(function(){
+    fxQuake('quake-big');
+    fxFlash('flash-ult', 600);
+    fxRing(x, y, '#bef264', 42);
+    fxRing(x, y, '#facc15', 82);
+    fxRing(x, y, '#fde68a', 124);
+    fxDebris(x, y, ['#a3e635', '#facc15', '#78716c', '#d6d3d1', '#bef264', '#f97316'], 30, 82);
+    const g = document.createElementNS(NS_SVG, 'g');
+    g.setAttribute('class', 'smash-crack');
+    for(let k = 0; k < 9; k++){
+      const ang = Math.PI + (Math.PI * k / 8);
+      let px = x, py = y, d = 'M' + Math.round(px) + ' ' + Math.round(py);
+      const len = 46 + Math.random() * 46;
+      for(let s = 1; s <= 3; s++){
+        const r = len * s / 3;
+        px = x + Math.cos(ang) * r + (Math.random() - 0.5) * 18;
+        py = y + Math.sin(ang) * r * 0.44;
+        d += ' L' + Math.round(px) + ' ' + Math.round(py);
+      }
+      const p = document.createElementNS(NS_SVG, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('class', 'crack');
+      g.appendChild(p);
+    }
+    svg.appendChild(g);
+    if(g.animate){
+      g.animate([{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.9, offset: 0.7 }, { opacity: 0 }], { duration: 1150, easing: 'ease-out', fill: 'both' })
+        .onfinish = function(){ g.remove(); };
+    } else {
+      setTimeout(function(){ g.remove(); }, 1150);
+    }
+    for(let k = 0; k < 16; k++){
+      const r = document.createElement('div');
+      r.className = 'rock';
+      r.style.left = Math.round(x + (Math.random() - 0.5) * 96) + 'px';
+      r.style.top = Math.round(y) + 'px';
+      layer.appendChild(r);
+      const dx = (Math.random() - 0.5) * 150, dy = -(48 + Math.random() * 84);
+      if(r.animate){
+        r.animate([
+          { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+          { transform: 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) rotate(' + Math.round(Math.random() * 360) + 'deg) scale(.85)', opacity: 1, offset: 0.55 },
+          { transform: 'translate(' + Math.round(dx * 1.3) + 'px,' + Math.round(dy * 0.1 + 56) + 'px) rotate(300deg) scale(.45)', opacity: 0 }
+        ], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' }).onfinish = function(){ r.remove(); };
+      } else {
+        setTimeout(function(){ r.remove(); }, 920);
+      }
+    }
+    const flash = document.createElement('div');
+    flash.className = 'smash-flash';
+    layer.appendChild(flash);
+    setTimeout(function(){ flash.remove(); }, 700);
+  }, 300);
+  if(to){
+    setTimeout(function(){
+      fxQuake('quake-big');
+      fxRing(to.x, to.y, '#bef264', 60);
+      fxRing(to.x, to.y, '#facc15', 100);
+      fxDebris(to.x, to.y, ['#bef264', '#facc15', '#fde68a', '#ffffff', '#a3e635'], 26, 98);
+      finStars(to.x, to.y - 24, 6, ['💥', '💫', '💥']);
+      const vBox = $('#villainBox');
+      if(vBox){
+        vBox.classList.remove('wrapped');
+        void vBox.offsetWidth;
+        vBox.classList.add('wrapped');
+        setTimeout(function(){ vBox.classList.remove('wrapped'); }, 820);
+      }
+    }, 820);
+  }
+}
+
+/* ---------- (5) 필살기 발동 ---------- */
+function fireFinisher(){
+  const t = state.hero || 'spidey';
+  const hero = $('#spideyBox'), villain = $('#villainBox');
+  if(hero){
+    hero.classList.remove('shoot', 'smash');
+    void hero.offsetWidth;
+    hero.classList.add('finisher');
+    setTimeout(function(){ hero.classList.remove('finisher'); }, 1300);
+  }
+  if(villain){
+    villain.classList.remove('wrapped', 'shake');
+    void villain.offsetWidth;
+    setTimeout(function(){
+      villain.classList.add('hit-strong');
+      setTimeout(function(){ villain.classList.remove('hit-strong'); }, 1250);
+    }, 200);
+  }
+  finShout(finisherInfo().shout);
+  try{ GameAudio.playFinisherSfx(); }catch(e){}
+  if(t === 'iron') finisherIron();
+  else if(t === 'kitty') finisherKitty();
+  else if(t === 'pj') finisherPj();
+  else if(t === 'hulk') finisherHulk();
+  else finisherSpidey();
 }
 
 /* =========================================================
@@ -8637,9 +9453,32 @@ const GameAudio = (function(){
     tone(base * 0.62, now + pattern.length * 0.1, 0.34, 'sawtooth', 0.1, sfxGain);
   }
 
+  /* v19: 필살기 전용 효과음 — 상승 스윕 + 저음 쾅 + 반짝임 */
+  function playFinisherSfx(){
+    if(!ensure()) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(210, now);
+    osc.frequency.exponentialRampToValueAtTime(1500, now + 0.44);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.17, now + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+    osc.connect(g); g.connect(sfxGain);
+    osc.start(now); osc.stop(now + 0.5);
+    if(bgmGain) duckBgm(1500);
+    tone(74, now + 0.42, 0.5, 'sine', 0.42, sfxGain);
+    tone(112, now + 0.42, 0.42, 'triangle', 0.22, sfxGain);
+    [1046.5, 1318.5, 1568, 2093].forEach(function(f, k){
+      tone(f, now + 0.46 + k * 0.055, 0.22, 'triangle', 0.2, sfxGain);
+    });
+  }
+
   return {
     ensure: ensure,
     syncBgm: syncBgm,
+    playFinisherSfx: playFinisherSfx,
     duckBgm: duckBgm,
     playWebSfx: playWebSfx,
     playCorrectSfx: playCorrectSfx,
@@ -8880,6 +9719,7 @@ function freshExam(showToast){
   updateComboPill();
   clearRecordings();
   buildExam(ex.items.map(function(x){ return { en:x.en, ko:x.ko }; }));
+  try{ setExamUnlocked(true); }catch(e){}   /* v19b: 시험이 다시 시작됐으므로 시험 탭 열기 */
   renderExam();
   setTab('exam');
   if(showToast !== false) toast('새 문제를 만들었어요!');
@@ -8963,6 +9803,7 @@ function buildReviewExam(){
   saveState();
   try{ prefetchSentenceKo(); }catch(e){}
   renderExam();
+  try{ setExamUnlocked(true); }catch(e){}   /* v19b: 복습 '다시 시험'도 시험 탭 열기 */
   setTab('exam');
   if(from === 'all' || from === 'extra') toast('단어 ' + picks.length + '개로 10문제를 만들었어요!');
   else toast('틀린 단어 ' + picks.length + '개로 ' + EXAM_LEN + '문제를 만들었어요!', 'good');
@@ -9069,6 +9910,7 @@ function bind(){
       toast('모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 단어 시험이 열려요! (남은 단어 ' + gate.practice.left + '개)');
       return;
     }
+    setExamUnlocked(true);         /* v19b: 이 버튼을 눌러야 상단 「시험」 탭이 열린다 */
     /* v16: 연습 탭 '단어 시험' 시점의 단어 + 따라쓰기 필기를 'M월 D일 연습자료'로 저장 */
     const rec = savePracticeRecordForExam();
     startExam().then(function(){
@@ -11117,7 +11959,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v18',
+  version: 'v19',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
@@ -11209,8 +12051,31 @@ window.__vocabApp = {
   fireHeroAttack: fireHeroAttack,
   fireVillainAttack: fireVillainAttack,
   triggerCorrectFx: triggerCorrectFx,
+  /* v19 콤보·필살기 테스트 훅 */
+  combo: function(){
+    const g = $('#comboGauge');
+    const b = $('#comboFx');
+    return {
+      count: examCombo,
+      lit: comboLitFor(examCombo),
+      isUlt: examCombo > 0 && examCombo % COMBO_MAX === 0,
+      gaugeOn: g ? g.querySelectorAll('.cg-cell.on').length : -1,
+      gaugeTotal: g ? g.querySelectorAll('.cg-cell').length : -1,
+      ultGlow: !!(g && g.classList.contains('ult')),
+      fxShown: !!(b && b.classList.contains('show')),
+      fxText: b ? b.textContent.replace(/\s+/g, ' ').trim() : ''
+    };
+  },
+  fireFinisher: fireFinisher,
+  finisherLabel: function(){ return finisherInfo().label; },
+  showComboFx: showComboFx,
   timePenalty: timePenalty,
   hero: function(){ return state.hero; },
+  resetCycle: resetCycle,
+  examUnlocked: examIsUnlocked,
+  setExamUnlocked: setExamUnlocked,
+  tabGate: function(t){ return tabGate(t); },
+  wordsSignature: wordsSignature,
   setHero: function(k){ applyHeroTheme(k, true); return state.hero; },
   themes: function(){ return HERO_ORDER.slice(); },
   dialogue: function(item){ return dialogueFor(item || {}); },
