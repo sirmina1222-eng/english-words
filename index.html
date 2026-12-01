@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>YUNU' STUDY ROOM(v.23) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.24) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v24 (2026-12-02): 사용자 요청 — (1) 시험 탭 '예문 빈칸' 문장 카드의 🔊 옆에 '🐢 마디' 버튼 추가 — 정답이 채워진 완성 문장을 의미 마디(구두점·전치사·접속사·최대 4단어 호흡)로 끊어 rate 0.68 의 아주 느린 속도로 한 마디씩 읽고 마디 사이 340ms(쉼표 뒤 580ms) 쉰다. 읽는 마디는 문장 아래 마디 칩이 초록으로 켜져 아이가 눈으로 따라간다. (2) 정리 탭 실생활 A/B 대화에도 같은 🐢 버튼 — 줄마다 🐢 마디 버튼과 대화 전체 '🐢 마디 읽기' 버튼, A/B 화자별 pitch 유지, 중복 클릭 시 이전 speechSynthesis 를 토큰으로 깔끔히 취소. (3) 입력 탭 단어 수준을 13세까지 확장 — 단어장(ODAY_POOL)에 11·12·13세 단어 176개를 명사·동사·형용사·부사·전치사·접속사로 골고루 추가(각 단어에 뜻·품사·예문 WORD_EX·실생활 A/B 대화 DLG_WORDS·강세 SP_STRESS 를 v23 단어와 똑같이 채움), '오늘의 단어' 를 7~13세 통합 풀로. (4) 기존 localStorage 키(vocabSets.v1·practiceRecords.v1 등)는 그대로. window.__vocabApp.version = 'v24'. -->
 <!-- v23 (2026-12-01): 사용자 요청 — 달력 출석도장 '6단계' 개념을 없애고, 영어 연습(학습·시험)에 참여한 날마다 6가지 도장 디자인 중 하나를 랜덤하게 찍는다.
      (1) 첫 화면 달력 위 도장 예시/범례(#hcalLegend: ⭐1 ⭐⭐2 👑3 💎4 💠5 👑6+)를 마크업째 삭제 — renderHomeLegend 함수·호출과 .hcal-legend·.lgstamp CSS 도 함께 제거.
      (2) 도장 단계를 '연습한 과목 수'로 정하던 규칙(stampTierOf)을 없애고, 날짜(YYYY-MM-DD) 해시(FNV-1a + murmur3 마무리 믹스)로 1~6번 디자인을 고른다 — 같은 날은 화면을 다시 그려도 늘 같은 도장, 날짜마다 고르게 섞임. 함수 이름 stampDesignFor.
@@ -210,6 +211,23 @@
   .spk:active{transform:scale(.96)}
   .spk.playing{background:#e3e7ff;border-color:#a5b4fc;animation:pulse .8s ease infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.35)}50%{box-shadow:0 0 0 8px rgba(99,102,241,0)}}
+  /* v24: 문장 카드 — 🔊 옆에 🐢 마디 읽기 버튼을 세로로 나란히 */
+  .spkcol{display:flex;flex-direction:column;gap:6px;width:52px}
+  .spkcol .spk{width:52px}
+  .spk.chunk{height:46px;flex-direction:column;gap:1px;font-size:16px;line-height:1;background:#ecfdf5;border-color:#bbf7d0;color:#047857}
+  .spk.chunk .clb{font-size:9.5px;font-weight:900;letter-spacing:-.2px}
+  .spk.chunk:hover{background:#d1fae5;border-color:#6ee7b7}
+  .spk.chunk.playing{background:#d1fae5;border-color:#34d399;animation:pulse .8s ease infinite}
+  /* v24: 마디 칩 — 지금 읽는 마디가 초록으로 켜진다 */
+  .chunkbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+  .chunkbar:empty{display:none}
+  .chunkbar .cb-lb{font-size:11.5px;font-weight:900;color:#047857;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .chunkchip{font-size:13px;font-weight:800;color:#475569;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:999px;padding:3px 10px;transition:.15s;white-space:nowrap}
+  .chunkchip.on{color:#065f46;background:#d1fae5;border-color:#34d399;transform:scale(1.07);box-shadow:0 3px 10px rgba(16,185,129,.28)}
+  .dlgspk.turtle{color:#047857;border-color:#bbf7d0;background:#ecfdf5}
+  .dlgspk.turtle:hover{background:#d1fae5}
+  .tline .chunkbar{margin-top:5px}
+  .tline .chunkbar .chunkchip{font-size:12px;padding:2px 8px}
   .qbody{min-width:0}
   .qtop{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
   .qno{font-size:12px;font-weight:900;color:#fff;background:#8b93a7;border-radius:8px;padding:3px 8px}
@@ -641,6 +659,9 @@
     .row .del{grid-area:del;align-self:start;margin-top:0}
     .q{grid-template-columns:44px 1fr;padding:12px}
     .spk{width:44px;height:44px;font-size:18px;border-radius:12px}
+    .spkcol{width:44px}
+    .spkcol .spk{width:44px}
+    .spk.chunk{height:42px;font-size:15px}
     .ansrow{grid-template-columns:1fr;gap:9px}
     .markcol{flex-direction:row;align-items:center;flex-wrap:wrap}
     .markcol .reveal{flex:1 1 100%;order:3}
@@ -2650,7 +2671,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.23)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.24)</span></h1>
         <p>입력 → 학습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -2703,17 +2724,17 @@
       <!-- ✨ 오늘의 단어 추천 (나이별) -->
       <aside class="oday" id="odayCard" aria-label="오늘의 추천 단어">
         <div class="oday-head">
-          <div class="oday-title">✨ 오늘의 단어 <span class="oday-age" id="odayAge">7~10세</span></div>
+          <div class="oday-title">✨ 오늘의 단어 <span class="oday-age" id="odayAge">7~13세</span></div>
           <button class="ibtn xs" id="odayAgain" type="button" title="다른 추천 10개"><span class="ic">🔄</span><span class="lb">다른 추천</span></button>
         </div>
         <div class="oday-ages" id="odayAges">
-          <span class="oday-legend">예비초1~초3 통합 풀 · EBS·브릭스·동아·천재·비상·길벗 기초 어휘</span>
+          <span class="oday-legend">예비초1~중1(7~13세) 통합 풀 · EBS·브릭스·동아·천재·비상·길벗 기초 어휘 + 초5~중1 확장 어휘</span>
         </div>
         <ul class="oday-list" id="odayList"></ul>
         <div class="oday-foot">
           <button class="ibtn primary" id="odayAll" type="button"><span class="ic">📥</span><span class="lb">10개 한 번에 넣기</span></button>
         </div>
-        <p class="oday-note">7·8·9·10세 단어를 한 풀에 모아 두고, 명사·동사·형용사·전치사가 섞이도록 매번 10개를 골라 드려요.</p>
+        <p class="oday-note">7세부터 13세(중1) 단어까지 한 풀에 모아 두고, 명사·동사·형용사·부사·전치사가 섞이도록 매번 10개를 골라 드려요. 단어 옆 숫자는 그 단어의 수준(세)이에요.</p>
       </aside>
 
       <div class="card pad" id="rowsCard">
@@ -4284,7 +4305,186 @@ const WORD_EX = {
   /* 수사 */
   hundred: 'There are one hundred pages in this book.',
   second: 'This is the second day of school.',
-  third: 'He is the third child in the line.'
+  third: 'He is the third child in the line.',
+  /* ---------- v24 · 11세 확장 단어 예문 ---------- */
+  adventure: 'Her summer adventure started at the old train station.',
+  machine: 'This machine makes fresh juice every morning.',
+  message: 'Please send me a message when you get home.',
+  museum: 'The museum opens at nine every morning.',
+  village: 'Our village has only one small shop.',
+  planet: 'Mars is the fourth planet from the sun.',
+  silence: 'A deep silence filled the quiet library.',
+  hobby: 'Reading is my favorite hobby after school.',
+  ticket: 'He lost his ticket on the way to the show.',
+  corner: 'A small cat was sleeping in the corner.',
+  journey: 'The journey took almost five hours by train.',
+  mistake: 'Everyone makes a mistake when learning something new.',
+  promise: 'She kept her promise to call every week.',
+  reason: 'Give me one good reason to stay here.',
+  season: 'Spring is the warmest season in our country.',
+  dream: 'Her dream is to become a pilot one day.',
+  future: 'Nobody knows what the future will be like.',
+  guest: 'The guest arrived just before dinner.',
+  health: 'Fresh vegetables are good for your health.',
+  luck: 'It was pure luck that we found the key.',
+  memory: 'That trip is a memory I will never forget.',
+  ocean: 'Many kinds of fish live in the ocean.',
+  opinion: 'In my opinion, the plan is too expensive.',
+  poem: 'He read a short poem about the sea.',
+  prize: 'He smiled brightly when he got the prize.',
+  achieve: 'You can achieve your goal with steady practice.',
+  admire: 'I admire her courage and her kind heart.',
+  allow: 'My parents allow me to read before bed.',
+  announce: 'The teacher will announce the winner tomorrow.',
+  apologize: 'He came to apologize for being late.',
+  arrange: 'Please arrange the books by size.',
+  avoid: 'Wear a mask to avoid catching a cold.',
+  communicate: 'We communicate with our teacher by email.',
+  compete: 'Ten teams will compete in the final match.',
+  complain: 'She does not complain even when she is tired.',
+  concentrate: 'Please concentrate on your homework for ten minutes.',
+  confuse: 'Do not confuse this word with the other one.',
+  ancient: 'We visited an ancient temple near the river.',
+  available: 'The new book is available at the library.',
+  aware: 'He was not aware of the change in the plan.',
+  calm: 'She stayed calm during the whole test.',
+  capable: 'He is capable of finishing the work alone.',
+  certain: 'I am certain that I locked the door.',
+  curious: 'The children were curious about the old map.',
+  famous: 'This bakery is famous for its warm bread.',
+  foreign: 'She can speak two foreign languages.',
+  gentle: 'The horse was gentle with the little girl.',
+  actually: 'Actually, I have never tried this food before.',
+  certainly: 'I will certainly finish it before Friday.',
+  completely: 'The sky became completely dark after the storm.',
+  especially: 'I love fruit, especially sweet peaches.',
+  exactly: 'That is exactly what I wanted to say.',
+  immediately: 'Please call me immediately when you arrive.',
+  besides: 'Besides math, she is good at music too.',
+  except: 'Everyone came except his little brother.',
+  throughout: 'It rained throughout the whole night.',
+  within: 'Please answer within ten minutes.',
+  although: 'Although it was cold, we went outside.',
+  unless: 'We will stay home unless the rain stops.',
+  whether: 'I do not know whether he will come.',
+  /* ---------- v24 · 12세 확장 단어 예문 ---------- */
+  ability: 'Practice can improve your ability to read fast.',
+  accident: 'There was a small accident near the school gate.',
+  activity: 'Drawing is a quiet activity for rainy days.',
+  advice: 'My teacher gave me good advice about studying.',
+  attention: 'The small noise caught my attention.',
+  audience: 'The audience stood up at the end of the show.',
+  balance: 'She lost her balance and fell on the ice.',
+  behavior: 'His behavior in class has become much better.',
+  challenge: 'The new game is a fun challenge for two players.',
+  choice: 'Staying home was a good choice in the storm.',
+  climate: 'This plant grows well in a warm climate.',
+  community: 'The community center offers free classes.',
+  condition: 'The old bike is still in good condition.',
+  culture: 'Food is an important part of every culture.',
+  custom: 'It is a custom to share food with neighbors.',
+  damage: 'There was little damage after the heavy rain.',
+  decision: 'She made a decision to study every morning.',
+  detail: 'He remembered every detail of the game.',
+  direction: 'The wind changed direction in the afternoon.',
+  distance: 'We walked a long distance without resting.',
+  effort: 'With a little effort, anyone can cook this.',
+  emotion: 'Music can express emotion without words.',
+  entrance: 'There is a big tree in front of the entrance.',
+  event: 'The sports event was moved to next week.',
+  example: 'This is a good example of teamwork.',
+  experience: 'Living abroad was a great experience for him.',
+  expert: 'Ask an expert before you buy this machine.',
+  factory: 'The factory makes parts for small boats.',
+  failure: 'His first try ended in failure.',
+  festival: 'The town holds a music festival every summer.',
+  figure: 'The main figure in the photo is my grandfather.',
+  freedom: 'The child enjoyed the freedom of the wide field.',
+  goal: 'He scored the first goal of the game.',
+  grade: 'Her grade in science went up this term.',
+  habit: 'He has a habit of tapping his pencil.',
+  continue: 'Please continue reading from page ten.',
+  control: 'You can control the light with this button.',
+  deliver: 'They will deliver the box before noon.',
+  depend: 'Our plan will depend on the weather.',
+  design: 'She wants to design a small house someday.',
+  encourage: 'Good friends encourage each other.',
+  escape: 'The bird tried to escape from the cage.',
+  examine: 'The doctor will examine your eyes today.',
+  exchange: 'Can we exchange this shirt for a bigger one?',
+  expect: 'We expect about thirty people at the party.',
+  basic: 'This book explains the basic rules of chess.',
+  common: 'Rain is common here in summer.',
+  complex: 'The puzzle looks complex but it is easy.',
+  direct: 'There is a direct train to the city.',
+  eager: 'The children were eager to open their gifts.',
+  entire: 'She read the entire book in one evening.',
+  equal: 'Cut the cake into eight equal pieces.',
+  familiar: 'His face looks familiar to me.',
+  eventually: 'Eventually, the noise stopped and we slept.',
+  generally: 'I generally walk to school in good weather.',
+  hardly: 'I hardly slept last night.',
+  instead: 'Let us take the bus instead of walking.',
+  beneath: 'A small key was hidden beneath the mat.',
+  beyond: 'The lake is just beyond those trees.',
+  /* ---------- v24 · 13세 확장 단어 예문 ---------- */
+  occasion: 'This is a happy occasion for our family.',
+  offer: 'He accepted the offer to join the team.',
+  order: 'Please put the cards in the right order.',
+  partner: 'Work with your partner and share your answers.',
+  peace: 'The village has lived in peace for many years.',
+  period: 'The rainy period lasts about two weeks here.',
+  permission: 'You need permission to enter this room.',
+  pleasure: 'Reading gives him great pleasure.',
+  population: 'The population of the island is very small.',
+  position: 'The map shows the position of every station.',
+  pressure: 'Too much pressure can make you tired.',
+  process: 'The process of making paper takes many steps.',
+  progress: 'She shows steady progress in her reading.',
+  purpose: 'The purpose of the game is to build a city.',
+  quality: 'The shop is known for the quality of its bread.',
+  respect: 'He earned the respect of the whole team.',
+  result: 'The result was better than we expected.',
+  review: 'The teacher gave us time for a quick review.',
+  reward: 'He got a small reward for helping the class.',
+  safety: 'Wear a helmet for your safety.',
+  schedule: 'The train schedule changed in December.',
+  scientist: 'The scientist studied the stars for many years.',
+  situation: 'She stayed calm in a difficult situation.',
+  society: 'Every society needs people who help others.',
+  solution: 'The simple solution was to open the window.',
+  standard: 'The food here meets a high standard.',
+  strategy: 'Their strategy worked in the last minute.',
+  success: 'Hard work is the key to success.',
+  symbol: 'The flag is a symbol of our country.',
+  technology: 'New technology helps farmers save water.',
+  affect: 'A small change can affect the whole result.',
+  analyze: 'We will analyze the data in class today.',
+  assume: 'Do not assume that everyone agrees with you.',
+  attach: 'Please attach your picture to the form.',
+  contribute: 'Everyone can contribute to a clean classroom.',
+  convince: 'He tried to convince us with a clear plan.',
+  cooperate: 'The two teams must cooperate to finish this.',
+  estimate: 'We estimate about twenty minutes for the trip.',
+  expand: 'The city plans to expand the park next year.',
+  ignore: 'Please do not ignore the warning sign.',
+  include: 'Please include your name on the page.',
+  increase: 'The number of visitors will increase in summer.',
+  insist: 'She will insist on paying for the tickets.',
+  introduce: 'Let me introduce my new classmate.',
+  definite: 'We need a definite answer by Friday.',
+  efficient: 'This way is faster and more efficient.',
+  essential: 'Water is essential for every living thing.',
+  flexible: 'This plan is flexible, so we can change it.',
+  frequent: 'Frequent practice makes your writing better.',
+  grateful: 'I am grateful for all your help.',
+  honest: 'Please be honest with your friends.',
+  independent: 'She became independent after moving alone.',
+  obviously: 'He was obviously tired after the long walk.',
+  perhaps: 'Perhaps we should ask the teacher first.',
+  probably: 'It will probably rain this evening.',
+  therefore: 'It was raining, therefore we stayed inside.',
+  despite: 'Despite the cold wind, we finished the walk.'
 };
 function curatedExample(word){
   const w = String(word || '').toLowerCase().trim();
@@ -5036,14 +5236,15 @@ function paintReviewSlots(){
 }
 
 /* =========================================================
-   4.7 ✨ 오늘의 단어 — 7~10세 통합 추천 10개
-   · 예비초1(7세) ~ 초3(10세) 기초 어휘를 한 풀에 모아 랜덤 추천
+   4.7 ✨ 오늘의 단어 — 7~13세 통합 추천 10개
+   · 예비초1(7세) ~ 중1(13세) 어휘를 한 풀에 모아 랜덤 추천
    · EBS / EBS English, 브릭스 Bricks Reading, 동아출판, 천재교육, 비상, 길벗 등
-     초등 기초 어휘 목록과 교육부 초등 기본 어휘를 참고해 명사·동사·형용사·부사·
-     전치사·접속사·대명사·한정사·감탄사·수사를 고루 담았다.
+     초등 기초 어휘 목록과 교육부 초등 기본 어휘, 중학 기본 어휘를 참고해
+     명사·동사·형용사·부사·전치사·접속사·대명사·한정사·감탄사·수사를 고루 담았다.
+   · v24: 11·12·13세 확장 단어 176개 추가
    형식: [영어, 뜻, 품사, 수준(세)]
    ========================================================= */
-const AGE_BASE_YEAR = 2019;            // 2026년 = 7세 … 2029년 = 10세
+const AGE_BASE_YEAR = 2019;            // 2026년 = 7세 … 2032년 = 13세
 const ODAY_POOL = [
   /* ---------- 대명사 pronoun ---------- */
   ['I','나는','pronoun',7],['you','너','pronoun',7],['we','우리','pronoun',7],['they','그들','pronoun',7],
@@ -5186,7 +5387,92 @@ const ODAY_POOL = [
   ['spider','거미','noun',9],['robot','로봇','noun',9],['kite','연','noun',9],['gift','선물','noun',9],
   ['spoon','숟가락','noun',9],['soap','비누','noun',9],['towel','수건','noun',9],
   ['island','섬','noun',10],['country','나라','noun',10],['nurse','간호사','noun',10],['artist','화가','noun',10],
-  ['writer','작가','noun',10],['pilot','조종사','noun',10],['holiday','휴일','noun',10]
+  ['writer','작가','noun',10],['pilot','조종사','noun',10],['holiday','휴일','noun',10],
+
+  /* =========================================================
+     v24 · 11·12·13세 확장 단어 (초5 ~ 예비중1/중1)
+     형식은 위와 같다: [영어, 뜻, 품사, 수준(세)]
+     뜻·품사·예문(WORD_EX)·실생활 A/B 대화(DLG_WORDS)·강세(SP_STRESS)를 함께 채웠다.
+     ========================================================= */
+  /* ---------- 11세 · 명사 ---------- */
+  ['adventure','모험','noun',11],['machine','기계','noun',11],['message','메시지, 전갈','noun',11],
+  ['museum','박물관','noun',11],['village','마을','noun',11],['planet','행성','noun',11],
+  ['silence','고요함, 침묵','noun',11],['hobby','취미','noun',11],['ticket','표, 입장권','noun',11],
+  ['corner','모퉁이','noun',11],['journey','여정, 여행','noun',11],['mistake','실수','noun',11],
+  ['promise','약속','noun',11],['reason','이유','noun',11],['season','계절','noun',11],
+  ['dream','꿈','noun',11],['future','미래','noun',11],['guest','손님','noun',11],
+  ['health','건강','noun',11],['luck','운','noun',11],['memory','기억','noun',11],
+  ['ocean','바다, 대양','noun',11],['opinion','의견','noun',11],['poem','시','noun',11],
+  ['prize','상, 상품','noun',11],
+  /* ---------- 11세 · 동사 ---------- */
+  ['achieve','이루다, 달성하다','verb',11],['admire','존경하다','verb',11],['allow','허락하다','verb',11],
+  ['announce','발표하다','verb',11],['apologize','사과하다','verb',11],['arrange','정리하다, 마련하다','verb',11],
+  ['avoid','피하다','verb',11],['communicate','의사소통하다','verb',11],['compete','경쟁하다','verb',11],
+  ['complain','불평하다','verb',11],['concentrate','집중하다','verb',11],['confuse','혼란스럽게 하다','verb',11],
+  /* ---------- 11세 · 형용사 ---------- */
+  ['ancient','고대의','adjective',11],['available','이용할 수 있는','adjective',11],['aware','알고 있는','adjective',11],
+  ['calm','차분한','adjective',11],['capable','할 수 있는','adjective',11],['certain','확실한','adjective',11],
+  ['curious','궁금한','adjective',11],['famous','유명한','adjective',11],['foreign','외국의','adjective',11],
+  ['gentle','온화한','adjective',11],
+  /* ---------- 11세 · 부사 ---------- */
+  ['actually','사실은','adverb',11],['certainly','확실히','adverb',11],['completely','완전히','adverb',11],
+  ['especially','특히','adverb',11],['exactly','정확히','adverb',11],['immediately','즉시','adverb',11],
+  /* ---------- 11세 · 전치사·접속사 ---------- */
+  ['besides','게다가, ~외에도','preposition',11],['except','~을 제외하고','preposition',11],
+  ['throughout','내내, 온통','preposition',11],['within','~안에, 이내에','preposition',11],
+  ['although','비록 ~이지만','conjunction',11],['unless','~하지 않으면','conjunction',11],
+  ['whether','~인지 아닌지','conjunction',11],
+
+  /* ---------- 12세 · 명사 ---------- */
+  ['ability','능력','noun',12],['accident','사고','noun',12],['activity','활동','noun',12],
+  ['advice','조언','noun',12],['attention','주의, 관심','noun',12],['audience','관객','noun',12],
+  ['balance','균형','noun',12],['behavior','행동','noun',12],['challenge','도전','noun',12],
+  ['choice','선택','noun',12],['climate','기후','noun',12],['community','지역 사회','noun',12],
+  ['condition','상태, 조건','noun',12],['culture','문화','noun',12],['custom','관습','noun',12],
+  ['damage','손상','noun',12],['decision','결정','noun',12],['detail','세부 사항','noun',12],
+  ['direction','방향','noun',12],['distance','거리','noun',12],['effort','노력','noun',12],
+  ['emotion','감정','noun',12],['entrance','입구','noun',12],['event','행사','noun',12],
+  ['example','예','noun',12],['experience','경험','noun',12],['expert','전문가','noun',12],
+  ['factory','공장','noun',12],['failure','실패','noun',12],['festival','축제','noun',12],
+  ['figure','수치, 인물','noun',12],['freedom','자유','noun',12],['goal','목표','noun',12],
+  ['grade','성적, 학년','noun',12],['habit','습관','noun',12],
+  /* ---------- 12세 · 동사 ---------- */
+  ['continue','계속하다','verb',12],['control','조절하다','verb',12],['deliver','배달하다','verb',12],
+  ['depend','의지하다','verb',12],['design','설계하다','verb',12],['encourage','격려하다','verb',12],
+  ['escape','탈출하다','verb',12],['examine','조사하다','verb',12],['exchange','교환하다','verb',12],
+  ['expect','기대하다','verb',12],
+  /* ---------- 12세 · 형용사 ---------- */
+  ['basic','기본적인','adjective',12],['common','흔한, 일반적인','adjective',12],['complex','복잡한','adjective',12],
+  ['direct','직접적인','adjective',12],['eager','열망하는','adjective',12],['entire','전체의','adjective',12],
+  ['equal','같은, 평등한','adjective',12],['familiar','익숙한','adjective',12],
+  /* ---------- 12세 · 부사·전치사 ---------- */
+  ['eventually','결국','adverb',12],['generally','일반적으로','adverb',12],['hardly','거의 ~않다','adverb',12],
+  ['instead','대신에','adverb',12],['beneath','~아래에','preposition',12],['beyond','~너머에','preposition',12],
+
+  /* ---------- 13세 · 명사 ---------- */
+  ['occasion','경우, 특별한 날','noun',13],['offer','제안','noun',13],['order','순서, 주문','noun',13],
+  ['partner','짝, 동료','noun',13],['peace','평화','noun',13],['period','기간','noun',13],
+  ['permission','허락','noun',13],['pleasure','기쁨','noun',13],['population','인구','noun',13],
+  ['position','위치, 자리','noun',13],['pressure','압력, 부담','noun',13],['process','과정','noun',13],
+  ['progress','진전','noun',13],['purpose','목적','noun',13],['quality','품질','noun',13],
+  ['respect','존경','noun',13],['result','결과','noun',13],['review','복습, 후기','noun',13],
+  ['reward','보상','noun',13],['safety','안전','noun',13],['schedule','일정','noun',13],
+  ['scientist','과학자','noun',13],['situation','상황','noun',13],['society','사회','noun',13],
+  ['solution','해결책','noun',13],['standard','기준','noun',13],['strategy','전략','noun',13],
+  ['success','성공','noun',13],['symbol','상징','noun',13],['technology','기술','noun',13],
+  /* ---------- 13세 · 동사 ---------- */
+  ['affect','영향을 주다','verb',13],['analyze','분석하다','verb',13],['assume','가정하다','verb',13],
+  ['attach','붙이다','verb',13],['contribute','기여하다','verb',13],['convince','설득하다','verb',13],
+  ['cooperate','협력하다','verb',13],['estimate','추정하다','verb',13],['expand','확장하다','verb',13],
+  ['ignore','무시하다','verb',13],['include','포함하다','verb',13],['increase','늘다, 늘리다','verb',13],
+  ['insist','주장하다','verb',13],['introduce','소개하다','verb',13],
+  /* ---------- 13세 · 형용사 ---------- */
+  ['definite','분명한','adjective',13],['efficient','효율적인','adjective',13],['essential','필수적인','adjective',13],
+  ['flexible','유연한','adjective',13],['frequent','잦은','adjective',13],['grateful','감사하는','adjective',13],
+  ['honest','정직한','adjective',13],['independent','독립적인','adjective',13],
+  /* ---------- 13세 · 부사·전치사 ---------- */
+  ['obviously','분명히','adverb',13],['perhaps','어쩌면','adverb',13],['probably','아마도','adverb',13],
+  ['therefore','그러므로','adverb',13],['despite','~에도 불구하고','preposition',13]
 ];
 
 /* 품사 짧은 영어 이름 (단어 아래 표시용) */
@@ -5207,7 +5493,7 @@ let recAge = 'all';
 let odayPicks = [];
 
 function loadOdayAge(){
-  recAge = 'all';                       // v11: 7~10세 통합 풀로 바뀌어 나이 선택은 쓰지 않는다
+  recAge = 'all';                       // v24: 7~13세 통합 풀로 바뀌어 나이 선택은 쓰지 않는다
 }
 function odayTake(pos, n, used, inUse){
   const pool = ODAY_BY_POS[pos] || [];
@@ -5260,7 +5546,7 @@ function renderOday(){
   const box = $('#odayList');
   if(!box) return;
   const ageEl = $('#odayAge');
-  if(ageEl) ageEl.textContent = '7~10세 통합';
+  if(ageEl) ageEl.textContent = '7~13세 통합';
   const inUse = {};
   (state.words || []).forEach(function(w){
     const k = String(w.en || '').trim().toLowerCase();
@@ -7438,7 +7724,10 @@ function renderExam(){
     // v15: '예문 빈칸'(4번) 문제의 스피커는 정답이 채워진 문장 전체를 읽는다
     const sentText = q.type === 4 ? sentFull(q) : '';
     const spkBtn = (q.type === 4 && String(sentText).trim())
-      ? '<button class="spk sent" type="button" data-say-sentence="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 문장 듣기" title="문장 전체 듣기">🔊</button>'
+      ? '<div class="spkcol">' +
+          '<button class="spk sent" type="button" data-say-sentence="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 문장 듣기" title="문장 전체 듣기">🔊</button>' +
+          '<button class="spk chunk" type="button" data-say-chunks="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 더 천천히 마디마디 끊어 읽기" title="더 천천히 마디마디 끊어 읽기"><span class="ci">🐢</span><span class="clb">마디</span></button>' +
+        '</div>'
       : '<button class="spk" type="button" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>';
     return '<article class="q' + cls + '" data-i="' + i + '">' +
       spkBtn +
@@ -7447,7 +7736,8 @@ function renderExam(){
           '<span class="badge ' + meta.cls + '">' + meta.label + '</span>' +
           '<span class="ask">' + meta.ask + '</span>' +
         '</div>' +
-        '<div class="prompt">' + questionPromptHTML(q) + '</div>' +
+        '<div class="prompt">' + questionPromptHTML(q) +
+          (q.type === 4 ? '<div class="chunkbar" data-chunkbar="' + i + '"></div>' : '') + '</div>' +
         '<div class="ansrow' + (typing ? ' typing' : '') + '">' +
           '<div class="inkwrap">' +
             '<canvas class="ink ' + kind + '" data-i="' + i + '" data-kind="' + kind + '" aria-label="' + (i+1) + '번 답 쓰는 칸"></canvas>' +
@@ -8413,6 +8703,7 @@ function voiceStopAll(){
   try{ if(typeof BubbleVoice !== 'undefined') BubbleVoice.stop(); }catch(e){}
   try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   try{ if(typeof currentAudio !== 'undefined' && currentAudio && !currentAudio.paused) currentAudio.pause(); }catch(e){}
+  try{ window.__chunkSeq = (window.__chunkSeq || 0) + 1; }catch(e){}   /* v24: 진행 중인 마디 읽기도 멈춤 */
   wordAudioUntil = 0;
 }
 function toggleSummaryGuide(word, btn){
@@ -10013,6 +10304,150 @@ function saySentence(text, btn){
 }
 
 /* =========================================================
+   v24 · 더 천천히 마디마디 끊어 읽기
+   시험 탭 '예문 빈칸' 문장과 정리 탭 실생활 A/B 대화를 의미 마디로 나눠
+   아주 느린 속도(rate 0.68)로 한 마디씩 읽고 마디 사이에 짧게 쉰다.
+   ========================================================= */
+const CHUNK_PREP = ['in','on','at','to','for','from','with','by','of','about','into','over','under',
+  'between','behind','near','around','after','before','during','through','across','along','without',
+  'until','against','among','toward','up','down','off','out','inside','outside','past','beside',
+  'above','below','like','than','besides','except','throughout','within','since','despite','beneath','beyond'];
+const CHUNK_CONJ = ['and','but','or','so','because','if','when','while','though','although',
+  'unless','whether','nor'];
+/* 한 마디 끝에 두면 어색한 말(한정사·전치사·접속사)로 끝나면 한 단어 더 붙여 끊는다 — 'this shirt' 같은 명사구가 쪼개지지 않게 */
+const CHUNK_WEAK_END = ['a','an','the','my','your','his','her','its','our','their','this','that','these','those',
+  'some','any','every','each','another','no','all','both','many','much','few','to',
+  'is','are','was','were','am','be','been','do','does','did','have','has','had','can','could','will','would',
+  'shall','should','may','might','must'];
+function chunkWordCount(s){ return String(s || '').split(' ').filter(Boolean).length; }
+/* 문장 → 의미 마디 배열. 구두점 뒤에서 끊고, 전치사·접속사 앞에서 끊되 한 마디 4단어를 넘기지 않는다 */
+function splitSentenceChunks(text){
+  const clean = String(text == null ? '' : text)
+    .replace(/_{1,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if(!clean) return [];
+  const toks = clean.split(' ');
+  const raw = [];
+  let cur = [];
+  const flush = function(){ if(cur.length){ raw.push(cur.join(' ')); cur = []; } };
+  for(let i=0;i<toks.length;i++){
+    const tok = toks[i];
+    const key = tok.toLowerCase().replace(/[^a-z']/g, '');
+    const startsChunk = i > 0 && cur.length > 0 &&
+      (CHUNK_PREP.indexOf(key) !== -1 || CHUNK_CONJ.indexOf(key) !== -1);
+    if(startsChunk) flush();
+    cur.push(tok);
+    if(i >= toks.length - 1) break;
+    if(/[,;:]$/.test(tok)) flush();
+    else if(cur.length >= 4){
+      const weakEnd = CHUNK_WEAK_END.indexOf(key) !== -1 ||
+        CHUNK_PREP.indexOf(key) !== -1 || CHUNK_CONJ.indexOf(key) !== -1;
+      if(!weakEnd || cur.length >= 6) flush();
+    }
+  }
+  flush();
+  /* 한 단어짜리 마디는 이웃 마디에 붙여 호흡을 자연스럽게 */
+  const out = [];
+  for(let i=0;i<raw.length;i++){
+    const c = raw[i];
+    if(chunkWordCount(c) === 1){
+      if(out.length && chunkWordCount(out[out.length - 1]) <= 3){ out[out.length - 1] += ' ' + c; continue; }
+      if(i + 1 < raw.length && chunkWordCount(raw[i + 1]) <= 4){ raw[i + 1] = c + ' ' + raw[i + 1]; continue; }
+      if(out.length){ out[out.length - 1] += ' ' + c; continue; }
+    }
+    out.push(c);
+  }
+  return out.filter(Boolean);
+}
+function chunkChipsHTML(chunks){
+  return '<span class="cb-lb">🐢 마디</span>' +
+    chunks.map(function(c, i){ return '<span class="chunkchip" data-ci="' + i + '">' + esc(c) + '</span>'; }).join('');
+}
+function paintChunkBar(bar, idx){
+  if(!bar) return;
+  Array.prototype.forEach.call(bar.querySelectorAll('.chunkchip'), function(el, i){
+    el.classList.toggle('on', i === idx);
+  });
+}
+/* 한 마디 읽기 — onend 또는 안전 타임아웃 중 먼저 오는 쪽으로 넘어간다 */
+function speechSayChunk(text, opts){
+  return new Promise(function(resolve){
+    let done = false;
+    const fin = function(){ if(done) return; done = true; resolve(); };
+    try{
+      if(!('speechSynthesis' in window)) return fin();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = 'en-US';
+      u.rate = (opts && opts.rate) || 0.68;
+      u.pitch = (opts && opts.pitch) || 1;
+      u.onend = fin;
+      u.onerror = fin;
+      window.speechSynthesis.speak(u);
+      setTimeout(fin, (opts && opts.ms) || 2200);
+    }catch(e){ fin(); }
+  });
+}
+/* list: 문자열 또는 { text, pitch } 배열 */
+function playChunks(list, opts){
+  opts = opts || {};
+  const token = (window.__chunkSeq = (window.__chunkSeq || 0) + 1);
+  const rate = opts.rate || 0.68;
+  const gap = (opts.gap == null) ? 340 : opts.gap;
+  (async function(){
+    for(let i=0;i<list.length;i++){
+      if(token !== window.__chunkSeq) return;
+      const item = list[i];
+      const text = (typeof item === 'string') ? item : ((item && item.text) || '');
+      const pitch = (typeof item === 'object' && item && item.pitch) ? item.pitch : (opts.pitch || 1);
+      if(!text) continue;
+      try{ if(opts.onChunk) opts.onChunk(i); }catch(e){}
+      const ms = Math.max(700, Math.min(3000, 260 + text.length * 95));
+      await speechSayChunk(text, { rate: rate, pitch: pitch, ms: ms });
+      if(token !== window.__chunkSeq) return;
+      if(i < list.length - 1){
+        const pause = /[,;:]$/.test(text) ? gap + 240 : gap;
+        await sleep(pause);
+      }
+    }
+    if(token === window.__chunkSeq){
+      try{ if(opts.onDone) opts.onDone(); }catch(e){}
+    }
+  })();
+  return token;
+}
+/* 시험 탭 문장 카드 — 🐢 마디 읽기 */
+function saySentenceChunks(text, btn){
+  voiceStopAll();
+  if(typeof BubbleVoice !== 'undefined') BubbleVoice.stop();
+  try{ if(typeof GameAudio !== 'undefined') GameAudio.duckBgm(6000); }catch(e){}
+  const chunks = splitSentenceChunks(text);
+  if(!chunks.length) return;
+  const card = btn && btn.closest ? btn.closest('.q') : null;
+  const qIdx = card ? card.getAttribute('data-i') : null;
+  /* 정리·시험 카드가 다시 그려져도 마디 칩이 살아나도록 매번 지금 DOM 에서 찾는다 */
+  const barNow = function(){
+    const b = (qIdx != null)
+      ? document.querySelector('#qlist .q[data-i="' + qIdx + '"] [data-chunkbar]')
+      : (card ? card.querySelector('[data-chunkbar]') : null);
+    if(b && !b.querySelector('.chunkchip')) b.innerHTML = chunkChipsHTML(chunks);
+    return b;
+  };
+  barNow();
+  if(btn){ btn.classList.add('playing'); }
+  const total = Math.max(1600, Math.min(14000, chunks.length * 950));
+  wordAudioUntil = Date.now() + total;
+  playChunks(chunks, {
+    onChunk: function(i){ paintChunkBar(barNow(), i); },
+    onDone: function(){
+      paintChunkBar(barNow(), -1);
+      if(btn) btn.classList.remove('playing');
+      wordAudioUntil = 0;
+    }
+  });
+}
+
+/* =========================================================
    10. 시험 시작 (프리패치 + 로딩)
    ========================================================= */
 let busy = false;
@@ -10399,6 +10834,8 @@ function bind(){
     if(next) next.focus();
   });
   $('#qlist').addEventListener('click', function(e){
+    const cspk = e.target.closest('[data-say-chunks]');
+    if(cspk){ saySentenceChunks(cspk.dataset.sayChunks, cspk); return; }   /* v24: 🐢 마디 읽기 */
     const sspk = e.target.closest('[data-say-sentence]');
     if(sspk){ saySentence(sspk.dataset.saySentence, sspk); return; }
     const spk = e.target.closest('[data-say]');
@@ -10878,7 +11315,23 @@ const SP_STRESS = {
   brother:0, sister:0, playground:0, classroom:0, birthday:0, holiday:0, animal:0,
   tiger:0, monkey:0, rabbit:0, spider:0, robot:0, question:0, answer:0, homework:0,
   exercise:1, practice:0, beautiful:0, popular:0, different:0, special:0, wonderful:0,
-  colorful:0, friendly:0, healthy:0, open:0, follow:0, listen:0, window:0, morning:0
+  colorful:0, friendly:0, healthy:0, open:0, follow:0, listen:0, window:0, morning:0,
+  /* ---------- v24 · 11·12·13세 확장 단어 강세 (기본 규칙으로는 틀리는 것들) ---------- */
+  machine:1, mistake:1, report:1, memory:0, poem:0,
+  achieve:1, admire:1, allow:1, announce:1, apologize:1, arrange:1, avoid:1, compete:1, complain:1,
+  concentrate:0, confuse:1,
+  available:1, aware:1, capable:0, curious:0,
+  actually:0, certainly:0, especially:1, exactly:1, immediately:1,
+  besides:1, except:1, throughout:1, within:1, although:1, unless:1,
+  accident:0, advice:1, audience:0, behavior:1, community:1, condition:1, factory:0, figure:0,
+  festival:0, example:1, control:1, deliver:1, depend:1, design:1, encourage:1, escape:1,
+  examine:1, exchange:1, expect:1, direct:1, entire:1, familiar:1, generally:0, instead:1,
+  beneath:1, beyond:1,
+  period:0, permission:1, population:2, quality:0, respect:1, result:1, review:1, reward:1,
+  scientist:0, situation:2, society:1, solution:1, strategy:0, success:1, technology:1,
+  affect:1, analyze:0, assume:1, attach:1, convince:1, cooperate:1, estimate:0, expand:1,
+  ignore:1, include:1, increase:1, insist:1, introduce:2,
+  definite:0, flexible:0, independent:2, obviously:0, probably:0, despite:1
 };
 function spSyllables(word){
   const s = String(word || '').toLowerCase().replace(/[^a-z']/g, '');
@@ -11812,7 +12265,189 @@ const DLG_WORDS = {
   "when": ["Call me when you arrive.", "Okay, I will call you.", "도착하면 전화해.", "응, 전화할게."],
   "though": ["It is cold, though the sun is shining.", "Let's still wear a coat.", "해는 나지만 추워.", "그래도 코트를 입자."],
   "while": ["Read a book while you wait.", "Good idea.", "기다리는 동안 책을 읽어.", "좋은 생각이야."],
-  "than": ["My brother is taller than me.", "He is very tall!", "내 형은 나보다 키가 커.", "정말 크다!"]
+  "than": ["My brother is taller than me.", "He is very tall!", "내 형은 나보다 키가 커.", "정말 크다!"],
+
+  /* ===== v24 · 11세 확장 단어 대화 ===== */
+  "adventure": ["This book is about a space adventure.", "I want to read it too!", "이 책은 우주 모험에 관한 거야.", "나도 읽고 싶어!"],
+  "machine": ["This machine makes juice in one minute.", "That sounds amazing!", "이 기계는 1분 만에 주스를 만들어.", "정말 신기하다!"],
+  "message": ["I got a message from my teacher.", "What did it say?", "선생님한테서 메시지를 받았어.", "뭐라고 했어?"],
+  "museum": ["Let's visit the science museum on Saturday.", "Great, I love the robot show there.", "토요일에 과학 박물관에 가자.", "좋아, 거기 로봇 전시를 좋아해."],
+  "village": ["My grandmother lives in a small village.", "Is it near the mountains?", "우리 할머니는 작은 마을에 사셔.", "산 근처야?"],
+  "planet": ["Which planet is the closest to the sun?", "I think it is Mercury.", "태양에서 가장 가까운 행성은 어디야?", "수성인 것 같아."],
+  "silence": ["There was a long silence after the question.", "Nobody knew the answer.", "질문 뒤에 오랜 침묵이 흘렀어.", "아무도 답을 몰랐어."],
+  "hobby": ["What is your hobby these days?", "I am learning to play the guitar.", "요즘 취미가 뭐야?", "기타를 배우고 있어."],
+  "ticket": ["Do we have tickets for the movie?", "Yes, I bought two online.", "영화 표 있어?", "응, 온라인으로 두 장 샀어."],
+  "corner": ["The bakery is on the corner of this street.", "Let's buy some bread there.", "빵집은 이 길 모퉁이에 있어.", "거기서 빵 좀 사자."],
+  "journey": ["How was your journey to Busan?", "It was long but fun.", "부산까지 여정 어땠어?", "길었지만 재밌었어."],
+  "mistake": ["I made a mistake on the test.", "That is okay. You can learn from it.", "시험에서 실수했어.", "괜찮아. 그걸로 배울 수 있어."],
+  "promise": ["You promised to help me clean the room.", "I know, I will keep my promise.", "너 나 방 청소 돕기로 약속했잖아.", "알아, 약속 지킬게."],
+  "reason": ["Why are you late today?", "There is a good reason. The bus broke down.", "오늘 왜 늦었어?", "좋은 이유가 있어. 버스가 고장 났어."],
+  "season": ["Which season do you like best?", "I like autumn because it is cool.", "어떤 계절을 가장 좋아해?", "시원해서 가을을 좋아해."],
+  "dream": ["I had a strange dream last night.", "Tell me about it!", "어젯밤 이상한 꿈을 꿨어.", "얘기해 봐!"],
+  "future": ["What do you want to do in the future?", "I want to design robots.", "미래에 뭐 하고 싶어?", "로봇을 설계하고 싶어."],
+  "guest": ["We have a guest for dinner tonight.", "Let's make a nice dessert.", "오늘 저녁에 손님이 오셔.", "맛있는 디저트를 만들자."],
+  "health": ["Sleep is very good for your health.", "So I should stop playing games at night.", "잠은 건강에 아주 좋아.", "그럼 밤에 게임은 그만해야겠네."],
+  "luck": ["Good luck on your math test!", "Thanks, I studied hard.", "수학 시험 잘 봐!", "고마워, 열심히 공부했어."],
+  "memory": ["I have a happy memory of this beach.", "Me too. We built a big sand castle.", "이 해변에 행복한 기억이 있어.", "나도. 우리 큰 모래성을 만들었잖아."],
+  "ocean": ["The ocean looks endless from here.", "Let's swim before it gets dark.", "여기서 보면 바다가 끝없어 보여.", "어두워지기 전에 수영하자."],
+  "opinion": ["What is your opinion about the new rule?", "I think it is fair.", "새 규칙에 대한 네 의견은 뭐야?", "공정하다고 생각해."],
+  "poem": ["We have to write a poem for class.", "About what topic?", "수업에서 시를 써야 해.", "무슨 주제로?"],
+  "prize": ["She won first prize in the contest.", "Wow, what did she get?", "그녀가 대회에서 1등 상을 탔어.", "와, 뭘 받았어?"],
+  "achieve": ["I want to achieve my goal this year.", "You can do it if you keep trying.", "올해 내 목표를 이루고 싶어.", "계속 노력하면 할 수 있어."],
+  "admire": ["I admire the firefighters in our town.", "They are really brave.", "나는 우리 동네 소방관들을 존경해.", "정말 용감하시지."],
+  "allow": ["Does your teacher allow snacks in class?", "No, we can only drink water.", "선생님이 수업 중 간식을 허락하셔?", "아니, 물만 마실 수 있어."],
+  "announce": ["The school will announce the winners today.", "I am so nervous.", "학교에서 오늘 우승자를 발표한대.", "너무 떨려."],
+  "apologize": ["You should apologize to your sister.", "You are right. I will say sorry.", "여동생한테 사과해야 해.", "맞아. 미안하다고 할게."],
+  "arrange": ["Can you arrange the chairs in a circle?", "Sure, give me a minute.", "의자를 둥글게 정리해 줄래?", "그래, 잠깐만."],
+  "avoid": ["Try to avoid sugary drinks.", "Okay, I will drink water instead.", "단 음료는 피하는 게 좋아.", "알았어, 대신 물 마실게."],
+  "communicate": ["How do you communicate with your pen pal?", "We send emails every week.", "펜팔과 어떻게 의사소통해?", "매주 이메일을 보내."],
+  "compete": ["Will you compete in the running race?", "Yes, I practice every morning.", "달리기 경기에 나갈 거야?", "응, 매일 아침 연습해."],
+  "complain": ["He always complains about the food.", "Maybe he is just hungry.", "그는 항상 음식에 대해 불평해.", "그냥 배고픈 걸지도 몰라."],
+  "concentrate": ["I cannot concentrate with the TV on.", "Let's turn it off for a while.", "TV가 켜져 있으면 집중이 안 돼.", "잠깐 꺼 두자."],
+  "confuse": ["These two words confuse me.", "Let's look them up together.", "이 두 단어가 나를 헷갈리게 해.", "같이 찾아보자."],
+  "ancient": ["This is an ancient Korean bell.", "It looks so old and beautiful.", "이건 고대 한국의 종이야.", "아주 오래되고 아름다워 보여."],
+  "available": ["Are tickets still available for tonight?", "Yes, but only a few.", "오늘 밤 표 아직 남아 있어?", "응, 하지만 몇 장뿐이야."],
+  "aware": ["Were you aware of the time change?", "No, I almost missed the bus.", "시간이 바뀐 걸 알고 있었어?", "아니, 하마터면 버스를 놓칠 뻔했어."],
+  "calm": ["Please stay calm and wait here.", "Okay, I will take a deep breath.", "차분하게 여기서 기다려.", "응, 깊게 숨 쉴게."],
+  "capable": ["She is capable of doing it alone.", "I know, she is very careful.", "그녀는 혼자서도 할 수 있어.", "알아, 아주 꼼꼼하니까."],
+  "certain": ["Are you certain about the answer?", "Yes, I checked it twice.", "그 답이 확실해?", "응, 두 번 확인했어."],
+  "curious": ["The cat is curious about the box.", "Let's open it and see.", "고양이가 상자가 궁금한가 봐.", "열어서 보자."],
+  "famous": ["This singer is famous all over the world.", "My sister loves her songs.", "이 가수는 전 세계적으로 유명해.", "우리 누나가 그 노래를 정말 좋아해."],
+  "foreign": ["She studies two foreign languages.", "Which ones does she learn?", "그녀는 외국어를 두 개 배워.", "어떤 언어를 배워?"],
+  "gentle": ["Please be gentle with the puppy.", "Okay, I will hold him softly.", "강아지를 부드럽게 대해 줘.", "응, 살살 안을게."],
+  "actually": ["Are you good at singing?", "Actually, I am not very good.", "노래 잘해?", "사실은 별로 잘하지 못해."],
+  "certainly": ["Will you come to my party?", "I will certainly be there.", "내 파티에 올 거야?", "꼭 갈게."],
+  "completely": ["The room is completely dark now.", "Let's turn on the light.", "이제 방이 완전히 어두워.", "불을 켜자."],
+  "especially": ["Do you like vegetables?", "Yes, especially carrots.", "채소 좋아해?", "응, 특히 당근."],
+  "exactly": ["Is this the right bus stop?", "Yes, exactly. This is it.", "여기가 맞는 버스 정류장이야?", "응, 정확히 여기야."],
+  "immediately": ["Please call the doctor immediately.", "I am calling right now.", "즉시 의사 선생님께 전화해.", "지금 바로 걸고 있어."],
+  "besides": ["Besides English, what do you study?", "I study Chinese and math.", "영어 외에도 뭘 공부해?", "중국어와 수학을 공부해."],
+  "except": ["Everyone is here except Jim.", "He is still at the library.", "짐을 빼고 다 왔어.", "그는 아직 도서관에 있어."],
+  "throughout": ["It rained throughout the game.", "So the players got wet.", "경기 내내 비가 왔어.", "그래서 선수들이 다 젖었지."],
+  "within": ["Please finish it within one hour.", "That is enough time for me.", "한 시간 안에 끝내 줘.", "내겐 충분한 시간이야."],
+  "although": ["Although it was Sunday, the shop was open.", "Let's buy what we need.", "일요일이었지만 가게가 열려 있었어.", "필요한 걸 사자."],
+  "unless": ["I will not go unless you come.", "Okay, I will come with you.", "네가 오지 않으면 나도 안 갈 거야.", "그래, 같이 갈게."],
+  "whether": ["I do not know whether it will rain.", "Let's take an umbrella just in case.", "비가 올지 아닐지 모르겠어.", "혹시 모르니 우산을 챙기자."],
+
+  /* ===== v24 · 12세 확장 단어 대화 ===== */
+  "ability": ["She has a great ability to remember names.", "That is a useful skill.", "그녀는 이름을 기억하는 능력이 뛰어나.", "유용한 능력이네."],
+  "accident": ["There was an accident near the school.", "I hope nobody was hurt.", "학교 근처에서 사고가 있었대.", "다친 사람이 없길 바라."],
+  "activity": ["What activity do you want to try?", "I want to try rock climbing.", "무슨 활동 해 보고 싶어?", "암벽 등반 해 보고 싶어."],
+  "advice": ["Can I give you some advice?", "Sure, I need it.", "조언 좀 해도 돼?", "그래, 필요해."],
+  "attention": ["Please pay attention to the board.", "Sorry, I was looking outside.", "칠판에 집중해 줘.", "미안해, 밖을 보고 있었어."],
+  "audience": ["The audience clapped for a long time.", "The singers were really good.", "관객이 오래 박수쳤어.", "가수들이 정말 좋았어."],
+  "balance": ["Try to keep your balance on the board.", "It is harder than it looks.", "보드 위에서 균형을 잡아 봐.", "보기보다 어려워."],
+  "behavior": ["His behavior in class has improved.", "That is good to hear.", "수업 중 그의 행동이 좋아졌어.", "다행이네."],
+  "challenge": ["Learning to swim was a big challenge for me.", "But you did it!", "수영 배우는 게 나에게 큰 도전이었어.", "그런데 해냈잖아!"],
+  "choice": ["You have to make a choice by Friday.", "I will think about it carefully.", "금요일까지 선택해야 해.", "신중히 생각할게."],
+  "climate": ["The climate here is dry in winter.", "That is why my skin feels tight.", "여기 겨울 기후는 건조해.", "그래서 피부가 당기나 봐."],
+  "community": ["Our community garden is open to everyone.", "Let's plant tomatoes there.", "우리 마을 공동 텃밭은 누구나 쓸 수 있어.", "거기 토마토를 심자."],
+  "condition": ["The road is in bad condition.", "We should drive slowly.", "길 상태가 안 좋아.", "천천히 운전해야겠어."],
+  "culture": ["I want to learn about Korean culture.", "Let's visit the folk village.", "한국 문화를 배우고 싶어.", "민속촌에 가 보자."],
+  "custom": ["Is it a custom to bow here?", "Yes, we bow when we meet older people.", "여기서 절하는 게 관습이야?", "응, 어른을 만나면 절해."],
+  "damage": ["The storm caused damage to the roof.", "We need to fix it soon.", "폭풍이 지붕을 손상시켰어.", "곧 고쳐야겠어."],
+  "decision": ["Moving to a new city was a hard decision.", "But you look happy now.", "새 도시로 이사하는 건 어려운 결정이었어.", "그런데 지금 행복해 보여."],
+  "detail": ["Tell me the story again in detail.", "Okay, listen carefully.", "그 이야기를 다시 자세히 해 줘.", "좋아, 잘 들어."],
+  "direction": ["Which direction is the station?", "Go straight and turn left.", "역이 어느 방향이야?", "직진해서 왼쪽으로 돌아."],
+  "distance": ["How far is the lake from here?", "It is a short distance by bike.", "여기서 호수가 얼마나 멀어?", "자전거로 가까운 거리야."],
+  "effort": ["Your writing shows a lot of effort.", "Thank you, I worked all weekend.", "네 글에 노력이 많이 보여.", "고마워, 주말 내내 했어."],
+  "emotion": ["Her face showed no emotion.", "Maybe she was just tired.", "그녀 얼굴엔 감정이 없었어.", "그냥 피곤했나 봐."],
+  "entrance": ["Let's meet at the main entrance.", "I will be there at noon.", "정문 입구에서 만나자.", "정오에 갈게."],
+  "event": ["The school event starts at two.", "Do we need to bring anything?", "학교 행사가 2시에 시작해.", "뭔가 가져가야 해?"],
+  "example": ["Can you give me an example?", "Sure, like a bird or a plane.", "예를 하나 들어 줄래?", "그래, 새나 비행기처럼."],
+  "experience": ["Have you had camping experience?", "Yes, I went twice last year.", "캠핑 경험 있어?", "응, 작년에 두 번 갔어."],
+  "expert": ["My uncle is an expert in birds.", "Then he can tell us what this one is.", "우리 삼촌은 새 전문가야.", "그럼 이게 무슨 새인지 알려 주시겠다."],
+  "factory": ["My father works at a car factory.", "Does he build the engines?", "우리 아빠는 자동차 공장에서 일하셔.", "엔진을 만드세요?"],
+  "failure": ["Do not be afraid of failure.", "You are right. I will try again.", "실패를 두려워하지 마.", "맞아. 다시 해 볼게."],
+  "festival": ["The lantern festival is this weekend.", "Let's go after lunch.", "등불 축제가 이번 주말이야.", "점심 먹고 가자."],
+  "figure": ["The number on the chart is a large figure.", "It grew a lot this year.", "차트의 숫자가 큰 수치야.", "올해 많이 늘었네."],
+  "freedom": ["Birds in the sky look like freedom.", "That is a nice thought.", "하늘의 새들은 자유처럼 보여.", "멋진 생각이야."],
+  "goal": ["My goal is to read ten books this year.", "That is a good goal.", "올해 목표는 책 열 권 읽기야.", "좋은 목표야."],
+  "grade": ["I got a good grade on my report.", "Nice work!", "보고서에서 좋은 성적을 받았어.", "잘했네!"],
+  "habit": ["Reading before bed is a good habit.", "I want to start it tonight.", "자기 전 독서는 좋은 습관이야.", "오늘 밤부터 시작하고 싶어."],
+  "continue": ["Please continue with the next question.", "Okay, I am ready.", "다음 문제를 계속 풀어 줘.", "좋아, 준비됐어."],
+  "control": ["How do you control this robot?", "With this small remote.", "이 로봇은 어떻게 조절해?", "이 작은 리모컨으로."],
+  "deliver": ["Will you deliver this box today?", "Yes, before six o'clock.", "오늘 이 상자를 배달해 줄래?", "응, 6시 전에."],
+  "depend": ["Will we go hiking tomorrow?", "It will depend on the weather.", "내일 등산 갈 거야?", "날씨에 달려 있어."],
+  "design": ["Who will design the poster?", "Mina will, she is good at art.", "포스터는 누가 설계할 거야?", "미나가, 미술을 잘하니까."],
+  "encourage": ["My coach always encourages me.", "That helps a lot, right?", "우리 코치님이 항상 격려해 주셔.", "그게 큰 도움이 되지?"],
+  "escape": ["The fish tried to escape from the net.", "Did it get away?", "물고기가 그물에서 탈출하려고 했어.", "도망갔어?"],
+  "examine": ["The teacher will examine our notebooks.", "I should finish mine tonight.", "선생님이 우리 공책을 조사하실 거야.", "오늘 밤에 끝내야겠다."],
+  "exchange": ["Can I exchange this book for another one?", "Sure, bring your receipt.", "이 책을 다른 걸로 교환할 수 있어?", "그래, 영수증을 가져와."],
+  "expect": ["How many guests do you expect?", "Maybe twenty people.", "손님이 몇 명 올 것 같아?", "아마 스무 명 정도."],
+  "basic": ["These are the basic rules of the game.", "Let me read them carefully.", "이게 게임의 기본 규칙이야.", "자세히 읽어 볼게."],
+  "common": ["Is this a common bird here?", "Yes, we see it every day.", "여기서 흔한 새야?", "응, 매일 봐."],
+  "complex": ["This machine looks complex.", "Do not worry, I will explain it.", "이 기계는 복잡해 보여.", "걱정 마, 설명해 줄게."],
+  "direct": ["Is there a direct bus to the museum?", "Yes, number five goes there.", "박물관에 가는 직행 버스가 있어?", "응, 5번이 가."],
+  "eager": ["The kids are eager to start the game.", "Let's begin right now.", "아이들이 게임을 시작하고 싶어 안달이야.", "바로 시작하자."],
+  "entire": ["He ate the entire pizza alone.", "Wow, that is a lot!", "그가 피자 한 판을 혼자 다 먹었어.", "와, 엄청 많다!"],
+  "equal": ["Please cut it into equal parts.", "Okay, four pieces each.", "똑같은 크기로 잘라 줘.", "좋아, 각각 네 조각씩."],
+  "familiar": ["This song sounds familiar.", "It is from the movie we watched.", "이 노래 익숙하게 들려.", "우리가 본 영화에 나왔어."],
+  "eventually": ["Eventually, we found the right road.", "That must have been a relief.", "결국 우리는 맞는 길을 찾았어.", "얼마나 다행이었겠어."],
+  "generally": ["I generally wake up at seven.", "Even on weekends?", "나는 보통 7시에 일어나.", "주말에도?"],
+  "hardly": ["I can hardly see the words.", "Let's turn on the lamp.", "글자가 거의 안 보여.", "램프를 켜자."],
+  "instead": ["Let's walk instead of taking the bus.", "Good idea. It is close.", "버스 대신 걸어가자.", "좋은 생각이야. 가까우니까."],
+  "beneath": ["The cat is sleeping beneath the table.", "Let's not wake it up.", "고양이가 탁자 아래에서 자고 있어.", "깨우지 말자."],
+  "beyond": ["The sea is just beyond that hill.", "Let's walk a little more.", "저 언덕 너머에 바다가 있어.", "조금만 더 걸어가자."],
+
+  /* ===== v24 · 13세 확장 단어 대화 ===== */
+  "occasion": ["You do not need a gift for every occasion.", "I know, but today is special.", "모든 날에 선물이 필요한 건 아니야.", "알아, 그런데 오늘은 특별해."],
+  "offer": ["That is a kind offer, but I cannot accept it.", "Let me know if you change your mind.", "고마운 제안이지만 받을 수 없어.", "마음이 바뀌면 알려 줘."],
+  "order": ["Please put the books in order.", "From smallest to biggest?", "책을 순서대로 놓아 줘.", "작은 것부터 큰 것까지?"],
+  "partner": ["Who is your partner for the project?", "Mina is, and she is good at drawing.", "과제 짝이 누구야?", "미나야, 그림을 아주 잘 그려."],
+  "peace": ["I love the peace of the early morning.", "It is the best time to read.", "이른 아침의 고요함이 좋아.", "책 읽기 가장 좋은 시간이야."],
+  "period": ["We have a short period before the bus comes.", "Let's buy a snack.", "버스가 오기까지 짧은 시간이 있어.", "간식을 사자."],
+  "permission": ["Did you get permission to go?", "Yes, my mom said okay.", "가도 된다는 허락을 받았어?", "응, 엄마가 된다고 하셨어."],
+  "pleasure": ["It was a pleasure to meet you.", "The pleasure is mine.", "만나서 반가웠어.", "저야말로 반가웠어요."],
+  "population": ["The population of this city is growing.", "More schools will be needed.", "이 도시 인구가 늘고 있어.", "학교가 더 필요하겠네."],
+  "position": ["Put the chair back in its position.", "Okay, is this right?", "의자를 원래 자리에 놓아 줘.", "응, 이렇게?"],
+  "pressure": ["I feel pressure before a big test.", "Take a deep breath. You are ready.", "큰 시험 전엔 부담을 느껴.", "깊게 숨 쉬어. 준비됐어."],
+  "process": ["Learning a language is a slow process.", "But it gets easier.", "언어 배우기는 느린 과정이야.", "그래도 점점 쉬워져."],
+  "progress": ["You are making good progress in math.", "Really? I was worried.", "수학 실력이 많이 늘고 있어.", "정말? 걱정했는데."],
+  "purpose": ["What is the purpose of this visit?", "To ask about the new class.", "이 방문의 목적이 뭐야?", "새 수업에 대해 묻는 거야."],
+  "quality": ["The quality of this paper is good.", "That is why it costs more.", "이 종이 품질이 좋아.", "그래서 더 비싸지."],
+  "respect": ["We should show respect to our elders.", "Yes, and to our friends too.", "어른들을 존경해야 해.", "응, 친구들에게도."],
+  "result": ["The result of the match was a draw.", "So nobody won?", "경기 결과는 무승부였어.", "그럼 아무도 못 이겼네?"],
+  "review": ["Can you write a review of the book?", "Sure, after I finish it.", "그 책 후기 좀 써 줄래?", "그래, 다 읽고."],
+  "reward": ["Finishing the puzzle was its own reward.", "But let's get ice cream anyway.", "퍼즐을 다 맞춘 것 자체가 보상이야.", "그래도 아이스크림 먹자."],
+  "safety": ["Safety comes first at the pool.", "I will walk, not run.", "수영장에서는 안전이 우선이야.", "뛰지 않고 걸을게."],
+  "schedule": ["My schedule is full this week.", "Let's meet next Monday then.", "이번 주 일정이 꽉 찼어.", "그럼 다음 주 월요일에 만나자."],
+  "scientist": ["She wants to be a scientist.", "She already likes asking questions.", "그녀는 과학자가 되고 싶어 해.", "이미 질문하기를 좋아하잖아."],
+  "situation": ["The situation is not as bad as it looks.", "That is a relief.", "상황이 보이는 것만큼 나쁘지 않아.", "다행이다."],
+  "society": ["Old people are important in our society.", "Yes, they know so much.", "노인은 우리 사회에서 중요해.", "응, 아는 게 많으셔."],
+  "solution": ["Do you have a solution for this?", "Maybe we can share one book.", "해결책 있어?", "한 책을 같이 볼 수도 있어."],
+  "standard": ["This room is below the standard size.", "Let's look at another one.", "이 방은 기준 크기보다 작아.", "다른 방을 보자."],
+  "strategy": ["What is our strategy for the game?", "Let's pass the ball quickly.", "우리 게임 전략이 뭐야?", "공을 빨리 넘기자."],
+  "success": ["The show was a big success.", "Everyone clapped loudly.", "공연이 크게 성공했어.", "모두 크게 박수쳤어."],
+  "symbol": ["The dove is a symbol of peace.", "That is why we see it everywhere.", "비둘기는 평화의 상징이야.", "그래서 어디서나 보이네."],
+  "technology": ["Technology changes very fast.", "My phone is already old.", "기술은 아주 빨리 변해.", "내 폰은 벌써 오래됐어."],
+  "affect": ["Lack of sleep can affect your mood.", "Then I should go to bed early.", "잠이 부족하면 기분에 영향을 줘.", "그럼 일찍 자야겠다."],
+  "analyze": ["Let's analyze the result together.", "Okay, I will read the numbers.", "결과를 같이 분석해 보자.", "좋아, 내가 숫자를 읽을게."],
+  "assume": ["Do not assume that he is angry.", "You are right. I should ask him.", "그가 화났다고 가정하지 마.", "맞아. 물어봐야겠어."],
+  "attach": ["Please attach the photo to your email.", "Okay, it is attached now.", "이메일에 사진을 붙여 줘.", "응, 지금 붙였어."],
+  "contribute": ["Everyone can contribute to the class party.", "I will bring some drinks.", "모두 학급 파티에 기여할 수 있어.", "내가 음료를 가져갈게."],
+  "convince": ["He tried to convince us to join.", "Did you say yes?", "그가 우리를 설득하려고 했어.", "그래서 승낙했어?"],
+  "cooperate": ["The two teams must cooperate.", "Then the work will be faster.", "두 팀이 협력해야 해.", "그럼 일이 더 빨리 끝나겠네."],
+  "estimate": ["Can you estimate the cost?", "Maybe about ten dollars.", "비용을 추정해 줄 수 있어?", "아마 10달러 정도."],
+  "expand": ["The city will expand the park next year.", "That will be great for kids.", "시가 내년에 공원을 넓힌대.", "아이들에게 좋겠다."],
+  "ignore": ["Please do not ignore my question.", "Sorry, I was thinking.", "내 질문을 무시하지 마.", "미안, 생각하고 있었어."],
+  "include": ["Does the price include lunch?", "Yes, it includes a drink too.", "가격에 점심이 포함돼?", "응, 음료도 포함이야."],
+  "increase": ["The price will increase next month.", "Then let's buy it now.", "다음 달에 가격이 오른대.", "그럼 지금 사자."],
+  "insist": ["She insists on walking home alone.", "Is that safe at night?", "그녀는 혼자 걸어서 집에 가겠다고 주장해.", "밤에 안전할까?"],
+  "introduce": ["Let me introduce my cousin.", "Nice to meet you!", "내 사촌을 소개할게.", "만나서 반가워!"],
+  "definite": ["We need a definite plan.", "Let's decide the date today.", "분명한 계획이 필요해.", "오늘 날짜를 정하자."],
+  "efficient": ["This way is more efficient.", "Let's use it from now on.", "이 방법이 더 효율적이야.", "이제부터 이걸 쓰자."],
+  "essential": ["Water is essential for life.", "So we must not waste it.", "물은 생명에 필수적이야.", "그러니 낭비하면 안 되겠다."],
+  "flexible": ["My schedule is flexible on Sunday.", "Then let's meet in the morning.", "일요일엔 내 일정이 유연해.", "그럼 아침에 만나자."],
+  "frequent": ["He makes frequent trips to the library.", "He must love books.", "그는 도서관에 자주 가.", "책을 정말 좋아하나 봐."],
+  "grateful": ["I am grateful for your help.", "I was happy to help.", "도와줘서 고마워.", "도울 수 있어서 기뻤어."],
+  "honest": ["Please be honest with me.", "Okay, I will tell you the truth.", "나에게 솔직하게 말해 줘.", "좋아, 사실대로 말할게."],
+  "independent": ["She is very independent for her age.", "She even cooks for herself.", "그녀는 나이에 비해 아주 독립적이야.", "혼자 요리도 해."],
+  "obviously": ["He is obviously happy today.", "He got good news this morning.", "그가 오늘 분명히 행복해 보여.", "아침에 좋은 소식을 들었대."],
+  "perhaps": ["Perhaps we should leave earlier.", "Yes, the traffic is bad.", "어쩌면 더 일찍 출발해야 할지도.", "응, 교통이 안 좋아."],
+  "probably": ["It will probably snow tonight.", "Let's prepare warm clothes.", "오늘 밤 아마 눈이 올 거야.", "따뜻한 옷을 준비하자."],
+  "therefore": ["The road was closed, therefore we walked.", "That is why you were late.", "길이 막혀서 우리는 걸었어.", "그래서 늦었구나."],
+  "despite": ["Despite the rain, the game went on.", "The players were amazing.", "비에도 불구하고 경기는 계속됐어.", "선수들이 정말 대단했어."]
 };
 function dialogueFor(item){
   item = item || {};
@@ -11916,6 +12551,44 @@ async function dlgSayAll(word, item){
     await dlgSayLine(dlg.lines[i][1], dlg.lines[i][0]);
     await sleep(110);
   }
+}
+/* v24 · 대화를 의미 마디로 끊어 아주 천천히 읽기 — onlyIndex 가 있으면 그 줄만 */
+async function dlgSayChunks(word, item, onlyIndex){
+  const dlg = dialogueFor(item);
+  voiceStopAll();
+  try{ if(typeof GameAudio !== 'undefined') GameAudio.duckBgm(7000); }catch(e){}
+  if(!dlgRoot(word)) return;
+  const idxs = (onlyIndex == null) ? dlg.lines.map(function(_, i){ return i; }) : [onlyIndex];
+  const seq = [];
+  const lineChunks = {};
+  idxs.forEach(function(li){
+    const line = dlg.lines[li];
+    if(!line) return;
+    const chunks = splitSentenceChunks(line[1]);
+    lineChunks[li] = chunks;
+    chunks.forEach(function(c, ci){
+      seq.push({ text: c, li: li, ci: ci, pitch: (line[0] === 'B') ? 1.28 : 1.0 });
+    });
+  });
+  if(!seq.length) return;
+  /* ensureSummaryPrep 같은 늦은 재렌더 뒤에도 칩이 살아나도록 매번 지금 DOM 에서 다시 찾아 그린다 */
+  const paint = function(li, ci){
+    const root = dlgRoot(word);
+    if(!root) return;
+    const bar = root.querySelector('[data-tchunk="' + li + '"]');
+    if(bar && lineChunks[li] && !bar.querySelector('.chunkchip')) bar.innerHTML = chunkChipsHTML(lineChunks[li]);
+    paintChunkBar(bar, ci);
+  };
+  Object.keys(lineChunks).forEach(function(li){ paint(Number(li), -1); });
+  playChunks(seq, {
+    onChunk: function(i){
+      const it = seq[i];
+      if(it) paint(it.li, it.ci);
+    },
+    onDone: function(){
+      Object.keys(lineChunks).forEach(function(li){ paint(Number(li), -1); });
+    }
+  });
 }
 
 async function dlgStart(word){
@@ -12084,10 +12757,12 @@ function dialogueHTML(item){
       '<div class="tl-top">' +
         '<span class="who">' + who + '</span>' +
         '<button class="dlgspk" type="button" data-dlg-say="' + i + '" aria-label="' + esc(en) + ' 듣기" title="이 문장 듣기">🔊</button>' +
+        '<button class="dlgspk turtle" type="button" data-dlg-chunks="' + i + '" aria-label="' + esc(en) + ' 더 천천히 마디마디 끊어 읽기" title="더 천천히 마디마디 끊어 읽기">🐢</button>' +
         '<span class="talk-en">' + spSentenceHTML(en, key, pos, plainDlg) + '</span>' +
         '<span class="intone" title="' + esc(it.tip) + '">' + it.mark + '</span>' +
       '</div>' +
       '<span class="talk-ko">' + esc(ko) + '</span>' +
+      '<div class="chunkbar" data-tchunk="' + i + '"></div>' +
     '</li>';
   }).join('');
   return '<div class="talk' + (plainDlg ? ' plain' : '') + '" data-dlgs="' + esc(key) + '">' +
@@ -12096,6 +12771,7 @@ function dialogueHTML(item){
       '<span class="talk-sit">' + esc(dlg.sit) + '</span>' +
       '<span class="talk-tools">' +
         '<button class="ibtn xs" type="button" data-dlg-all><span class="ic">🔊</span><span class="lb">대화 듣기</span></button>' +
+        '<button class="ibtn xs green" type="button" data-dlg-all-chunks><span class="ic">🐢</span><span class="lb">마디 읽기</span></button>' +
         '<button class="ibtn xs" type="button" data-dlg-plain aria-pressed="' + (plainDlg ? 'true' : 'false') + '"><span class="ic">🔤</span><span class="lb">' + (plainDlg ? '강세 숨김' : '강세 표시') + '</span></button>' +
       '</span>' +
     '</div>' +
@@ -12128,6 +12804,11 @@ function handleDialogueClick(e){
     return true;
   }
   if(e.target.closest('[data-dlg-all]')){ dlgSayAll(word, item); return true; }
+  if(e.target.closest('[data-dlg-all-chunks]')){ dlgSayChunks(word, item, null); return true; }   /* v24: 대화 전체 마디 읽기 */
+  if(e.target.closest('[data-dlg-chunks]')){
+    const ci = Number(e.target.closest('[data-dlg-chunks]').getAttribute('data-dlg-chunks'));
+    dlgSayChunks(word, item, ci); return true;                                                  /* v24: 줄마다 마디 읽기 */
+  }
   if(e.target.closest('[data-dlg-plain]')){
     const dlg = dialogueFor(item);
     const on = !root.classList.contains('plain');
@@ -12770,7 +13451,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v23',
+  version: 'v24',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
