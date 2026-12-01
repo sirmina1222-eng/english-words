@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>오늘의 영어 단어 · 학습 &amp; 시험</title>
+<!-- v13 (2026-12-01): 모든 필기 캔버스 펜 = 하얀색(#ffffff) · 노트 배경 = 다크 슬레이트(#0f172a~#1e293b) · 4선 가이드 rgba(255,255,255,.22)/기준선 #f87171 · 점선 따라쓰기 가이드 글자 흰색 톤 · HP 살아있는 칸 = 네온 형광(영웅 #39ff14→#00ffa3 / 악당 #ff2a6d→#ff5e3a) · 깎인 칸 암회색 유지 · 버전 v13. -->
 <!-- v12 (2026-12-01): 영웅 선택 UI는 연습 탭 맨 아래 한 곳(입력 탭 "지금 영웅" 바·시험 탭 헤더 "영웅" 버튼 제거) · 상단 작은 버전 표기(v12) · 시험 탭 HP 네모칸 명암 대비(남은 칸 밝게 / 깍인 칸 짙은 어둠) · 품사 한글 병기("동사 verb") · 정리 탭 "강세 표시/숨기기" 실제 토글 · 3D 버튼 두께를 오른쪽 아래 대각선으로 · 복습 탭 네이버 사전 돋보기(🔍) · 안드로이드 크롬 음성인식 단독 모드 + 실시간 자막. -->
 <!-- v11 (2026-12-01): 오늘의 단어 7~10세 통합 풀 · 입력 탭 버튼 재배치 · 연습 탭 "단어 변경" · 네모칸 폭발형 HP · 복습 탭 "리핏" 제거 · 단어 아래 영어 표기 · 정리 탭 실생활 대화+녹음+피클 발음 평가(볼륨/억양/강세) · 시험 따라말하기 자동 채점 · 영웅 5종 선택과 전용 공격 모션. -->
 <!-- v10 (2026-12-01): 정리 탭의 🗣️ 해설 버튼/해설 팝업을 제거하고, 같은 자리에 해당 단어·파생어를 네이버 영어사전에서 여는 🔍 검색 링크를 넣음. 단어 발음(🔊)과 그 밖의 기능은 v9 그대로. -->
@@ -173,13 +174,15 @@
   .ansrow{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:12px;align-items:start;margin-top:11px}
   .inkwrap{min-width:0}
   canvas.ink{
-    display:block;width:100%;height:132px;border-radius:12px;background:#fff;
-    border:1.5px solid #e3e9f5;box-shadow:inset 0 1px 3px rgba(23,32,64,.035);
+    display:block;width:100%;height:132px;border-radius:12px;
+    background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+    border:1.5px solid #334155;
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.04);
     touch-action:none;cursor:crosshair;transition:border-color .15s, box-shadow .15s;
   }
   canvas.ink.ko{height:158px}
-  canvas.ink:hover{border-color:#ccd6ee}
-  canvas.ink.active{border-color:#a5b4fc;box-shadow:0 0 0 4px rgba(99,102,241,.10)}
+  canvas.ink:hover{border-color:#64748b}
+  canvas.ink.active{border-color:#7dd3fc;box-shadow:0 0 0 4px rgba(56,189,248,.28), 0 0 16px rgba(56,189,248,.22)}
   .inktools{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
   .mini{
     appearance:none;font:inherit;font-size:12px;font-weight:800;color:#5b6478;
@@ -1224,8 +1227,9 @@
   }
   canvas.ink.pcv{
     height:96px;border-radius:11px;
-    background:rgba(255,255,255,.88);
-    border:1px solid #dee5f4;
+    background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+    border:1px solid #334155;
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.55);
   }
 
   /* ---------- (2) 정리 탭: 단어 우측 한 줄 영어노트 ---------- */
@@ -1252,8 +1256,10 @@
   .wbtn:hover{border-color:#a5b4fc;color:#3730a3;background:#f6f8ff}
   .wbtn.on{background:#eef2ff;border-color:#8fa6f5;color:#1d4ed8}
   canvas.ink.wnoteCv{
-    height:56px;border-radius:10px;background:#fff;
-    border:1.5px dashed #c7d2fe;
+    height:56px;border-radius:10px;
+    background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+    border:1.5px dashed #475569;
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.55);
   }
   .whead .wko{display:flex;align-items:center;gap:6px;margin-left:0;text-align:right;max-width:100%}
   .whead .wko .wkotx{min-width:0;word-break:keep-all}
@@ -1497,35 +1503,28 @@
     background:rgba(1,3,10,.94);border:1.5px solid rgba(255,255,255,.34);
     box-shadow:inset 0 3px 8px rgba(0,0,0,.92), 0 0 0 1px rgba(0,0,0,.55);
   }
-  /* v12: 잃은 HP 자리(깎인 칸·깎인 폭)는 뚜렷하게 어두운 음영으로 */
+  /* v13: 깎인 HP 자리(깎인 칸·깎인 폭) = 어두운 암회색 그대로 */
   .seg{
     position:relative;height:16px;border-radius:4px;
-    background:linear-gradient(180deg,#1a2130 0%,#0b1019 52%,#03060c 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 3px rgba(0,0,0,.95), inset 0 0 4px rgba(0,0,0,.9);
+    background:linear-gradient(180deg,#141926 0%,#0b1020 58%,#05070d 100%);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.95), inset 0 0 6px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.55);
   }
-  /* v12: 남은 HP 칸은 밝고 선명하게 */
+  /* v13: 남아 있는 HP 칸 = 빛나는 네온 형광 (영웅 · 라임→민트) */
   .seg-fill{
     position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:3.5px;
-    background:linear-gradient(180deg,#e6fff2 0%,#86efac 22%,#22c55e 62%,#15a34a 100%);
-    box-shadow:0 0 13px rgba(74,222,128,.95), 0 0 4px rgba(255,255,255,.85),
-               inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.28);
+    background:linear-gradient(180deg,#f4ffe0 0%,#a3ff4d 18%,#39ff14 58%,#00ffa3 100%) !important;
+    box-shadow:0 0 16px rgba(57,255,20,.95), 0 0 30px rgba(0,255,163,.62), 0 0 4px #ffffff,
+               inset 0 2px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(0,70,20,.35) !important;
     transition:width .24s ease-out;
   }
+  /* v13: 악당 = 빛나는 네온 레드→핑크오렌지 */
   .hp-side.villain .seg-fill{
-    background:linear-gradient(180deg,#ffe4e6 0%,#fda4af 22%,#f43f5e 62%,#c81e3a 100%);
-    box-shadow:0 0 13px rgba(244,63,94,.95), 0 0 4px rgba(255,255,255,.8),
-               inset 0 2px 0 rgba(255,255,255,.85), inset 0 -2px 3px rgba(0,0,0,.3);
+    background:linear-gradient(180deg,#ffe3d1 0%,#ff8a5c 18%,#ff2a6d 58%,#ff5e3a 100%) !important;
+    box-shadow:0 0 16px rgba(255,42,109,.95), 0 0 30px rgba(255,94,58,.62), 0 0 4px #ffffff,
+               inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 4px rgba(90,0,20,.4) !important;
   }
-  .hp-segs[data-state="mid"] .seg-fill{
-    background:linear-gradient(180deg,#fffbe6 0%,#fde68a 22%,#fbbf24 62%,#d97706 100%);
-    box-shadow:0 0 13px rgba(251,191,36,.95), 0 0 4px rgba(255,255,255,.8),
-               inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.28);
-  }
-  .hp-segs[data-state="low"] .seg-fill{
-    background:linear-gradient(180deg,#fff1f2 0%,#fecaca 22%,#f87171 58%,#b91c1c 100%);
-    box-shadow:0 0 15px rgba(248,113,113,.98), 0 0 5px rgba(255,255,255,.8),
-               inset 0 2px 0 rgba(255,255,255,.85), inset 0 -2px 3px rgba(0,0,0,.32);
-  }
+  /* v13: HP가 줄어도 색은 네온 유지 — 중간은 살짝 더 밝게 */
+  .hp-segs[data-state="mid"] .seg-fill{filter:saturate(1.05) brightness(1.05)}
   .hp-segs[data-state="low"]{animation:hpLowPulse 1.15s ease-in-out infinite}
   @keyframes hpLowPulse{
     0%,100%{box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 rgba(239,68,68,0)}
@@ -1773,7 +1772,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>오늘의 영어 단어 <span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">v12</span></h1>
+        <h1>오늘의 영어 단어 <span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">v13</span></h1>
         <p>학습 → 연습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -3972,8 +3971,8 @@ function drawGuideWord(ctx, w, h, word){
   let gap = count > 1 ? (usable - count * m.total) / (count - 1) : size * gapK;
   gap = Math.max(size * 0.12, Math.min(gap, size * 1.35));
   ctx.font = fontAt(size);
-  ctx.fillStyle = 'rgba(148,163,184,.58)';
-  ctx.strokeStyle = 'rgba(120,134,156,.55)';
+  ctx.fillStyle = 'rgba(255,255,255,.30)';
+  ctx.strokeStyle = 'rgba(255,255,255,.20)';
   ctx.lineWidth = 1;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -3989,7 +3988,7 @@ function drawGuideWord(ctx, w, h, word){
     x += m.total + gap;
   }
   // 시작점(왼쪽 첫 글자 앞) 표시
-  ctx.fillStyle = 'rgba(225,29,72,.6)';
+  ctx.fillStyle = 'rgba(248,113,113,.85)';
   ctx.beginPath();
   ctx.arc(pad + 2, baseY - size * 0.03, Math.max(2, size * 0.05), 0, Math.PI * 2);
   ctx.fill();
@@ -4023,7 +4022,7 @@ function attachFreeInk(cv, getStrokes, onChange){
   function seg(a, b){
     const r = cv.getBoundingClientRect();
     const ctx = cv.getContext('2d');
-    ctx.strokeStyle = '#1f2937';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = inkWidth(kind);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -4043,7 +4042,7 @@ function attachFreeInk(cv, getStrokes, onChange){
     if(arr.length > 48) arr.shift();          // v8: 저장 용량 절약
     const r = cv.getBoundingClientRect();
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#1f2937';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(cur[0][0]*r.width, cur[0][1]*r.height, inkWidth(kind)/2, 0, Math.PI*2); ctx.fill();
     cv.classList.add('active');
     onChange();
@@ -4395,6 +4394,7 @@ function setTab(tab){
   const panel = $('#panel-' + tab);
   if(panel) panel.classList.add('on');
   if(tab === 'exam' && state.exam) setTimeout(paintAllInk, 30);
+  if(tab === 'summary') setTimeout(paintSummaryInk, 40);   /* v13: 한 줄 노트 4선 가이드가 보이도록 탭 전환 후 다시 그린다 */
   if(tab === 'review') setTimeout(paintReviewSlots, 40);
   if(tab === 'practice') renderPractice();
   if(tab === 'input') renderOday();
@@ -4889,25 +4889,26 @@ function paintBase(ctx, w, h, kind){
   if(kind === 'ko') return;                       // 한글 뜻 칸은 줄 없이 넉넉하게
   const ys = lineYs(h);
   ctx.lineCap = 'butt';
+  // v13: 어두운 노트 위 은은한 흰색 4선
   // 상단 실선
-  ctx.strokeStyle = '#dbe3f3'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(8, ys[0] + 0.5); ctx.lineTo(w - 8, ys[0] + 0.5); ctx.stroke();
   // 중단 점선
   ctx.setLineDash([6, 6]);
   ctx.beginPath(); ctx.moveTo(8, ys[1] + 0.5); ctx.lineTo(w - 8, ys[1] + 0.5); ctx.stroke();
   ctx.setLineDash([]);
-  // 기준선 (강조)
-  ctx.strokeStyle = '#9db0f5'; ctx.lineWidth = 1.6;
+  // 기준선 (강조 · 빨강)
+  ctx.strokeStyle = '#f87171'; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(8, ys[2]); ctx.lineTo(w - 8, ys[2]); ctx.stroke();
   // 하단 실선
-  ctx.strokeStyle = '#dbe3f3'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(8, ys[3] + 0.5); ctx.lineTo(w - 8, ys[3] + 0.5); ctx.stroke();
 }
 
 function paintStrokes(ctx, strokes, w, h, kind){
   const lw = inkWidth(kind);
-  ctx.strokeStyle = '#1f2937';
-  ctx.fillStyle = '#1f2937';
+  ctx.strokeStyle = '#ffffff';
+  ctx.fillStyle = '#ffffff';
   ctx.lineWidth = lw;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -4952,7 +4953,7 @@ function attachInk(cv, i){
   function seg(a, b){
     const r = cv.getBoundingClientRect();
     const ctx = cv.getContext('2d');
-    ctx.strokeStyle = '#1f2937';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = inkWidth(kind);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -4973,7 +4974,7 @@ function attachInk(cv, i){
     if(q.strokes.length > 40) q.strokes.shift();      // v8: 저장 용량 절약
     const r = cv.getBoundingClientRect();
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#1f2937';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(cur[0][0]*r.width, cur[0][1]*r.height, inkWidth(kind)/2, 0, Math.PI*2); ctx.fill();
     cv.classList.add('active');
     inkChanged(i);
@@ -9528,7 +9529,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v12',
+  version: 'v13',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
