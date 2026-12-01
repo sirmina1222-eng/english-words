@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>오늘의 영어 단어 · 학습 &amp; 시험</title>
+<!-- v15 (2026-12-01): 시험 탭 '예문 빈칸' 문제 카드의 🔊 버튼이 단어가 아니라 정답 단어가 채워진 영어 문장 전체(예: "It is sunny today.")를 읽어 주도록 변경. 빈칸 기호는 음성에서 제거하고, 다른 유형(단어 발음·따라 말하기)은 기존처럼 단어를 읽음. 또 시험 탭에서 '오답' 판정(수동 오답·자동 오답 채점)일 때도 정답 판정과 똑같이 아래 모범 정답·해설 박스(뜻/스펠링/완성 문장과 한국어 해석/발음 검토)가 열리도록 수정. 버전 v15. -->
 <!-- v14 (2026-12-01): 복습 탭(틀린 단어 복습)의 파생어 목록 각 행에도 정리 탭과 같은 네이버 영어사전 돋보기(🔍) 버튼 추가. 파생어가 없을 때 나오는 안내 문구가 30px 첫 칸에 갇혀 세로로 깨지던 것을 행 전체 폭으로 펼침(grid-column:1/-1). 버전 v14. -->
 <!-- v13 (2026-12-01): 모든 필기 캔버스 펜 = 하얀색(#ffffff) · 노트 배경 = 다크 슬레이트(#0f172a~#1e293b) · 4선 가이드 rgba(255,255,255,.22)/기준선 #f87171 · 점선 따라쓰기 가이드 글자 흰색 톤 · HP 살아있는 칸 = 네온 형광(영웅 #39ff14→#00ffa3 / 악당 #ff2a6d→#ff5e3a) · 깎인 칸 암회색 유지 · 버전 v13. -->
 <!-- v12 (2026-12-01): 영웅 선택 UI는 연습 탭 맨 아래 한 곳(입력 탭 "지금 영웅" 바·시험 탭 헤더 "영웅" 버튼 제거) · 상단 작은 버전 표기(v12) · 시험 탭 HP 네모칸 명암 대비(남은 칸 밝게 / 깍인 칸 짙은 어둠) · 품사 한글 병기("동사 verb") · 정리 탭 "강세 표시/숨기기" 실제 토글 · 3D 버튼 두께를 오른쪽 아래 대각선으로 · 복습 탭 네이버 사전 돋보기(🔍) · 안드로이드 크롬 음성인식 단독 모드 + 실시간 자막. -->
@@ -1235,16 +1236,23 @@
 
   /* ---------- (2) 정리 탭: 단어 우측 한 줄 영어노트 ---------- */
   .whead{
-    display:grid;gap:10px 10px;align-items:center;
-    grid-template-columns:auto minmax(66px,auto) minmax(150px,1fr) max-content;
+    display:grid;gap:10px 12px;align-items:center;
+    grid-template-columns:auto minmax(0,1fr) max-content;
+  }
+  /* v15: 한 줄 노트는 헤더 아래 카드 전체 폭 */
+  .wnote.wnote-wide{
+    width:100%;margin:13px 0 4px;padding:10px 12px 12px;box-sizing:border-box;
+    border:1.5px dashed #c7d2fe;border-radius:16px;background:#f8faff;
+    display:flex;flex-direction:column;gap:7px;
   }
   .whead .wnamewrap{min-width:0}
   .wnote{min-width:0;display:flex;flex-direction:column;gap:4px}
   .wnote-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
   .wnote-lb{
-    font-size:10px;font-weight:900;color:#8b93a7;letter-spacing:.1px;
+    font-size:14px;font-weight:900;color:#4b5b7d;letter-spacing:-.2px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
   }
+  .wnote-lb b{color:#1d4ed8}
   .wnote-tools{display:flex;gap:4px;flex-wrap:nowrap;flex:0 0 auto}
   .wbtn{
     appearance:none;cursor:pointer;font:inherit;
@@ -1253,14 +1261,14 @@
     background:#fff;color:#4d5b78;
     display:inline-flex;align-items:center;justify-content:center;gap:3px;transition:.14s;
   }
-  .wbtn.icn{width:27px;height:25px;padding:0;font-size:12px;border-radius:8px}
+  .wbtn.icn{width:34px;height:32px;padding:0;font-size:16px;border-radius:10px}
   .wbtn:hover{border-color:#a5b4fc;color:#3730a3;background:#f6f8ff}
   .wbtn.on{background:#eef2ff;border-color:#8fa6f5;color:#1d4ed8}
   canvas.ink.wnoteCv{
-    height:56px;border-radius:10px;
+    width:100%;height:124px;border-radius:12px;
     background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
     border:1.5px dashed #475569;
-    box-shadow:inset 0 2px 8px rgba(0,0,0,.55);
+    box-shadow:inset 0 2px 10px rgba(0,0,0,.55);
   }
   .whead .wko{display:flex;align-items:center;gap:6px;margin-left:0;text-align:right;max-width:100%}
   .whead .wko .wkotx{min-width:0;word-break:keep-all}
@@ -1285,13 +1293,13 @@
   @media (max-width:620px){
     .whead{
       grid-template-columns:auto minmax(0,1fr) max-content;
-      grid-template-areas:"s n k" "t t t";
+      grid-template-areas:"s n k";
       gap:7px 10px;
     }
     .whead .spk{grid-area:s}
     .whead .wnamewrap{grid-area:n}
     .whead .wko{grid-area:k;justify-self:end}
-    .wnote{grid-area:t}
+    canvas.ink.wnoteCv{height:112px}
   }
 
   /* ---------- (3) 정리 탭 하단 3칸 / 복습 탭 가운데 다시 시험 ---------- */
@@ -1620,6 +1628,35 @@
   .talk-live{margin-top:8px;padding:7px 10px;border-radius:11px;background:#eef6ff;border:1.5px solid #bfdbfe;color:#1d4ed8;font-size:12.5px;font-weight:800;line-height:1.45;word-break:break-word}
   .talk-live b{color:#1e3a8a}
   .talk-live .lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563eb;margin-right:5px;animation:recPulse .8s ease-in-out infinite}
+  /* v15: 강세·발음 포인트 해설 박스 */
+  .stressbox{
+    margin-top:11px;padding:11px 13px 12px;border-radius:14px;
+    border:1.5px solid #c7d2fe;background:linear-gradient(180deg,#f5f7ff,#eef2ff);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .sb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .sb-lb{font-size:13px;font-weight:900;color:#4338ca;letter-spacing:-.2px}
+  .sb-word{font-size:24px;font-weight:800;color:#0f172a;letter-spacing:-.3px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .sb-word .str{color:#7c3aed;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2.5px;text-decoration-color:rgba(124,58,237,.55)}
+  .sb-ph{font-size:14px;font-weight:700;color:#64748b}
+  .sb-tip{font-size:13.5px;font-weight:700;color:#334155;line-height:1.55;word-break:keep-all}
+  .sb-tip b{color:#1d4ed8}
+  .sb-tip b.str{color:#7c3aed}
+  /* v15: 시험 말하기 카드 — 채점 버튼 줄 + 모범 발음 해설 */
+  .recgrade{margin-top:10px}
+  .recgrade .markcol{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+  .recgrade .markcol .gradebtn{width:auto;min-width:120px}
+  .recgrade .markcol .confirm{flex:1 1 260px;min-width:230px;grid-template-columns:1fr 1fr;gap:8px}
+  .recgrade .markcol .confirm .vbtn{padding:12px 10px;font-size:14px}
+  .reveal.rec-pron{max-width:760px}
+  .rec-pron .rp-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#4338ca}
+  .rec-pron .rp-head b{display:inline;margin:0;font-size:27px;line-height:1.2;color:#0f172a}
+  .rec-pron .rp-head .wrd{font-size:27px;font-weight:800;color:#0f172a;letter-spacing:-.3px}
+  .rec-pron .rp-head b.str{color:#7c3aed;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2.5px;text-decoration-color:rgba(124,58,237,.55)}
+  .rec-pron .sb-ph{font-size:14px;font-weight:800;color:#64748b}
+  /* 해설 문장 속 <b> 는 .reveal b(블록·큰 글씨) 규칙에 먹히지 않게 인라인으로 */
+  .rec-pron .rko b{display:inline;margin:0;font-size:inherit;line-height:inherit;color:#1d4ed8;text-shadow:none;word-break:keep-all}
+  .rec-pron .rko b.str{color:#7c3aed;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:2px}
   .talk-mic{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
   .talk-mic .ibtn.xs{min-width:0;min-height:38px;padding:4px 10px;flex-direction:row;gap:5px;border-radius:11px}
   .talk-mic .ibtn.xs .ic{font-size:14px}
@@ -1773,7 +1810,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>오늘의 영어 단어 <span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">v14</span></h1>
+        <h1>오늘의 영어 단어 <span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">v15</span></h1>
         <p>학습 → 연습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -3935,7 +3972,7 @@ function guideFitCount(usable, wordW, gap){
   if(wordW <= 0) return 1;
   return Math.max(1, Math.floor((usable + gap) / (wordW + gap)));
 }
-function drawGuideWord(ctx, w, h, word){
+function drawGuideWord(ctx, w, h, word, maxRepeat){
   const text = String(word || '').trim();
   if(!text) return;
   const ys = lineYs(h);
@@ -3961,7 +3998,8 @@ function drawGuideWord(ctx, w, h, word){
   const minSize = Math.max(12, bandFit * 0.45);
   const gapK = 0.55;                                // 낱말 사이 = 0.55 × 글씨 크기
   let size = bandFit, count = 1;
-  for(let n = 8; n >= 2; n--){
+  const maxN = Math.max(1, Math.min(8, Number(maxRepeat) || 8));
+  for(let n = maxN; n >= 2; n--){
     const s = usable / (n * ratio + (n - 1) * gapK);
     if(s >= minSize){ size = Math.min(s, bandFit); count = n; break; }
   }
@@ -4007,7 +4045,7 @@ function paintCanvasStrokes(cv, strokes, guideWord, guideOn){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const kind = cv.dataset.kind || 'en';
   paintBase(ctx, rect.width, rect.height, kind);
-  if(guideOn && guideWord && kind === 'en') drawGuideWord(ctx, rect.width, rect.height, guideWord);
+  if(guideOn && guideWord && kind === 'en') drawGuideWord(ctx, rect.width, rect.height, guideWord, Number(cv.dataset.guideMax) || 8);
   paintStrokes(ctx, strokes || [], rect.width, rect.height, kind);
 }
 
@@ -5035,7 +5073,7 @@ function markHTML(q, i){
 
   let h = '<button class="gradebtn ibtn sm" type="button" data-act="grade" data-i="' + i + '"><span class="ic">✅</span><span class="lb">채점</span></button>';
   h += '<span class="' + cls + '" aria-live="polite">' + text + '</span>';
-  if(q.showReveal && q.type !== 4){
+  if(q.showReveal && q.type !== 4 && q.type !== 5){
     h += '<div class="reveal">모범 정답<b>' + esc(answerText(q)) + '</b></div>';
   }
   if(q.showConfirm){
@@ -5063,10 +5101,8 @@ function clearRecordings(){
 function recHTML(q, i){
   const prep = prepCache[String(q.word).toLowerCase()] || {};
   const canPlay = !!recUrls[i];
-  const done = q.ok === true;
   const posLb = posKoEn(prep.pos || WORD_POS[String(q.word).toLowerCase()] || guessPos(q.word));
   const rs = recStore(i);
-  const pickle = q.pickleRes ? recPickleCard(q, q.pickleRes, q.pickleScore != null, (q.pickleScore || 0) >= 70) : '';
   return '<div class="recbox" data-reci="' + i + '">' +
     '<div class="rechead"><span class="recword">' + esc(q.word) + '</span>' +
       (prep.phonetic ? '<span class="ph">' + esc(prep.phonetic) + '</span>' : '') +
@@ -5076,20 +5112,35 @@ function recHTML(q, i){
       '<button class="ibtn" type="button" data-say="' + esc(q.word) + '"><span class="ic">🔊</span><span class="lb">원음 발음</span></button>' +
       '<button class="ibtn" type="button" data-rec="rec" data-i="' + i + '"><span class="ic">🎙️</span><span class="lb">녹음하기</span></button>' +
       '<button class="ibtn" type="button" data-rec="play" data-i="' + i + '"' + (canPlay ? '' : ' disabled') + '><span class="ic">▶️</span><span class="lb">내 목소리</span></button>' +
-      '<button class="ibtn pickle" type="button" data-receval="' + i + '"><span class="ic">🐾</span><span class="lb">피클 발음 검토</span></button>' +
-      '<button class="btn primary" type="button" data-rec="done" data-i="' + i + '">정답 확인(말하기 완료)</button>' +
     '</div>' +
     '<div class="recstate" data-recstate="' + i + '">' +
-      (q.recorded ? '✅ 녹음 완료 · 녹음하면 피클이 발음을 검토해 채점해요' : '🎤 버튼을 누르고 단어를 따라 말해 보세요') +
+      (q.recorded ? '✅ 녹음 완료 · 아래 채점을 눌러 모범 발음과 해설을 확인해요' : '🎤 버튼을 누르고 단어를 따라 말한 뒤, 아래 채점을 눌러 주세요') +
     '</div>' +
     '<div class="recnote">녹음한 소리는 이 기기 안에서만 쓰고, 어디에도 저장되지 않아요.' +
       (rs.transcript ? ' 말한 내용: “' + esc(rs.transcript) + '”' : '') + '</div>' +
     '<div class="micwarn" data-micwarn="' + i + '" style="display:none"></div>' +
-    (done ? '<div class="mark ok show" style="margin-top:10px">정답</div>' : '') +
-    '<div class="pe-slot" data-receres="' + i + '">' + pickle + '</div>' +
+    '<div class="recgrade">' +
+      '<div class="markcol" data-i="' + i + '">' + markHTML(q, i) + '</div>' +
+    '</div>' +
+    '<div class="revealrow">' + ((q.showReveal) ? recPronounceHTML(q) : '') + '</div>' +
   '</div>';
 }
 
+/* v15: 채점 뒤 보여 주는 모범 발음 + 강세·발음 해설 */
+function recPronounceHTML(q){
+  const w = String(q.word || '');
+  const prep = prepCache[w.toLowerCase()] || {};
+  const pos = prep.pos || WORD_POS[w.toLowerCase()] || guessPos(w);
+  const syl = spSyllables(w);
+  return '<div class="reveal sent rec-pron">' +
+    '<div class="rp-head"><span class="rp-lb">모범 발음</span>' + spStressWordHTML(w, true, pos) +
+      (prep.phonetic ? '<span class="sb-ph">' + esc(prep.phonetic) + '</span>' : '') +
+      '<button class="ibtn xs" type="button" data-say="' + esc(w) + '"><span class="ic">🔊</span><span class="lb">다시 듣기</span></button>' +
+    '</div>' +
+    '<span class="rko">' + pronKidTip(w, pos) + '</span>' +
+    '<span class="rko">🎤 ' + (syl.length > 1 ? '녹음한 내 목소리와 비교하며 색 표시한 박자를 조금 더 세게 말해 보세요.' : '짧은 단어는 한 번에 또박또박!') + '</span>' +
+  '</div>';
+}
 function setRecLabel(btn, icon, label){
   if(!btn) return;
   const ic = btn.querySelector('.ic'), lb = btn.querySelector('.lb');
@@ -5120,7 +5171,7 @@ async function toggleRecording(i){
   /* v12: 안드로이드 크롬은 녹음과 음성인식이 마이크를 다투면 인식이 비어 버린다 → 음성인식 단독 */
   if(isAndroidBrowser() && SRcls){ startSRSession(i); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
-    micWarn(i, '이 브라우저에서는 녹음을 쓸 수 없어요. 소리 내어 따라 읽은 뒤 <b>정답 확인(말하기 완료)</b>를 눌러 주세요.');
+    micWarn(i, '이 브라우저에서는 녹음을 쓸 수 없어요. 소리 내어 따라 읽은 뒤 <b>채점</b>을 눌러 주세요.');
     return;
   }
   try{
@@ -5159,10 +5210,8 @@ async function toggleRecording(i){
       const pb = $('#qlist [data-rec="play"][data-i="' + i + '"]');
       if(pb) pb.disabled = false;
       const s2 = $('#qlist [data-recstate="' + i + '"]');
-      if(s2) s2.innerHTML = '✅ 녹음 완료 · 조금 뒤 🐾 피클이 발음을 검토해 채점해요';
+      if(s2) s2.innerHTML = '✅ 녹음 완료 · 아래 채점을 눌러 모범 발음과 해설을 확인해요';
       saveState();
-      // v11: 피클이 발음을 검토해 자동 채점한다 (음성인식 최종 결과를 기다린다)
-      setTimeout(function(){ try{ recPickleRun(i); }catch(e){} }, 850);
     };
     rec.start();
     const rb = $('#qlist [data-rec="rec"][data-i="' + i + '"]');
@@ -5171,7 +5220,7 @@ async function toggleRecording(i){
     clearTimeout(recTimer);
     recTimer = setTimeout(function(){ if(recActive && recActive.idx === i) stopRecording(); }, 8000);
   }catch(err){
-    micWarn(i, '마이크를 쓸 수 없어요(권한 거부 또는 장치 없음). 그래도 괜찮아요 — 소리 내어 읽고 <b>정답 확인(말하기 완료)</b>를 눌러 주세요.');
+    micWarn(i, '마이크를 쓸 수 없어요(권한 거부 또는 장치 없음). 그래도 괜찮아요 — 소리 내어 읽고 <b>채점</b>을 눌러 주세요.');
   }
 }
 
@@ -5223,10 +5272,9 @@ function finishSRSession(sess){
     if(rb){ setRecLabel(rb, '🎙️', '다시 말하기'); rb.classList.remove('playing'); }
     const s2 = $('#qlist [data-recstate="' + i + '"]');
     if(s2) s2.innerHTML = rs.transcript
-      ? '🎤 인식된 말: “<b>' + esc(rs.transcript) + '</b>” · 조금 뒤 🐾 피클이 채점해요'
+      ? '🎤 인식된 말: “<b>' + esc(rs.transcript) + '</b>” · 아래 채점을 눌러 주세요'
       : '😶 음성인식이 말을 못 들었어요. 한 번 더 크게 말해 볼까요?';
     saveState();
-    setTimeout(function(){ try{ recPickleRun(i); }catch(e){} }, 500);
   }, 700);
 }
 
@@ -5238,29 +5286,6 @@ function playRecording(i){
     const p = a.play();
     if(p && p.catch) p.catch(function(){ toast('녹음을 재생하지 못했어요.'); });
   }catch(e){ toast('녹음을 재생하지 못했어요.'); }
-}
-
-function finishSpeaking(i){
-  const q = state.exam && state.exam.questions[i];
-  if(!q) return;
-  const prev = q.ok;
-  q.ok = true; q.showReveal = false; q.showConfirm = false; q.empty = false;
-  const card = $('#qlist .q[data-i="' + i + '"]');
-  const box = card && card.querySelector('[data-reci="' + i + '"]');
-  if(box){
-    let m = box.querySelector('.mark');
-    if(!m){ m = document.createElement('div'); m.className = 'mark'; box.appendChild(m); }
-    m.className = 'mark ok show';
-    m.textContent = '정답';
-  }
-  if(prev !== true){
-    applyStat(q, true);
-    examCombo += 1;
-    triggerCorrectFx(i, examCombo);
-  }
-  updateScorePill();
-  updateSubmitMsg();
-  saveState();
 }
 
 function renderExam(){
@@ -5285,8 +5310,13 @@ function renderExam(){
     if(!q.mode) q.mode = 'ink';
     const typing = q.mode === 'type';
     const cls = q.ok === true ? ' correct' : (q.ok === false ? ' wrong' : '');
+    // v15: '예문 빈칸'(4번) 문제의 스피커는 정답이 채워진 문장 전체를 읽는다
+    const sentText = q.type === 4 ? sentFull(q) : '';
+    const spkBtn = (q.type === 4 && String(sentText).trim())
+      ? '<button class="spk sent" type="button" data-say-sentence="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 문장 듣기" title="문장 전체 듣기">🔊</button>'
+      : '<button class="spk" type="button" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>';
     return '<article class="q' + cls + '" data-i="' + i + '">' +
-      '<button class="spk" type="button" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>' +
+      spkBtn +
       '<div class="qbody">' +
         '<div class="qtop"><span class="qno">' + (i+1) + '</span>' +
           '<span class="badge ' + meta.cls + '">' + meta.label + '</span>' +
@@ -5327,7 +5357,8 @@ function updateQuestionUI(i){
   const col = card.querySelector('.markcol');
   if(col) col.innerHTML = markHTML(q, i);
   const rrow = card.querySelector('.revealrow');
-  if(rrow) rrow.innerHTML = ((q.type === 4 && q.showReveal) ? revealSentenceHTML(q) : '');
+  if(rrow) rrow.innerHTML = (q.type === 4 && q.showReveal) ? revealSentenceHTML(q)
+    : ((q.type === 5 && q.showReveal) ? recPronounceHTML(q) : '');
   fillSentenceKo(card);
 }
 
@@ -5578,12 +5609,17 @@ function submitExam(){
   const prevOk = ex.questions.map(function(q){ return q.ok; });
 
   ex.questions.forEach(function(q, i){
-    if(q.type === 5) return;
+    if(q.type === 5){
+      /* v15: 말하기도 채점 전이면 해설·정답/오답 선택을 열어 둔다 */
+      if(q.ok === null){ q.showReveal = true; q.showConfirm = true; if(firstPending === -1) firstPending = i; }
+      if(q.ok === false && firstWrong === -1) firstWrong = i;
+      return;
+    }
     if(q.mode === 'type'){
       q.ok = gradeQuestion(q, i);
       applyStat(q, q.ok);
       q.empty = !String(q.user || '').trim();
-      q.showReveal = false;
+      q.showReveal = true;   // v15: 제출 후 오답도 모범 정답 표시
       q.showConfirm = false;
     } else if(!hasInk(q)){
       q.ok = false; q.empty = true;
@@ -6247,19 +6283,19 @@ function renderSummary(celebrate){
           '<div class="wph">' + (prep.phonetic ? esc(prep.phonetic) : '') +
             (posEn(prep.pos || WORD_POS[String(it.en).toLowerCase()] || guessPos(it.en)) ? (prep.phonetic ? ' · ' : '') + esc(posKoEn(prep.pos || WORD_POS[String(it.en).toLowerCase()] || guessPos(it.en))) : '') + '</div>' +
         '</div>' +
-        '<div class="wnote">' +
-          '<div class="wnote-head">' +
-            '<span class="wnote-lb">✍️ 한 줄 노트</span>' +
-            '<span class="wnote-tools">' +
-              '<button class="wbtn icn' + (slot.guide ? ' on' : '') + '" type="button" data-snote-guide="' + esc(it.en) + '" title="따라쓰기 가이드 켜기/끄기" aria-pressed="' + (slot.guide ? 'true' : 'false') + '" aria-label="' + esc(it.en) + ' 따라쓰기 가이드">✏️</button>' +
-              '<button class="wbtn icn" type="button" data-snote-clear="' + esc(it.en) + '" title="한 줄 노트 지우기" aria-label="' + esc(it.en) + ' 한 줄 노트 지우기">🗑️</button>' +
-            '</span>' +
-          '</div>' +
-          '<canvas class="ink en wnoteCv" data-word="' + esc(it.en) + '" data-kind="en" aria-label="' + esc(it.en) + ' 한 줄 영어노트"></canvas>' +
-        '</div>' +
         '<div class="wko"><span class="wkotx">' + esc(it.ko) + '</span>' +
           '<a class="dictbtn sm" href="' + NA_DICT + encodeURIComponent(it.en) + '" target="_blank" rel="noopener noreferrer" title="' + esc(it.en) + ' 네이버 영어사전 검색" aria-label="' + esc(it.en) + ' 네이버 영어사전 검색">🔍</a>' +
         '</div>' +
+      '</div>' +
+      '<div class="wnote wnote-wide">' +
+        '<div class="wnote-head">' +
+          '<span class="wnote-lb">✍️ 한 줄 노트 · <b>' + esc(it.en) + '</b> 4번 따라쓰기</span>' +
+          '<span class="wnote-tools">' +
+            '<button class="wbtn icn' + (slot.guide ? ' on' : '') + '" type="button" data-snote-guide="' + esc(it.en) + '" title="따라쓰기 가이드 켜기/끄기" aria-pressed="' + (slot.guide ? 'true' : 'false') + '" aria-label="' + esc(it.en) + ' 따라쓰기 가이드">✏️</button>' +
+            '<button class="wbtn icn" type="button" data-snote-clear="' + esc(it.en) + '" title="한 줄 노트 지우기" aria-label="' + esc(it.en) + ' 한 줄 노트 지우기">🗑️</button>' +
+          '</span>' +
+        '</div>' +
+        '<canvas class="ink en wnoteCv" data-word="' + esc(it.en) + '" data-kind="en" data-guide-max="4" aria-label="' + esc(it.en) + ' 한 줄 영어노트"></canvas>' +
       '</div>' +
       '<div class="dtitle">같은 어근의 파생어</div>' +
       '<ul class="dlist">' + rows + '</ul>' +
@@ -6270,7 +6306,6 @@ function renderSummary(celebrate){
     '</article>';
   }).join('');
   paintSummaryInk();
-  try{ dlgRefreshAll(); }catch(e){}
   $('#celebration').classList.toggle('show', !!(celebrate || (ex && ex.allCorrect)));
   const wrongN = wrongWords().length;
   const hint = $('#reviewHint');
@@ -7175,6 +7210,35 @@ async function sayWord(word, btn){
   speak(word);
 }
 
+/* ---------- v15: 문장 전체 읽기 (시험 탭 '예문 빈칸' 카드 🔊) ---------- */
+function sentenceSpeechText(text){
+  return String(text == null ? '' : text)
+    .replace(/_{1,}/g, ' ')      // 빈칸 기호가 그대로 읽히지 않게 제거
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function saySentence(text, btn){
+  voiceStopAll();          // 다른 발음/말풍선 음성과 겹치지 않게 정리
+  if(typeof BubbleVoice !== 'undefined') BubbleVoice.stop();
+  if(typeof GameAudio !== 'undefined') GameAudio.duckBgm(2600);
+  const t = sentenceSpeechText(text);
+  if(btn){ btn.classList.add('playing'); setTimeout(function(){ btn.classList.remove('playing'); }, 1600); }
+  if(!t) return;
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1;
+    const ms = Math.max(2200, Math.min(9000, t.length * 90));
+    wordAudioUntil = Date.now() + ms;
+    u.onend = function(){ wordAudioUntil = 0; };
+    u.onerror = function(){ wordAudioUntil = 0; };
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
 /* =========================================================
    10. 시험 시작 (프리패치 + 로딩)
    ========================================================= */
@@ -7469,6 +7533,8 @@ function bind(){
     if(next) next.focus();
   });
   $('#qlist').addEventListener('click', function(e){
+    const sspk = e.target.closest('[data-say-sentence]');
+    if(sspk){ saySentence(sspk.dataset.saySentence, sspk); return; }
     const spk = e.target.closest('[data-say]');
     if(spk){ sayWord(spk.dataset.say, spk); return; }
 
@@ -7478,12 +7544,10 @@ function bind(){
       const act = rb.dataset.rec;
       if(act === 'rec') toggleRecording(ri);
       else if(act === 'play') playRecording(ri);
-      else if(act === 'done') finishSpeaking(ri);
       return;
     }
 
     const rv = e.target.closest('[data-receval]');
-    if(rv){ recPickleRun(Number(rv.getAttribute('data-receval'))); return; }
 
     const vb = e.target.closest('[data-verdict]');
     if(vb){
@@ -7495,12 +7559,9 @@ function bind(){
       q.ok = vb.dataset.verdict === '1';
       q.locked = true;
       applyStat(q, q.ok);
-      if(q.ok){
-        q.empty = false;
-        q.showReveal = true;
-      } else {
-        q.showReveal = false;
-      }
+      // v15: '오답'으로 판정해도 정답 때와 똑같이 모범 정답·해설을 열어 준다
+      if(q.ok) q.empty = false;
+      q.showReveal = true;
       updateQuestionUI(i);
       updateScorePill();
       updateSubmitMsg();
@@ -7553,12 +7614,22 @@ function bind(){
       saveState();
     } else if(act === 'grade'){
       if(q.locked){ toast('이미 판정한 문제예요. 한 번만 누를 수 있어요.'); return; }
+      /* v15: 말하기(5번)도 '채점' 한 번으로 모범 발음·강세 해설을 열고, 정답/오답을 고르게 한다 */
+      if(q.type === 5){
+        q.empty = false;
+        q.showReveal = true;
+        q.showConfirm = true;
+        updateQuestionUI(i);
+        updateScorePill(); updateSubmitMsg(); saveState();
+        toast('모범 발음과 강세 해설을 보고 ⭕ 정답 · ❌ 오답을 눌러 주세요.');
+        return;
+      }
       const prev = q.ok;
       if(q.mode === 'type'){
         q.ok = gradeQuestion(q, i);
         applyStat(q, q.ok);
         q.empty = !String(q.user || '').trim();
-        q.showReveal = (q.ok === true);
+        q.showReveal = true;   // v15: 오답 자동 채점이어도 모범 정답 표시
         q.showConfirm = false;
         updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
         if(q.ok === true){
@@ -7580,7 +7651,7 @@ function bind(){
         }
       } else {
         if(!hasInk(q)){
-          q.ok = false; q.empty = true; q.showReveal = false; q.showConfirm = false;
+          q.ok = false; q.empty = true; q.showReveal = true; q.showConfirm = false;   // v15: 미입력 오답도 해설 표시
           applyStat(q, false);
           updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
           examCombo = 0; wrongHits += 1; updateComboPill();
@@ -7588,7 +7659,7 @@ function bind(){
         } else {
           q.empty = false; q.showReveal = (q.ok === true); q.showConfirm = true;
           updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
-          toast('확인 후 정답·오답을 눌러 주세요. 정답을 맞히면 모범 답안이 열려요!');
+          toast('확인 후 정답·오답을 눌러 주세요. 정답·오답 모두 모범 답안이 열려요!');
         }
       }
     }
@@ -7974,24 +8045,41 @@ function spStressIndex(word, pos){
   return (pos === 'verb') ? 1 : 0;
 }
 function spStressGuide(word, pos){
+  /* v15: 하이픈·대문자 없이, 강세 음절 글자만 그대로 돌려준다 (decide → cide) */
   const syl = spSyllables(word);
   if(syl.length < 2) return '';
   const idx = spStressIndex(word, pos);
-  return syl.map(function(s, i){ return i === idx ? String(s).toUpperCase() : s; }).join('-');
+  return String(syl[idx] || '');
 }
 function spStressOrdinal(word, pos){
   const idx = spStressIndex(word, pos);
   return ['첫', '두', '세', '네', '다섯'][idx] || '첫';
 }
+/* v15: 단어의 스펠링·대소문자는 그대로 두고, 강세 음절 글자만 색으로 강조한다.
+   예) decide → de<b class="str">cide</b>  (하이픈 없음, 대문자 변환 없음) */
+function spStressSplitHTML(rawWord, pos){
+  const raw = String(rawWord == null ? '' : rawWord);
+  const clean = raw.toLowerCase().replace(/[^a-z']/g, '');
+  const syl = spSyllables(clean);
+  if(syl.length < 2) return esc(raw);
+  const idx = spStressIndex(clean, pos);
+  let acc = 0;
+  const ranges = syl.map(function(x){ const r = [acc, acc + x.length]; acc += x.length; return r; });
+  const r0 = ranges[idx] || ranges[0];
+  let letters = 0, startRaw = -1, endRaw = -1;
+  for(let i = 0; i < raw.length; i++){
+    if(/[A-Za-z']/.test(raw.charAt(i))){
+      if(letters === r0[0] && startRaw < 0) startRaw = i;
+      letters++;
+      if(letters === r0[1]){ endRaw = i + 1; break; }
+    }
+  }
+  if(startRaw < 0 || endRaw < 0 || endRaw > raw.length) return esc(raw);
+  return esc(raw.slice(0, startRaw)) + '<b class="str">' + esc(raw.slice(startRaw, endRaw)) + '</b>' + esc(raw.slice(endRaw));
+}
 function spStressWordHTML(word, isKey, pos){
-  const syl = spSyllables(word);
   const cls = 'wrd' + (isKey ? ' keyw' : '');
-  if(syl.length < 2) return '<span class="' + cls + '">' + esc(word) + '</span>';
-  const idx = spStressIndex(word, pos);
-  const html = syl.map(function(s, i){
-    return (i === idx) ? '<b class="str">' + esc(String(s).toUpperCase()) + '</b>' : esc(s);
-  }).join('-');
-  return '<span class="' + cls + '">' + html + '</span>';
+  return '<span class="' + cls + '">' + spStressSplitHTML(word, pos) + '</span>';
 }
 function spSentenceHTML(en, focus, pos, plain){
   /* v12: plain=true면 강세 기호(대문자 음절·하이픈·색) 없이 맨 문장으로 */
@@ -8528,54 +8616,34 @@ async function dlgStart(word){
   if(dlgSess && dlgSess.word === key){ dlgStop(); return; }
   if(dlgSess){ dlgStop(); }
   const st = dlgStore(word);
-  const SRcls = window.SpeechRecognition || window.webkitSpeechRecognition;
-  /* v12: 안드로이드(갤럭시 탭/폰 크롬)는 녹음과 음성인식이 마이크를 다퉈 인식이 거의 비어 버린다
-     → 음성인식 단독으로 듣고, 녹음 파일은 만들지 않는다 */
-  const srOnly = isAndroidBrowser() && !!SRcls;
-  let stream = null;
   dlgLive(word, '');
-  if(!srOnly){
-    dlgSetStatus(word, '🎙️ 마이크를 준비하고 있어요…');
-    try{
-      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no getUserMedia');
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    }catch(e){
-      dlgSetStatus(word, '⚠️ 마이크를 쓸 수 없어요. 주소창의 마이크 허용을 켜거나, 크롬에서 다시 열어 주세요.', true);
-      return;
-    }
-  }
-  const sess = { word: key, stream: stream, srOnly: srOnly, chunks: [], frames: [], conf: [], transcript: '', t0: performance.now(), ms: 0 };
-  dlgSess = sess;
-  sess.onLive = function(txt){ dlgLive(word, txt); };
-  sess.onConflict = function(code){
-    /* 마이크 충돌 감지 → 녹음을 끄고 음성인식만으로 계속 듣는다 */
-    if(sess.rec && sess.rec.state !== 'inactive'){ try{ sess.rec.onstop = null; sess.rec.stop(); }catch(e){} }
-    sess.rec = null;
-    try{ if(sess.stream) sess.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
-    sess.stream = null;
-    sess.srOnly = true;
-    dlgSetStatus(word, '<span class="recdot"></span>🎤 음성인식만으로 다시 듣고 있어요. 문장을 한 번 더 읽어 주세요.');
-  };
-  await startSpeechProbe(sess);
-  if(srOnly){
-    sess.onLive(sess.transcript);
-    dlgSetStatus(word, '<span class="recdot"></span>🎤 음성인식으로 듣고 있어요… B(내 차례) 문장을 읽어 보세요. (최대 20초)');
-    dlgUpdateButtons(word);
-    setTimeout(function(){ if(dlgSess === sess) dlgStop(); }, 20000);
+  /* v15: 음성인식을 함께 돌리지 않으므로 안드로이드 크롬에서도 MediaRecorder 순수 녹음을 그대로 쓴다 */
+  if(typeof MediaRecorder === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    dlgSetStatus(word, '⚠️ 이 브라우저에서는 녹음을 쓸 수 없어요. 크롬에서 열어 주세요.', true);
     return;
   }
+  dlgSetStatus(word, '🎙️ 마이크를 준비하고 있어요…');
+  let stream = null;
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  }catch(e){
+    dlgSetStatus(word, '⚠️ 마이크를 쓸 수 없어요. 주소창의 마이크 허용을 켜거나, 크롬에서 다시 열어 주세요.', true);
+    return;
+  }
+  const sess = { word: key, stream: stream, chunks: [], t0: performance.now(), ms: 0 };
+  dlgSess = sess;
   let rec = null;
   try{ rec = new MediaRecorder(stream); }
   catch(e){
-    dlgSetStatus(word, '⚠️ 이 브라우저에서는 녹음을 쓸 수 없어요. 크롬에서 열어 주세요.', true);
-    stopSpeechProbe(sess); try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e2){}
+    try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e2){}
     dlgSess = null;
+    dlgSetStatus(word, '⚠️ 이 브라우저에서는 녹음을 쓸 수 없어요. 크롬에서 열어 주세요.', true);
     return;
   }
   sess.rec = rec;
   rec.ondataavailable = function(e){ if(e.data && e.data.size) sess.chunks.push(e.data); };
   rec.onstop = function(){ dlgFinish(sess); };
-  try{ rec.start(); }catch(e){ dlgSetStatus(word, '⚠️ 녹음을 시작하지 못했어요.', true); }
+  try{ rec.start(); }catch(e){ dlgSetStatus(word, '⚠️ 녹음을 시작하지 못했어요.', true); return; }
   dlgSetStatus(word, '<span class="recdot"></span>녹음 중… B(내 차례) 문장을 읽어 보세요. (최대 20초)');
   dlgUpdateButtons(word);
   setTimeout(function(){ if(dlgSess === sess) dlgStop(); }, 20000);
@@ -8583,15 +8651,7 @@ async function dlgStart(word){
 function dlgStop(){
   const sess = dlgSess;
   if(!sess) return;
-  if(sess.srOnly || !sess.rec){
-    stopSpeechProbe(sess);
-    try{ if(sess.stream) sess.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
-    /* 음성인식 최종 결과가 늦게 도착할 수 있어 조금 기다렸다 마무리 */
-    setTimeout(function(){ dlgFinish(sess); }, 650);
-    return;
-  }
   try{ if(sess.rec && sess.rec.state !== 'inactive') sess.rec.stop(); }catch(e){}
-  stopSpeechProbe(sess);
   try{ if(sess.stream) sess.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
 }
 function dlgFinish(sess){
@@ -8603,28 +8663,16 @@ function dlgFinish(sess){
     st.blob = blob;
     st.url = URL.createObjectURL(blob);
   }else{
-    st.blob = null;   /* v12: 음성인식 단독 모드에서는 녹음 파일이 없다 */
+    st.blob = null;
     st.url = '';
   }
   st.ms = sess.ms || Math.round(performance.now() - (sess.t0 || performance.now()));
-  st.frames = (sess.frames || []).slice();
-  st.transcript = String(sess.transcript || '').trim();
-  st.confidence = spConfidence(sess);
-  st.srError = !!sess.srError;
-  st.result = null;
   dlgSess = null;
   dlgUpdateButtons(word);
-  const hasVoice = !!st.transcript;
   dlgLive(word, '');
-  dlgSetStatus(word, '✅ ' + (sess.srOnly ? '음성인식 완료' : '녹음 완료') + ' (' + (st.ms / 1000).toFixed(1) + '초)' +
-    (hasVoice ? ' · 말한 내용: “' + esc(st.transcript) + '”' : ' · 음성인식은 아직 결과가 없어요') +
-    '<br>' + (st.url ? '▶️ 듣기로 확인하고 ' : '') + '🐾 피클 발음 평가를 눌러 보세요.', !hasVoice && !(window.SpeechRecognition || window.webkitSpeechRecognition));
-  setTimeout(function(){
-    const st2 = dlgStore(word);
-    if(sess.transcript) st2.transcript = String(sess.transcript).trim();
-    st2.confidence = spConfidence(sess);
-    dlgUpdateButtons(word);
-  }, 900);
+  dlgSetStatus(word, st.url
+    ? '✅ 녹음 완료 (' + (st.ms / 1000).toFixed(1) + '초) · ▶️ 내 목소리로 다시 듣고, 아래 🔤 강세·발음 포인트를 보고 한 번 더 말해 보세요.'
+    : '⚠️ 녹음 파일을 만들지 못했어요. 한 번 더 녹음해 보세요.', !st.url);
 }
 function dlgPlay(word){
   const st = dlgStore(word);
@@ -8679,68 +8727,36 @@ function dlgLineFeedback(frames, ms, lines){
   }
   return out;
 }
-function dlgEvaluate(word){
-  const st = dlgStore(word);
-  const item = dlgItemFor(word);
-  const dlg = dialogueFor(item);
-  const my = dlg.lines.filter(function(l){ return l[0] === 'B'; }).map(function(l){
-    return { who: 'B', en: l[1], ko: l[2] };
-  });
-  const target = my.map(function(l){ return l.en; }).join(' ');
-  const res = evaluateSpeech({
-    target: target, transcript: st.transcript, confidence: st.confidence,
-    frames: st.frames, ms: st.ms, srError: st.srError
-  });
-  res.lines = dlgLineFeedback(st.frames, st.ms, my);
-  const guide = spStressGuide(item.en, item.pos);
-  res.stressNote = '핵심 단어 <b>"' + esc(item.en) + '"</b>는 ' +
-    (guide ? '<b>' + esc(guide) + '</b>처럼 ' + spStressOrdinal(item.en, item.pos) + ' 번째 음절을 세게' : '<b>단어 전체를 세게</b>') +
-    ', 문장에서는 <b>가장 중요한 낱말</b>에 힘을 주세요.';
-  return res;
-}
-function dlgResultHTML(word, res){
-  if(!res) return '';
-  const item = dlgItemFor(word);
-  const note = res.hasSR
-    ? '점수는 <b>말한 단어 일치도(' + res.pct + '%)</b>와 <b>음성인식 신뢰도</b>를 함께 계산했어요.'
-    : srNote();
-  return peCardHTML(res, {
-    title: '피클 발음 평가 · ' + item.en,
-    lines: res.lines,
-    stress: res.stressNote,
-    note: note
-  });
-}
-function dlgRenderResult(word, res){
-  const root = dlgRoot(word);
-  dlgStore(word).result = res;
-  if(!root) return;
-  const box = root.querySelector('[data-dlg-result]');
-  if(!box) return;
-  box.innerHTML = dlgResultHTML(word, res);
-}
-function dlgRefreshAll(){
-  const list = document.querySelectorAll('#cards .talk');
-  for(let i=0;i<list.length;i++){
-    const k = list[i].getAttribute('data-dlgs');
-    const st = DLG_STATE[k];
-    const box = list[i].querySelector('[data-dlg-result]');
-    if(box && st && st.result && !box.innerHTML) box.innerHTML = dlgResultHTML(k, st.result);
-    try{ dlgUpdateButtons(k); }catch(e){}
-    if(st && st.url){
-      const s2 = list[i].querySelector('[data-dlg-status]');
-      if(s2 && !s2.textContent.trim()) s2.textContent = '✅ 녹음이 저장돼 있어요. ▶️ 듣기로 확인하거나 🐾 피클 발음 평가를 눌러 보세요.';
-    }
+/* v15: 정리 탭 대화 카드의 강세·발음 포인트 해설 (7살 눈높이) */
+function pronKidTip(word, pos){
+  const w = String(word || '');
+  const syl = spSyllables(w);
+  if(!syl.length) return '';
+  if(syl.length <= 1){
+    return '한 박자짜리 짧은 단어예요. <b>' + esc(w) + '</b>를 또박또박 한 번에, 끝소리를 살짝 살려 말해 보세요.';
   }
+  const idx = spStressIndex(w, pos);
+  const strong = String(syl[idx] || '');
+  const ord = spStressOrdinal(w, pos);
+  return '<b>' + esc(w) + '</b>는 ' + syl.length + '박자로 말해요. 색으로 표시한 <b class="str">' + esc(strong) +
+    '</b>(' + ord + ' 번째 박자)만 조금 크고 길게, 나머지 ' + (syl.length - 1) +
+    '박자는 가볍고 짧게 붙여 주세요. 대화 문장을 읽을 때도 이 단어만 살짝 세게!';
 }
-function dlgRunEval(word){
-  const st = dlgStore(word);
-  /* v12: 안드로이드 음성인식 단독 모드는 녹음 파일 없이 인식된 말로만 평가한다 */
-  if(!st.url && !String(st.transcript || '').trim()){ toast('먼저 🎙️ 녹음해 주세요.'); return; }
-  const res = dlgEvaluate(word);
-  dlgRenderResult(word, res);
-  const root = dlgRoot(word);
-  if(root) root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function stressGuideHTML(item){
+  const word = String((item && item.en) || '');
+  if(!word) return '';
+  const pos = (item && item.pos) || guessPos(word);
+  const prep = prepCache[dlgKeyOf(word)] || {};
+  return '<div class="stressbox" data-dlg-stress="' + esc(dlgKeyOf(word)) + '">' +
+    '<div class="sb-head">' +
+      '<span class="sb-lb">🔤 강세·발음 포인트</span>' +
+      '<button class="ibtn xs" type="button" data-say="' + esc(word) + '" title="모범 발음 듣기"><span class="ic">🔊</span><span class="lb">모범 발음</span></button>' +
+    '</div>' +
+    '<div class="sb-word">' + spStressWordHTML(word, true, pos) +
+      (prep.phonetic ? '<span class="sb-ph">' + esc(prep.phonetic) + '</span>' : '') +
+    '</div>' +
+    '<div class="sb-tip">' + pronKidTip(word, pos) + '</div>' +
+  '</div>';
 }
 
 function dialogueHTML(item){
@@ -8751,7 +8767,7 @@ function dialogueHTML(item){
   const hasRec = !!(st0 && st0.url);
   const busy = !!(dlgSess && dlgSess.word === key);
   const plainDlg = !!DLG_PLAIN[key];
-  const statusHTML = (st0 && st0.status) ? st0.status : 'B(내 차례) 문장을 읽고 녹음하면 피클이 발음을 들어 봐 줄게요.';
+  const statusHTML = (st0 && st0.status) ? st0.status : 'B(내 차례) 문장을 읽고 🎙️ 녹음해 보세요. ▶️ 내 목소리로 다시 들을 수 있어요.';
   const statusCls = 'talk-status' + ((st0 && st0.warn) ? ' warn' : '');
   const linesHtml = dlg.lines.map(function(l, i){
     const who = l[0], en = l[1], ko = l[2];
@@ -8782,10 +8798,9 @@ function dialogueHTML(item){
       '<button class="ibtn xs" type="button" data-dlg-stop' + (busy ? '' : ' disabled') + '><span class="ic">⏹️</span><span class="lb">정지</span></button>' +
       '<button class="ibtn xs" type="button" data-dlg-play' + (hasRec ? '' : ' disabled') + '><span class="ic">▶️</span><span class="lb">내 목소리</span></button>' +
       '<button class="ibtn xs" type="button" data-dlg-save' + (hasRec ? '' : ' disabled') + '><span class="ic">💾</span><span class="lb">저장</span></button>' +
-      '<button class="ibtn xs pickle" type="button" data-dlg-eval><span class="ic">🐾</span><span class="lb">피클 발음 평가</span></button>' +
     '</div>' +
     '<div class="' + statusCls + '" data-dlg-status>' + statusHTML + '</div>' +
-    '<div class="talk-result" data-dlg-result>' + ((DLG_STATE[key] && DLG_STATE[key].result) ? dlgResultHTML(key, DLG_STATE[key].result) : '') + '</div>' +
+    stressGuideHTML(item) +
   '</div>';
 }
 
@@ -8824,7 +8839,6 @@ function handleDialogueClick(e){
   if(e.target.closest('[data-dlg-stop]')){ dlgStop(); return true; }
   if(e.target.closest('[data-dlg-play]')){ dlgPlay(word); return true; }
   if(e.target.closest('[data-dlg-save]')){ dlgSave(word); return true; }
-  if(e.target.closest('[data-dlg-eval]')){ dlgRunEval(word); return true; }
   return true;
 }
 
@@ -8836,92 +8850,6 @@ function recStore(i){
   if(!REC_STATE[i]) REC_STATE[i] = { ms: 0, frames: [], transcript: '', confidence: null, srError: false, result: null };
   return REC_STATE[i];
 }
-function recPickleEval(i){
-  const q = state.exam && state.exam.questions[i];
-  if(!q) return null;
-  const st = recStore(i);
-  const res = evaluateSpeech({
-    target: q.word, transcript: st.transcript, confidence: st.confidence,
-    frames: st.frames, ms: st.ms, srError: st.srError
-  });
-  const guide = spStressGuide(q.word, (prepCache[q.word.toLowerCase()] || {}).pos);
-  res.stressNote = '핵심 단어 <b>"' + esc(q.word) + '"</b>는 ' +
-    (guide ? '<b>' + esc(guide) + '</b>처럼 ' + spStressOrdinal(q.word) + ' 번째 음절을 세게' : '<b>단어 전체를 힘 있게</b>') +
-    (spSyllables(q.word).length > 1 ? ' 읽어 주세요.' : ' 읽어 주세요. (짧은 단어는 끝자음을 살짝!)');
-  return res;
-}
-function recPickleSlim(res){
-  if(!res) return null;
-  return {
-    target: res.target, heard: res.heard, tokens: res.tokens, matched: res.matched, total: res.total,
-    pct: res.pct, confidence: res.confidence, hasSR: res.hasSR, score: res.score,
-    volume: res.volume ? { level: res.volume.level, levelDb: res.volume.levelDb } : null,
-    missed: res.missed, tips: res.tips, ms: res.ms, srError: res.srError,
-    stressNote: res.stressNote
-  };
-}
-function recPickleCard(q, res, graded, pass){
-  const note = (res.score == null
-      ? srNote()
-      : (graded
-        ? (pass ? '피클이 <b>정답</b>으로 채점했어요 (70점 이상). 점수와 해설은 아래 그대로 남겨 둘게요.'
-                : '피클이 아직 <b>정답으로 보기 어렵다</b>고 봤어요. 해설을 보고 한 번 더 말해 보세요. 그래도 괜찮으면 <b>정답 확인(말하기 완료)</b>를 눌러요.')
-        : '피클이 들어 본 결과예요. <b>정답 확인(말하기 완료)</b>를 누르면 채점에 반영돼요.'));
-  return peCardHTML(res, {
-    title: '피클 발음 검토 · ' + q.word,
-    stress: res.stressNote,
-    note: note
-  });
-}
-function recRenderPickle(i){
-  const box = document.querySelector('#qlist [data-receres="' + i + '"]');
-  if(!box) return;
-  const q = state.exam && state.exam.questions[i];
-  if(!q || !q.pickleRes){ box.innerHTML = ''; return; }
-  const pass = q.pickleScore == null ? null : q.pickleScore >= 70;
-  box.innerHTML = recPickleCard(q, q.pickleRes, pass !== null, pass);
-}
-function recApplyGrade(i, auto){
-  const q = state.exam && state.exam.questions[i];
-  if(!q) return false;
-  const res = q.pickleRes;
-  if(!res || res.score == null){
-    if(!auto) return false;
-    return false;
-  }
-  const pass = res.score >= 70;
-  const prev = q.ok;
-  q.ok = pass;
-  q.showReveal = false;
-  q.showConfirm = false;
-  q.empty = false;
-  if(prev !== pass){
-    applyStat(q, pass);
-    if(pass){ examCombo += 1; triggerCorrectFx(i, examCombo); }
-    else { examCombo = 0; triggerWrongFx(i); }
-    updateComboPill(); updateScorePill(); updateSubmitMsg(); saveState();
-  }
-  const box = document.querySelector('#qlist [data-reci="' + i + '"]');
-  if(box){
-    let m = box.querySelector('.mark');
-    if(!m){ m = document.createElement('div'); m.className = 'mark'; box.appendChild(m); }
-    m.className = 'mark ' + (pass ? 'ok' : 'no') + ' show';
-    m.textContent = pass ? '정답' : '다시';
-  }
-  recRenderPickle(i);
-  return true;
-}
-function recPickleRun(i){
-  const res = recPickleEval(i);
-  const q = state.exam && state.exam.questions[i];
-  if(!res || !q) return;
-  q.pickleRes = recPickleSlim(res);
-  q.pickleScore = res.score;
-  recRenderPickle(i);
-  if(res.score != null) recApplyGrade(i, true);
-  saveState();
-}
-
 /* =========================================================
    8.8 v11 · 영웅 5종 × 악당 5종 선택 + 전용 공격 모션
    ========================================================= */
@@ -9531,7 +9459,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v14',
+  version: 'v15',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
@@ -9556,6 +9484,9 @@ window.__vocabApp = {
   fireWebShot: fireWebShot,
   firePumpkinBomb: firePumpkinBomb,
   sayBubble: sayBubble,
+  saySentence: saySentence,
+  sentenceSpeechText: sentenceSpeechText,
+  sentFull: sentFull,
   timePenalty: timePenalty,
   goblinLaugh: function(){ GameAudio.playGoblinLaugh(); },
   renderPractice: renderPractice,
@@ -9604,40 +9535,7 @@ window.__vocabApp = {
   intonation: function(s2){ return intonationOf(s2); },
   syllables: function(w){ return spSyllables(w); },
   volume: spVolume,
-  dlgSim: function(word, transcript, opts){
-    opts = opts || {};
-    const st = dlgStore(word);
-    st.ms = opts.ms || 3000;
-    st.transcript = transcript || '';
-    st.confidence = (typeof opts.confidence === 'number') ? opts.confidence : null;
-    st.frames = opts.frames || (function(){
-      const out = [];
-      const ms = opts.ms || 3000;
-      for(let t=0;t<ms;t+=100){
-        const rise = (typeof opts.rise === 'number') ? opts.rise : 0;
-        const f = 150 + (rise * (t / ms)) + (Math.random() - 0.5) * 12;
-        out.push({ t: t, rms: (opts.peak || 0.05) * (0.75 + 0.25 * Math.sin(t / 300)), f0: f });
-      }
-      return out;
-    })();
-    st.url = st.url || 'blob:test';
-    const res = dlgEvaluate(word);
-    dlgRenderResult(word, res);
-    return { score: res.score, pct: res.pct, tokens: res.tokens, volume: res.volume, lines: res.lines, tips: res.tips };
-  },
-  dlgState: function(w){ return DLG_STATE[String(w||'').toLowerCase()]; },
-  recState: function(i){ return REC_STATE[i]; },
-  recSim: function(i, transcript, opts){
-    opts = opts || {};
-    const rs = recStore(i);
-    rs.ms = opts.ms || 2500;
-    rs.transcript = transcript || '';
-    rs.confidence = (typeof opts.confidence === 'number') ? opts.confidence : null;
-    rs.frames = opts.frames || [{ t: 0, rms: opts.peak || 0.05, f0: 160 }, { t: 600, rms: (opts.peak || 0.05) * 0.9, f0: 165 }, { t: 1200, rms: (opts.peak || 0.05) * 0.8, f0: 170 }, { t: 1800, rms: (opts.peak || 0.05) * 0.7, f0: 168 }];
-    recPickleRun(i);
-    const q = state.exam && state.exam.questions[i];
-    return q ? { score: q.pickleScore, ok: q.ok, pickle: q.pickleRes } : null;
-  }
+  recState: function(i){ return REC_STATE[i]; }
 };
 })();
 </script>
