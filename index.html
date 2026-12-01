@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>오늘의 영어 단어 · 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.17) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v17 (2026-12-01): 브랜드 제목을 'YUNU' STUDY ROOM(v.17)'로 변경(모든 화면 공통 헤더, 기존 영어 학습지 제목 문구 삭제·별도 버전 배지 제거). 첫 화면(윤우 학습지)의 큰 '윤우 학습지' 제목 삭제. 영어 학습지 홈 버튼을 '🏠 홈'으로 줄이고 탭바(입력·연습·시험·정리·복습) 오른쪽 끝으로 이동 — 태블릿·PC는 탭바 바로 오른쪽 빈공간(오른쪽 끝), 760px 이하는 제목 오른쪽 위 모서리, 480px 이하 작은 휴대폰은 제목을 줄여 '🏠 홈' 유지, 330px 이하에서만 🏠 아이콘 버튼으로 겹침 없이 배치. 입력부터 복습까지 모든 탭에서 동일. window.__vocabApp.version = 'v17'. -->
 <!-- v16 (2026-12-01): 첫 화면에 '윤우 학습지' 홈을 신설 — 지난주+이번주 2줄 달력(연습한 날은 과목 배지와 날짜별로 다른 '참 잘했어요/최고예요/멋져요/대단해요/슈퍼 윤우/짝짝짝' 칭찬 도장, 누르면 그날 연습 자료·PDF), 가로 3×세로 2 과목 버튼(영어 + 빈칸 5), 영어 학습지 상단 '🏠 윤우 학습지' 홈 버튼. 입력 탭의 '최근 연습한 단어 · 바로 불러오기' 박스 제거(아래 '예전 단어' 버튼만 유지). '오늘의 단어'를 한 줄에 2개씩 5줄(10개) 전체 폭 카드로, 단어 입력칸을 한 줄에 4개씩 4열×5줄(좁은 화면 2열) 카드형 그리드로 변경. 입력 탭 '예시' 버튼을 '연습 기록' 버튼으로 변경 → 날짜별 연습 자료 목록·미리보기·PDF 저장·삭제. 연습 탭 '단어 시험'을 누르면 연습한 단어(단어·품사·뜻)와 2줄 4선 노트에 따라 쓴 필기 캔버스를 'M월 D일 연습자료'로 localStorage(practiceRecords.v1)에 자동 저장하고, 순수 JS PDF 생성기(캔버스 → JPEG 페이지 → 다중 페이지 PDF)로 M월_D일_연습자료.pdf 다운로드. 복습 탭 '다시 시험'은 틀린 단어별 2문제씩 다양한 유형으로 항상 10문제를 만들어 시험 탭으로 이동. 버전 v16. -->
 <!-- v15 (2026-12-01): 시험 탭 '예문 빈칸' 문제 카드의 🔊 버튼이 단어가 아니라 정답 단어가 채워진 영어 문장 전체(예: "It is sunny today.")를 읽어 주도록 변경. 빈칸 기호는 음성에서 제거하고, 다른 유형(단어 발음·따라 말하기)은 기존처럼 단어를 읽음. 또 시험 탭에서 '오답' 판정(수동 오답·자동 오답 채점)일 때도 정답 판정과 똑같이 아래 모범 정답·해설 박스(뜻/스펠링/완성 문장과 한국어 해석/발음 검토)가 열리도록 수정. 버전 v15. -->
 <!-- v14 (2026-12-01): 복습 탭(틀린 단어 복습)의 파생어 목록 각 행에도 정리 탭과 같은 네이버 영어사전 돋보기(🔍) 버튼 추가. 파생어가 없을 때 나오는 안내 문구가 30px 첫 칸에 갇혀 세로로 깨지던 것을 행 전체 폭으로 펼침(grid-column:1/-1). 버전 v14. -->
@@ -1962,6 +1963,59 @@
   }
 
 .pkin.rockbomb{font-size:20px}
+
+  /* =========================================================
+     v17 · '🏠 윤우 학습지' 홈 버튼을 탭바 오른쪽 끝으로
+     탭바(nav) 다음에 버튼이 오도록 마크업 순서를 바꾸고,
+     .topright 안에서 탭 · 홈 버튼 순서를 고정한다.
+     ========================================================= */
+  .brand h1{letter-spacing:-.2px}
+  .brand h1 .verbadge{
+    display:inline;margin:0;padding:0;background:none;border:0;border-radius:0;
+    color:var(--gold);font-size:1em;font-weight:900;letter-spacing:0;
+    vertical-align:baseline;line-height:inherit;
+  }
+  .homehero{align-items:center;margin:4px 0 14px}
+  .homehero .hhint{margin:0;font-size:13px;color:#aab3c7;line-height:1.5}
+  .topright{justify-content:flex-end;flex-wrap:nowrap;gap:10px}
+  .topright .tabs{order:1;margin-left:0}
+  .topright .homebtn{order:2;flex:0 0 auto;align-self:center;margin-left:0}
+  /* 홈 화면이 아닐 때만 보이는 버튼이라는 규칙은 JS와 동일하게 유지 */
+
+  /* 761~900px: 브랜드가 위, 탭바+홈 버튼이 오른쪽 정렬로 아래 줄 */
+  @media (max-width:900px){
+    .topright{align-self:flex-end;margin-left:auto}
+  }
+
+  /* 휴대폰 폭: 홈 버튼을 제목 오른쪽 위 빈공간에, 탭바는 그 아래 전체 폭 */
+  @media (max-width:760px){
+    .top{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-top:12px}
+    .brand{order:1;flex:1 1 auto;min-width:0}
+    .topright{display:contents}
+    #homeBtn{order:2;flex:0 0 auto;margin-left:auto;align-self:center;padding:8px 14px;font-size:12.5px}
+    #homeBtn.hidden{display:none}
+    .topright .tabs{order:3;flex:1 1 100%;width:100%;margin-top:2px}
+  }
+
+  /* 작은 휴대폰: 제목을 조금 줄여 '🏠 홈' 버튼이 제목 옆 오른쪽 끝에 그대로 남게 */
+  @media (max-width:480px){
+    .brand{gap:9px}
+    .logo{width:38px;height:38px;border-radius:11px;font-size:19px}
+    .brand h1{font-size:17px}
+    #homeBtn{padding:7px 11px;font-size:12px;gap:4px;border-radius:12px}
+    #homeBtn .hic{font-size:14px}
+  }
+  @media (max-width:370px){
+    .logo{width:34px;height:34px;border-radius:10px;font-size:17px}
+    .brand h1{font-size:15px}
+    #homeBtn{padding:6px 9px;font-size:11px}
+  }
+  /* 아주 좁은 화면에서만 🏠 아이콘 버튼으로 */
+  @media (max-width:330px){
+    #homeBtn{width:38px;height:38px;padding:0;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+    #homeBtn .hlb{display:none}
+    #homeBtn .hic{font-size:18px;line-height:1}
+  }
 </style>
 </head>
 <body>
@@ -1970,12 +2024,11 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>오늘의 영어 단어 <span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">v16</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.17)</span></h1>
         <p>학습 → 연습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
     <div class="topright">
-      <button class="homebtn" id="homeBtn" type="button" title="윤우 학습지 홈으로 돌아가기"><span class="hic">🏠</span><span class="hlb">윤우 학습지</span></button>
       <nav class="tabs" id="tabs" role="tablist" aria-label="단계 선택">
         <button class="tab active" data-tab="input" role="tab" aria-selected="true"><span class="dot"></span>입력</button>
         <button class="tab" data-tab="practice" role="tab" aria-selected="false"><span class="dot"></span>연습</button>
@@ -1983,6 +2036,7 @@
         <button class="tab" data-tab="summary" role="tab" aria-selected="false" disabled><span class="dot"></span>정리</button>
         <button class="tab" data-tab="review" role="tab" aria-selected="false" disabled><span class="dot"></span>복습</button>
       </nav>
+      <button class="homebtn" id="homeBtn" type="button" title="첫 화면으로 돌아가기" aria-label="첫 화면으로 돌아가기"><span class="hic">🏠</span><span class="hlb">홈</span></button>
     </div>
   </header>
 
@@ -1990,10 +2044,7 @@
     <!-- ============ 윤우 학습지 홈 (v16) ============ -->
     <section class="panel" id="panel-home">
       <div class="homehero">
-        <div>
-          <h2>윤우 학습지</h2>
-          <p>달력에서 날짜를 누르면 그날 연습한 자료를 다시 보고 PDF로 받을 수 있어요.</p>
-        </div>
+        <p class="hhint">달력에서 날짜를 누르면 그날 연습한 자료를 다시 보고 PDF로 받을 수 있어요.</p>
         <div class="hhtoday" id="homeToday"></div>
       </div>
 
@@ -5136,7 +5187,7 @@ function renderPracticeRecordPages(rec){
   const words = (rec.words || []);
   const perPage = Math.max(1, Math.floor((H - M * 2 - HDR) / BLOCK));
   const totalPages = Math.max(1, Math.ceil(words.length / perPage));
-  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v16';
+  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v17';
   const pages = [];
   for(let p = 0; p < totalPages; p++){
     const cv = document.createElement('canvas');
@@ -5149,7 +5200,7 @@ function renderPracticeRecordPages(rec){
     ctx.fillText(rec.title || recordTitle(rec.ts), M + 32, M + 48);
     ctx.textAlign = 'right';
     ctx.fillStyle = '#9aa1b1'; ctx.font = '800 20px ' + PDF_FONT;
-    ctx.fillText('오늘의 영어 단어 · ' + appVer, W - M, M + 20);
+    ctx.fillText("YUNU' STUDY ROOM · " + appVer, W - M, M + 20);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#6b7280'; ctx.font = '600 22px ' + PDF_FONT;
     ctx.fillText(recordStamp(rec.ts), M + 32, M + 90);
@@ -10368,7 +10419,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v16',
+  version: 'v17',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
