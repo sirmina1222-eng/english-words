@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>YUNU' STUDY ROOM(v.18) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v18k (2026-12-01): 순차 학습 사이클 — 영어 학습지에 들어오면 입력만 열려 있고, (1) 단어 4개 이상 → 연습, (2) 연습 탭 모든 단어에 4선 노트 필기 1획 이상 또는 🔊 발음 듣기 → 단어 시험·시험 탭, (3) 시험 10문제 전부 저장/정답·오답 → 단어 정리·정리 탭, (4) 정리 탭 모든 단어에 한 줄 노트 필기·단어/대화 듣기·녹음 → 복습 탭·단어 복습 버튼, (5) 복습 탭 틀린 단어 모두 필기/듣기 → 하단 초기화 버튼 해금. 완료 전 클릭은 이동 대신 남은 일 안내 토스트. 앞 단계로 돌아가기는 자유. 입력 탭 초기화는 단어·진행 상태를 모두 리셋(학습 기록·예전 단어는 유지). 복습 탭 하단은 다시 시험(왼쪽) + 초기화(오른쪽)로 재배치, 초기화를 누르면 단어를 비우고 입력 탭으로. -->
 <!-- v18j (2026-12-01): 홈 달력을 2주 높이(스크롤 컨테이너)로 두고, 가장 오래된 학습 기록의 주(최소 12주 전)부터 이번 달 말/다음 주까지 모든 주를 렌더. 홈 진입 시 전주+이번주(맨 아래 2줄)로 자동 스크롤, 위로 올리면 과거 날짜·도장·과목 배지가 그대로 보임. 오른쪽 위 'M월 D일 (요일)' 배지를 버튼으로 만들어 누르면 오늘 2줄 위치로 부드럽게 복귀하고, 스크롤 위치에 따라 제목 옆 'YYYY년 M월' 라벨이 바뀜. -->
 <!-- v18i (2026-12-01): 첫 화면 영어 과목 카드 심플화 — 책 아이콘(📘) 대신 알파벳 아이콘(🔤), 카드에는 '영어'만 남기고 '단어 학습 · 연습 · 시험 · 복습'·'학습지 열기 →(N개 단어)' 문구 삭제. -->
 <!-- v18h (2026-12-01): 연습 탭 맨 위에 시험 탭 배틀 아레나처럼 position:sticky 로 붙는 '✨ 오늘의 단어' 요약 패널 추가 — 단어와 뜻을 한 줄 칩으로 보여 주고, 단어 수(4~20개)에 따라 열 수(2~5열)·글자 크기(xl~xs)를 자동 조정해 4줄 안에 들어가게 함. 작은 휴대폰(560px 이하)은 3열 + 패널 안 스크롤. -->
@@ -891,6 +892,15 @@
   .pst-item{display:flex;align-items:baseline;gap:6px;min-width:0;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.09);border:1px solid rgba(165,180,252,.2)}
   .pst-en{font-size:var(--pst-en,15px);font-weight:900;color:#fff;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
   .pst-ko{font-size:var(--pst-ko,12.5px);font-weight:800;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* v18k: 순차 학습 사이클 — 진행 안내 줄 · 완료 표시 · 잠긴 버튼 */
+  .cycleline{font-size:12.5px;font-weight:800;color:#c7d2fe;background:rgba(99,102,241,.16);border:1.5px dashed rgba(129,140,248,.45);border-radius:12px;padding:8px 12px;margin:0 0 12px;line-height:1.5}
+  .cycleline b{color:#fff}
+  .ibtn.locked{filter:saturate(.35);opacity:.62}
+  .pcard.cyc-done::after,.wcard.cyc-done::after,.rcard.cyc-done::after{
+    content:"✔ 완료";position:absolute;top:10px;right:12px;z-index:3;
+    font-size:10px;font-weight:900;color:#065f46;background:#d1fae5;border:1px solid #6ee7b7;border-radius:999px;padding:2px 8px;
+  }
+  .pcard.cyc-done,.wcard.cyc-done,.rcard.cyc-done{position:relative;box-shadow:0 0 0 2px rgba(16,185,129,.35)}
   .psticky[data-size="xl"]{--pst-en:21px;--pst-ko:15.5px}
   .psticky[data-size="lg"]{--pst-en:18px;--pst-ko:14px}
   .psticky[data-size="md"]{--pst-en:15.5px;--pst-ko:13px}
@@ -1186,6 +1196,7 @@
   .ibtn.hero.practice{background:linear-gradient(135deg,#2563eb 0%,#3730a3 100%)}
   .ibtn.hero.exam{background:linear-gradient(135deg,#ef2b47 0%,#a80f26 100%)}
   .ibtn.hero.random{background:linear-gradient(150deg,#ffd24a 0%,#f08a0c 30%,#c026d3 64%,#6d28d9 100%)}
+  .ibtn.hero.fresh{background:linear-gradient(135deg,#0d9488 0%,#065f46 100%)}
   .startbar .note{flex:1 1 100%;margin:0}
   /* 3열 균등 배치 — 입력 탭·연습 탭 공통 */
   .action3{
@@ -1362,6 +1373,8 @@
   .summaryfoot .action3{max-width:620px}
   .summaryfoot .note{font-size:12.5px;color:#9fb0d0;margin:0}
   .action3.reviewfoot{max-width:620px;margin:12px auto 0}
+  .action3.reviewfoot #reviewToList{grid-column:1}
+  .action3.reviewfoot #reviewResetBtn{grid-column:3}
   .action3.reviewfoot .slot-empty{display:block;min-height:1px}
   @media (max-width:560px){
     .summaryfoot .action3,.action3.reviewfoot{gap:9px}
@@ -2260,6 +2273,7 @@
         </div>
         <div class="count" id="practiceCount">0개 단어</div>
       </div>
+      <div class="cycleline" id="cyclePracticeLine"></div>
       <div class="plegend">모음 <b>a e i o u</b> 는 <span class="vwsample">빨간색</span>, 자음은 진한 검정으로 보여요.</div>
       <div class="pcards" id="practiceCards"></div>
       <div class="heropick" id="heroPickPractice" aria-label="함께 싸울 영웅 고르기"></div>
@@ -2269,7 +2283,7 @@
           <span class="slot-empty" aria-hidden="true"></span>
           <button class="ibtn hero exam" id="practiceStartBtn" type="button"><span class="ic">🚀</span><span class="lb">단어 시험</span></button>
         </div>
-        <span class="note">시험은 언제든 바로 시작할 수 있어요.</span>
+        <span class="note">모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 단어 시험이 열려요.</span>
       </div>
     </section>
 
@@ -2566,6 +2580,7 @@
           <p>같은 어근을 가진 파생어 3개씩 — 🔊 로 발음도, 🔍 로 네이버 영어사전도 확인해 보세요.</p>
         </div>
       </div>
+      <div class="cycleline" id="cycleSummaryLine"></div>
       <div class="celebration" id="celebration">🎉 <span>모든 문제를 맞혔어요! 오늘 단어 완벽 정리입니다.</span></div>
       <div class="cards" id="cards"></div>
       <div class="summaryfoot">
@@ -2587,6 +2602,7 @@
         </div>
       </div>
 
+      <div class="cycleline" id="cycleReviewLine"></div>
       <div class="rv-empty" id="rvEmpty">
         <span style="font-size:26px">🎉</span>
         <span id="rvEmptyText">이번 시험에서 틀린 단어가 없어요!</span>
@@ -2600,9 +2616,9 @@
       <div id="reviewList"></div>
 
       <div class="action3 reviewfoot">
-        <span class="slot-empty" aria-hidden="true"></span>
         <button class="ibtn hero exam" id="reviewToList" type="button"><span class="ic">🔄</span><span class="lb">다시 시험</span></button>
         <span class="slot-empty" aria-hidden="true"></span>
+        <button class="ibtn hero fresh" id="reviewResetBtn" type="button"><span class="ic">🧹</span><span class="lb">초기화</span></button>
       </div>
     </section>
   </main>
@@ -4825,6 +4841,7 @@ function setTab(tab){
   if(tab === 'summary') setTimeout(paintSummaryInk, 40);   /* v13: 한 줄 노트 4선 가이드가 보이도록 탭 전환 후 다시 그린다 */
   if(tab === 'review') setTimeout(paintReviewSlots, 40);
   if(tab === 'practice') renderPractice();
+  paintCycleDoneMarks();          /* v18k: 완료한 단어 카드에 ✔ 표시 */
   if(tab === 'input') renderOday();
   if(tab === 'home') renderHome();
   if(tab !== 'exam'){ try{ stopRecording(); }catch(e){} }
@@ -4835,20 +4852,145 @@ function setTab(tab){
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 
+/* =========================================================
+   v18k · 순차 학습 사이클 — 입력 → 연습 → 시험 → 정리 → 복습
+   앞 단계를 마쳐야 다음 탭/이동 버튼이 열린다. (되돌아가기는 자유)
+   ========================================================= */
+function cycleData(){
+  if(!state.cycle || typeof state.cycle !== 'object' || Array.isArray(state.cycle)) state.cycle = {};
+  const c = state.cycle;
+  if(!c.practice || typeof c.practice !== 'object' || Array.isArray(c.practice)) c.practice = {};
+  if(!c.summary || typeof c.summary !== 'object' || Array.isArray(c.summary)) c.summary = {};
+  if(!c.review || typeof c.review !== 'object' || Array.isArray(c.review)) c.review = {};
+  return c;
+}
+function cycleKey(word){ return String(word || '').trim().toLowerCase(); }
+function markCycle(where, word, kind){
+  const k = cycleKey(word);
+  if(!k) return;
+  const c = cycleData();
+  const box = c[where] || (c[where] = {});
+  const cur = box[k] || (box[k] = {});
+  if(cur[kind]) return;
+  cur[kind] = true;
+  saveState();
+  refreshTabs();
+}
+function cycleWordDone(where, word){
+  const c = cycleData();
+  const a = (c[where] || {})[cycleKey(word)] || {};
+  if(where === 'practice') return !!(a.ink || a.said);
+  if(where === 'summary') return !!(a.ink || a.listened || a.recorded);
+  return !!(a.ink || a.said);
+}
+function cycleProgress(where, list){
+  const arr = (list || []).filter(function(it){ return it && String(it.en || '').trim(); });
+  let done = 0;
+  arr.forEach(function(it){ if(cycleWordDone(where, it.en)) done++; });
+  return { total: arr.length, done: done, left: arr.length - done };
+}
+function cycleGates(){
+  const words = practiceWords();
+  const practice = cycleProgress('practice', words);
+  const practiceReady = words.length >= MIN_WORDS && practice.total > 0 && practice.left === 0;
+  const examExists = !!state.exam;
+  const examReady = examReadyForSummary();
+  const sumItems = (state.exam && state.exam.items) || [];
+  const summary = cycleProgress('summary', sumItems);
+  const summaryReady = sumItems.length > 0 && summary.left === 0;
+  const wrong = wrongWords();
+  const review = cycleProgress('review', wrong);
+  const reviewReady = !examExists ? false : (wrong.length === 0 ? true : review.left === 0);
+  return {
+    words: words.length,
+    practice: practice, practiceReady: practiceReady,
+    examExists: examExists, examReady: examReady,
+    summary: summary, summaryReady: summaryReady,
+    wrongCount: wrong.length, review: review, reviewReady: reviewReady
+  };
+}
+function tabGate(t){
+  const g = cycleGates();
+  if(t === 'input') return { ok: true };
+  if(t === 'practice'){
+    if(g.words < MIN_WORDS) return { ok: false, msg: '단어를 ' + MIN_WORDS + '개 이상 입력하면 연습이 열려요. (지금 ' + g.words + '개)' };
+    return { ok: true };
+  }
+  if(t === 'exam'){
+    if(g.examExists || g.practiceReady) return { ok: true };   /* 연습을 모두 마치면 시험 탭도 열린다 */
+    return { ok: false, msg: '연습 탭에서 모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 「단어 시험」이 열려요.' +
+      (g.practice.left ? ' (남은 단어 ' + g.practice.left + '개)' : '') };
+  }
+  if(t === 'summary'){
+    if(!g.examExists) return { ok: false, msg: '먼저 시험을 봐 주세요.' };
+    if(!g.examReady){
+      const left = state.exam ? state.exam.questions.filter(function(q){ return q.ok === null && !q.saved; }).length : 0;
+      return { ok: false, msg: '모든 문제의 저장 또는 정답·오답 채점을 먼저 마쳐 주세요! (남은 문제 ' + left + '개)' };
+    }
+    return { ok: true };
+  }
+  if(t === 'review'){
+    if(!g.examExists) return { ok: false, msg: '먼저 시험과 정리를 마쳐 주세요.' };
+    if(!g.summaryReady){
+      return { ok: false, msg: '정리 탭에서 모든 단어를 한 번씩 써 보거나 🔊 들어 보면 복습이 열려요. (남은 단어 ' + g.summary.left + '개)' };
+    }
+    return { ok: true };
+  }
+  return { ok: true };
+}
+function updateCycleHints(g){
+  g = g || cycleGates();
+  const pl = $('#cyclePracticeLine');
+  if(pl) pl.innerHTML = g.words < MIN_WORDS
+    ? '단어를 <b>' + MIN_WORDS + '개 이상</b> 입력하면 연습이 열려요. (지금 ' + g.words + '개)'
+    : (g.practiceReady
+      ? '✅ 모든 단어 연습 완료! <b>단어 시험</b>과 <b>시험</b> 탭이 열렸어요.'
+      : '연습한 단어 <b>' + g.practice.done + ' / ' + g.practice.total + '</b> · 남은 <b>' + g.practice.left + '개</b> 단어를 4선 노트에 써 보거나 🔊 발음을 들어 보세요.');
+  const sl = $('#cycleSummaryLine');
+  if(sl) sl.innerHTML = g.summaryReady
+    ? '✅ 모든 단어 정리 완료! <b>단어 복습</b>과 <b>복습</b> 탭이 열렸어요.'
+    : '정리한 단어 <b>' + g.summary.done + ' / ' + g.summary.total + '</b> · 남은 <b>' + g.summary.left + '개</b> 단어를 한 줄 노트에 써 보거나 🔊 단어·대화를 들어 보세요.';
+  const rl = $('#cycleReviewLine');
+  if(rl) rl.innerHTML = g.wrongCount === 0
+    ? '🎉 틀린 단어가 없어요. 오른쪽 <b>초기화</b>로 새 학습을 시작할 수 있어요.'
+    : (g.reviewReady
+      ? '✅ 복습 완료! 오른쪽 <b>초기화</b>로 새 학습을 시작할 수 있어요.'
+      : '복습한 단어 <b>' + g.review.done + ' / ' + g.review.total + '</b> · 남은 <b>' + g.review.left + '개</b> 단어를 4선 노트에 써 보거나 🔊 들어 보세요.');
+  const ps = $('#practiceStartBtn'); if(ps) ps.classList.toggle('locked', !g.practiceReady);
+  const tr = $('#toReviewBtn'); if(tr) tr.classList.toggle('locked', !g.summaryReady);
+  const rr = $('#reviewResetBtn'); if(rr) rr.classList.toggle('locked', !g.reviewReady);
+  const gs = $('#goSummaryBtn'); if(gs) gs.classList.toggle('locked', !g.examReady);
+}
+function paintCycleDoneMarks(){
+  $$('#practiceCards .pcard').forEach(function(el){ el.classList.toggle('cyc-done', cycleWordDone('practice', el.dataset.word)); });
+  $$('#cards .wcard').forEach(function(el){ el.classList.toggle('cyc-done', cycleWordDone('summary', el.dataset.sumword)); });
+  $$('#reviewList .rcard').forEach(function(el){ el.classList.toggle('cyc-done', cycleWordDone('review', el.dataset.rword)); });
+}
+function resetCycle(showToast){
+  state.words = Array.from({ length: 5 }, function(){ return { en:'', ko:'' }; });
+  state.exam = null;
+  state.cycle = { practice:{}, summary:{}, review:{} };
+  try{ clearRecordings(); }catch(e){}
+  renderRows();
+  renderExam();
+  saveState();
+  refreshTabs();
+  setTab('input');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if(showToast !== false) toast('단어를 모두 지우고 학습을 처음부터 다시 시작해요. (학습 기록·예전 단어는 그대로예요)');
+}
 function refreshTabs(){
-  const filled = practiceWords().length;
-  const ready = examReadyForSummary();
   $$('.tab').forEach(function(b){
     const t = b.dataset.tab;
     if(t === 'input') return;
-    if(t === 'practice'){ b.disabled = (filled < MIN_WORDS && !state.exam); return; }
-    if(t === 'summary'){
-      b.disabled = !state.exam;                       /* 시험 전에만 비활성 */
-      b.classList.toggle('tablock', !!state.exam && !ready);   /* 미완료면 🔒 표시 + 클릭 시 안내 */
-      return;
-    }
-    b.disabled = !state.exam;
+    const gate = tabGate(t);
+    b.disabled = false;                                  /* 잠긴 탭도 눌러서 안내를 볼 수 있게 */
+    b.classList.toggle('tablock', !gate.ok);
+    b.setAttribute('aria-disabled', gate.ok ? 'false' : 'true');
   });
+  const g = cycleGates();
+  updateCycleHints(g);
+  paintCycleDoneMarks();
 }
 
 /* =========================================================
@@ -7664,7 +7806,7 @@ function renderSummary(celebrate){
       '</li>';
     }).join('');
     const slot = summaryInkSlot(it.en);
-    return '<article class="wcard" style="animation-delay:' + (i*45) + 'ms">' +
+    return '<article class="wcard" data-sumword="' + esc(it.en) + '" style="animation-delay:' + (i*45) + 'ms">' +
       '<div class="whead">' +
         '<button class="spk" type="button" data-say="' + esc(it.en) + '" aria-label="' + esc(it.en) + ' 발음 듣기" title="발음 듣기">🔊</button>' +
         '<div class="wnamewrap"><div class="wname">' + esc(it.en) + '</div>' +
@@ -8834,8 +8976,10 @@ function bind(){
   // 탭
   $('#tabs').addEventListener('click', function(e){
     const b = e.target.closest('.tab');
-    if(!b || b.disabled) return;
+    if(!b) return;
     const t = b.dataset.tab;
+    const gate = tabGate(t);
+    if(!gate.ok){ toast(gate.msg); return; }
     if(t === 'exam'){ renderExam(); }
     if(t === 'summary'){ if(!goSummary(false)) return; }
     if(t === 'review'){ renderReview(); }
@@ -8900,10 +9044,7 @@ function bind(){
   const historyBtn = $('#historyBtn');
   if(historyBtn) historyBtn.addEventListener('click', function(){ openPracticeRecords(); });
   $('#resetBtn').addEventListener('click', function(){
-    state.words = Array.from({ length:5 }, function(){ return { en:'', ko:'' }; });
-    renderRows();
-    saveState();
-    toast('입력한 단어를 비웠어요.');
+    resetCycle(true);       /* v18k: 단어·진행 상태를 모두 지우고 입력 단계부터 새로 */
   });
   $('#startBtn').addEventListener('click', startExam);
 
@@ -8921,6 +9062,11 @@ function bind(){
   if(pStart) pStart.addEventListener('click', function(){
     if(practiceWords().length < MIN_WORDS){
       toast(MIN_WORDS + '개 이상 단어와 뜻을 모두 입력해 주세요.');
+      return;
+    }
+    const gate = cycleGates();
+    if(!gate.practiceReady){       /* v18k: 모든 단어를 한 번씩 써 보거나 들어야 시험 열림 */
+      toast('모든 단어를 한 번씩 써 보거나 🔊 발음을 들으면 단어 시험이 열려요! (남은 단어 ' + gate.practice.left + '개)');
       return;
     }
     /* v16: 연습 탭 '단어 시험' 시점의 단어 + 따라쓰기 필기를 'M월 D일 연습자료'로 저장 */
@@ -9165,6 +9311,31 @@ function bind(){
   });
   window.addEventListener('beforeunload', function(){ try{ captureCurrentSet(); }catch(e){} });
 
+  /* v18k: 활동 감지 — 4선 노트 필기 / 발음·대화 듣기 / 녹음 */
+  document.addEventListener('pointerdown', function(e){
+    const cv = e.target && e.target.closest ? e.target.closest('canvas[data-word]') : null;
+    if(!cv) return;
+    const w = cv.dataset.word;
+    if(cv.classList.contains('pcv')) markCycle('practice', w, 'ink');
+    else if(cv.classList.contains('wnoteCv')) markCycle('summary', w, 'ink');
+    else if(cv.classList.contains('slotcv')) markCycle('review', w, 'ink');
+  }, true);
+  document.addEventListener('click', function(e){
+    const b = e.target && e.target.closest ? e.target.closest('[data-say],[data-dlg-all],[data-dlg-say],[data-dlg-save],[data-dlg-rec]') : null;
+    if(!b) return;
+    const pc = b.closest('#practiceCards .pcard');
+    if(pc){ markCycle('practice', pc.dataset.word, 'said'); return; }
+    const wc = b.closest('#cards .wcard');
+    if(wc){
+      const w = wc.dataset.sumword || '';
+      if(b.matches('[data-dlg-save],[data-dlg-rec]')) markCycle('summary', w, 'recorded');
+      else markCycle('summary', w, 'listened');
+      return;
+    }
+    const rc = b.closest('.rcard');
+    if(rc){ markCycle('review', rc.dataset.rword, 'said'); }
+  }, true);
+
   $('#penOnly').addEventListener('change', function(e){
     penOnly = !!e.target.checked;
     $('#penSwitch').classList.toggle('on', penOnly);
@@ -9197,6 +9368,15 @@ function bind(){
     setTab('exam');
   });
   $('#retestBtn').addEventListener('click', function(){ freshExam(true); });
+  const reviewReset = $('#reviewResetBtn');
+  if(reviewReset) reviewReset.addEventListener('click', function(){
+    const g = cycleGates();
+    if(!g.reviewReady){
+      toast('틀린 단어를 한 번씩 써 보거나 🔊 발음을 들으면 초기화할 수 있어요! (남은 단어 ' + g.review.left + '개)');
+      return;
+    }
+    resetCycle(true);
+  });
 
   // 정리
   $('#cards').addEventListener('click', function(e){
@@ -9315,6 +9495,8 @@ function bind(){
   // ---------- (5) 복습 탭 ----------
   const toReview = $('#toReviewBtn');
   if(toReview) toReview.addEventListener('click', function(){
+    const gate = tabGate('review');     /* v18k: 정리 탭 단어를 모두 들어/써야 복습 열림 */
+    if(!gate.ok){ toast(gate.msg); return; }
     renderReview();
     setTab('review');
   });
