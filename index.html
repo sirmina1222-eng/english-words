@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>YUNU' STUDY ROOM(v.22) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.23) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v23 (2026-12-01): 사용자 요청 — 달력 출석도장 '6단계' 개념을 없애고, 영어 연습(학습·시험)에 참여한 날마다 6가지 도장 디자인 중 하나를 랜덤하게 찍는다.
+     (1) 첫 화면 달력 위 도장 예시/범례(#hcalLegend: ⭐1 ⭐⭐2 👑3 💎4 💠5 👑6+)를 마크업째 삭제 — renderHomeLegend 함수·호출과 .hcal-legend·.lgstamp CSS 도 함께 제거.
+     (2) 도장 단계를 '연습한 과목 수'로 정하던 규칙(stampTierOf)을 없애고, 날짜(YYYY-MM-DD) 해시(FNV-1a + murmur3 마무리 믹스)로 1~6번 디자인을 고른다 — 같은 날은 화면을 다시 그려도 늘 같은 도장, 날짜마다 고르게 섞임. 함수 이름 stampDesignFor.
+     (3) 도장에는 숫자(1·2·6+)와 과목 수만큼 반복되던 ⭐ 별줄을 빼고, 디자인마다 아이콘 1개(👍 🌟 👑 💎 💠 🏆) + 칭찬 문구만 들어간다. 기존 t1~t6 색·모양(파란 원 / 실버 링 / 골드·왕관·리본 / 에메랄드 보석 / 다이아 오로라 / 무지개)은 그대로 살리고 아이콘을 도장 안쪽 위에 세로로 쌓아 단정하게 다듬음.
+     (4) 시험 탭 액션 버튼 통일 — 💾 저장·✅ 채점 버튼을 좌우로 길게(85→150px) 늘리고, 따라 말하기(녹음) 문제의 🔊 원음 발음·🎙️ 녹음하기·▶️ 내 목소리 버튼과 높이(52px)·패딩·글꼴·모서리·폭을 똑같이 맞춤. 두 버튼 줄(저장/채점, 정답/오답)은 모두 가운데 대칭으로 배치하고, 답안 칸과 채점 줄을 위아래로 두어 넓은 화면에서도 가운데에 설 자리를 만듦.
+     (5) 시험 탭 아레나 고정 유지 — 저장을 모두 마치고 멈춘(paused-grading) 상태에서 `.battle` 이 position:relative 로 바뀌어 스크롤하면 영웅·악당 패널이 사라지던 것을 고침. 이제 멈춰 있어도 sticky 라 스크롤해도 화면 위에 붙어 있다.
+     (6) 모두 채점한 뒤에도 배경음·대사 정지 — 배경음 정지 조건을 '모두 저장'(examAllSaved)으로 바꿔, 전부 채점(allGraded) 후에도 BGM 이 다시 켜지지 않고(새 시험·새 문제·다시 시험 때만 재생), stopBattleTalk() 로 고블린 도발 웃음·말풍선·말풍선 음성을 멈추며 전부 채점 뒤에는 새 말풍선도 띄우지 않는다.
+     (7) 정리 탭 실생활 짧은 대화 — 품사·뜻을 템플릿에 기계적으로 끼워 넣어 'This is my stand.' 같은 비문이 나오던 대화 생성을 없애고, 단어장(ODAY_POOL) 466단어 전부에 자연스러운 A/B 2줄 대화(DLG_WORDS)를 붙였다. 단어장에 없는 단어만 문법이 틀리지 않는 '단어 뜻 확인' 대화로 넘어간다.
+     (8) 정리·복습 탭에도 ✏️ 펜 전용 토글 추가 — 학습 탭과 같은 모양·같은 자리, penOnly 상태·localStorage 는 네 탭이 하나로 동기화.
+     (9) 과목 배지(🔤)·달력 날짜 클릭 학습 기록 등 나머지 영어 기능은 v22 그대로.
+     window.__vocabApp.version = 'v23'. -->
 <!-- v22 (2026-12-01): 사용자 요청 — 국어·수학 과목을 완전히 삭제하고 첫 화면을 단일 「학습시작」 버튼으로 단순화.
      (1) 국어·수학 과목 데이터(SUBJ_CURRIC 1~12단계·개념 안내·문제)와 과목 엔진(vocabSubjects.v2·목차/연습/시험/정리/복습 분기·한국어 TTS), 국어·수학 전용 CSS·목차 화면(#subjectInput)·과목별 학습 기록 분기를 모두 제거 — 파일을 다시 가볍게.
      (2) 첫 화면에서 '📚 과목' 제목과 6칸 과목 그리드를 없애고, 영어 버튼 하나(🔤 + '학습시작')만 가운데 정렬. 누르면 영어 학습지 입력 탭으로 바로 들어간다.
@@ -245,7 +256,7 @@
     font-size:12px;font-weight:900;color:#92400e;background:#fef3c7;border:1.5px solid #fcd34d;
     border-radius:999px;padding:6px 14px;white-space:nowrap;box-shadow:0 8px 18px rgba(180,83,9,.2);
   }
-  .battle.paused-grading{position:relative}
+  /* v23: 멈춰도 아레나는 sticky 그대로 — 스크롤해도 영웅·악당 패널이 화면 위에 붙어 있다 */
   .battle.paused-grading *{animation-play-state:paused !important}
   .battle.paused-grading{filter:saturate(.9)}
   .markbtns .savebtn,.markbtns .gradebtn{width:100%;min-width:0;justify-content:center;padding-left:6px;padding-right:6px}
@@ -2072,8 +2083,6 @@
   .hcal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .hcal-title{font-size:15px;font-weight:900;color:#1f2937;display:flex;align-items:center;gap:8px}
   .hcal-title span{font-size:11.5px;font-weight:900;color:#64748b;background:#f1f5fb;border-radius:999px;padding:4px 10px}
-  .hcal-legend{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#94a3b8;font-weight:800;flex-wrap:wrap}
-  .hcal-legend .lg-sep{color:#cbd5e1}
   .hcal-week,.hcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
   .hcal-week{margin-bottom:6px}
   .hcal-week span{text-align:center;font-size:12px;font-weight:900;color:#98a1b3;padding:4px 0}
@@ -2471,85 +2480,70 @@
     .pst-en{max-width:44%}
   }
 
-  /* ---- 홈 달력 칭찬 도장: 과목 수 1~6단계 ---- */
-  .stamp .st-stars{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:8px;line-height:1;letter-spacing:-1.5px;font-style:normal}
-  .stamp .st-stars.s4{font-size:7px;letter-spacing:-2px}
-  .stamp .st-stars.s5{font-size:6.5px;letter-spacing:-2.4px}
-  .stamp .st-stars.s6{font-size:6px;letter-spacing:-2.6px}
-  .stamp .st-txt{display:block;line-height:1.1}
-  .stamp .st-emblem{position:absolute;top:-8px;left:0;right:0;text-align:center;font-size:13px;line-height:1;font-style:normal}
-  .stamp .st-spark{position:absolute;right:-4px;top:0;font-size:10px;font-style:normal;animation:stSpark 1.8s ease-in-out infinite}
+  /* ---- 홈 달력 칭찬 도장: 날짜마다 6가지 디자인 중 하나를 랜덤하게 (숫자·별줄 없음) ---- */
+  .stamp{flex-direction:column;gap:0}
+  .stamp .st-emblem{display:block;font-size:15px;line-height:1;font-style:normal;margin-bottom:1px}
+  .stamp .st-txt{display:block;line-height:1.05;font-size:8px;font-weight:900}
+  .stamp .st-spark{position:absolute;right:-3px;top:-2px;font-size:10px;font-style:normal;animation:stSpark 1.8s ease-in-out infinite}
   @keyframes stSpark{0%,100%{opacity:.35;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.18) rotate(8deg)}}
-  /* 1단계 — 기본 단색 */
+  /* 1 — 파란 원 */
   .stamp.t1{
     color:#1d4ed8;border:2px solid currentColor;border-radius:50%;
-    background:linear-gradient(180deg,#f8fbff,#e8f0ff);padding-top:12px;font-size:8.5px;
+    background:linear-gradient(180deg,#f8fbff,#e8f0ff);
     box-shadow:inset 0 0 0 2px #fff;
   }
-  /* 2단계 — 실버·블루 더블링 */
+  /* 2 — 실버 링 */
   .stamp.t2{
     color:#1e3a8a;border:2.5px double #64748b;border-radius:50%;
     background:radial-gradient(circle at 30% 20%,#ffffff 0%,#e2e8f0 55%,#bfdbfe 100%);
     box-shadow:0 0 0 2.5px #fff,inset 0 0 0 1px #94a3b8,0 5px 12px rgba(30,64,175,.28);
-    padding-top:13px;font-size:8.5px;font-weight:900;
+    font-weight:900;
   }
-  .stamp.t2 .st-stars{font-size:9px}
-  /* 3단계 — 골드 · 리본 · 왕관 */
+  /* 3 — 골드 · 왕관 · 리본 */
   .stamp.t3{
     color:#7c2d12;border:2.5px double #d97706;border-radius:50%;
     background:radial-gradient(circle at 32% 22%,#fffbeb 0%,#fde68a 55%,#fbbf24 100%);
     box-shadow:0 0 0 3px #fff,0 6px 14px rgba(180,83,9,.4),inset 0 0 0 1.5px #fffbeb;
-    padding-top:15px;font-size:8.5px;font-weight:900;
+    font-weight:900;
   }
   .stamp.t3::after{
     content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
     border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #dc2626;
     filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));
   }
-  .stamp.t3 .st-stars{font-size:9px;top:3px}
-  /* 4단계 — 에메랄드 · 보석 광채 */
+  /* 4 — 에메랄드 보석 각인 */
   .stamp.t4{
     color:#064e3b;border:2.5px solid #059669;border-radius:14px;
     background:radial-gradient(circle at 30% 18%,#ecfdf5 0%,#a7f3d0 52%,#34d399 100%);
     box-shadow:0 0 0 3px #fff,0 0 12px rgba(5,150,105,.6),inset 0 0 0 1.5px #f0fdfa;
-    padding-top:14px;font-size:8.5px;font-weight:900;
+    font-weight:900;
   }
   .stamp.t4::after{content:"";position:absolute;inset:3px;border-radius:11px;border:1px dashed rgba(6,95,70,.45);pointer-events:none}
-  .stamp.t4 .st-stars{font-size:8px;top:3px}
-  /* 5단계 — 다이아몬드 · 오로라 */
+  /* 5 — 다이아몬드 오로라 */
   .stamp.t5{
     color:#3730a3;border:2.5px solid #818cf8;border-radius:14px;
     background:
       radial-gradient(circle at 50% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
       conic-gradient(from 140deg,#c7d2fe,#a5f3fc,#e9d5ff,#bfdbfe,#c7d2fe);
     box-shadow:0 0 0 3px #fff,0 0 16px rgba(129,140,248,.75),0 0 24px rgba(56,189,248,.4);
-    padding-top:14px;font-size:8.5px;font-weight:900;
+    font-weight:900;
     animation:stAurora 3.2s linear infinite;
   }
   @keyframes stAurora{0%{filter:hue-rotate(0deg) brightness(1.02)}100%{filter:hue-rotate(360deg) brightness(1.02)}}
-  .stamp.t5 .st-stars{font-size:7px;top:3px}
-  /* 6단계 — 무지개 레전드 · 슈퍼 그랜드 */
+  /* 6 — 무지개 레전드 */
   .stamp.t6{
-    color:#6b21a8;border:0;border-radius:14px;padding-top:16px;font-size:9px;font-weight:900;
+    color:#6b21a8;border:0;border-radius:14px;font-weight:900;
     background:
       radial-gradient(circle at 50% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
       conic-gradient(from 210deg,#fde68a,#fca5a5,#f0abfc,#93c5fd,#86efac,#fde68a);
     box-shadow:0 0 0 3px #fff,0 0 16px rgba(250,204,21,.9),0 0 30px rgba(236,72,153,.45),inset 0 0 0 1.5px rgba(255,255,255,.9);
     animation:stGlow 2.6s ease-in-out infinite;
   }
-  .stamp.t6 .st-emblem{font-size:15px;top:-9px;filter:drop-shadow(0 1px 2px rgba(180,83,9,.45))}
-  .stamp.t6 .st-stars{font-size:6px;top:3px}
+  .stamp.t6 .st-emblem{font-size:17px;filter:drop-shadow(0 1px 2px rgba(180,83,9,.45))}
   @keyframes stGlow{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.14) saturate(1.25)}}
-  .hcal-legend .lgstamp{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap;line-height:1.4}
-  .lgstamp.t1{color:#1d4ed8;background:#e8f0ff;border:1.5px solid #93b4ff}
-  .lgstamp.t2{color:#1e3a8a;background:linear-gradient(180deg,#f8fafc,#dbeafe);border:1.5px solid #94a3b8}
-  .lgstamp.t3{color:#7c2d12;background:linear-gradient(180deg,#fef9e7,#fde68a);border:1.5px solid #f59e0b}
-  .lgstamp.t4{color:#064e3b;background:linear-gradient(180deg,#ecfdf5,#a7f3d0);border:1.5px solid #059669}
-  .lgstamp.t5{color:#3730a3;background:linear-gradient(90deg,#e0e7ff,#cffafe,#f3e8ff);border:1.5px solid #818cf8}
-  .lgstamp.t6{color:#6b21a8;background:linear-gradient(90deg,#fde68a,#fbcfe8,#c7d2fe);border:1.5px solid #f472b6;box-shadow:0 0 8px rgba(250,204,21,.6)}
   @media (max-width:620px){
-    .hcal-legend .lgstamp{font-size:8.5px;padding:2px 5px}
-    .stamp .st-emblem{font-size:11px;top:-6px}
+    .stamp .st-emblem{font-size:12px}
+    .stamp .st-txt{font-size:7px}
     .stamp.t3::after{bottom:-4px;border-left-width:6px;border-right-width:6px;border-top-width:6px}
   }
 
@@ -2559,23 +2553,16 @@
   .hcell .hbadges{gap:3px;flex-wrap:nowrap;overflow:hidden;max-width:64%}
   .hcell .stamp{
     width:44px;height:44px;min-width:44px;max-width:44px;flex:0 0 44px;
-    right:4px;bottom:2px;font-size:7.5px;padding:3px;
+    right:4px;bottom:2px;padding:2px;gap:0;
     transform:rotate(-9deg);
   }
-  .hcell .stamp .st-txt{max-width:100%;overflow:hidden}
-  .hcell .stamp .st-txt{font-size:7.5px;letter-spacing:-.4px;white-space:nowrap}
-  .hcell .stamp.t1,.hcell .stamp.t2,.hcell .stamp.t3{padding-top:12px}
-  .hcell .stamp .st-stars{font-size:7px;top:2px;letter-spacing:-1.6px}
-  .hcell .stamp .st-stars.s4{font-size:6.5px}
-  .hcell .stamp .st-stars.s5{font-size:6px}
-  .hcell .stamp .st-stars.s6{font-size:5.5px;letter-spacing:-2px}
-  .hcell .stamp .st-emblem{font-size:10px;top:-5px}
+  .hcell .stamp .st-emblem{font-size:13px;margin-bottom:0;line-height:1}
+  .hcell .stamp .st-txt{max-width:100%;overflow:hidden;font-size:7px;letter-spacing:-.4px;white-space:nowrap}
   .hcell .stamp.t3::after{border-left-width:5px;border-right-width:5px;border-top-width:5px;bottom:-3px}
   @media (max-width:620px){
-    .hcell .stamp{position:static;width:34px;height:34px;margin-top:auto;align-self:center;transform:rotate(-8deg);padding:3px}
-    .hcell .stamp .st-txt{font-size:6.5px}
-    .hcell .stamp .st-stars{font-size:5.5px;top:1px}
-    .hcell .stamp .st-emblem{font-size:9px;top:-4px}
+    .hcell .stamp{position:static;width:34px;height:34px;min-width:34px;max-width:34px;flex:0 0 34px;margin-top:auto;align-self:center;transform:rotate(-8deg);padding:2px}
+    .hcell .stamp .st-txt{font-size:6px}
+    .hcell .stamp .st-emblem{font-size:11px}
     .subjbadge.hicon .si{font-size:11px}
   }
 
@@ -2588,6 +2575,73 @@
 
   /* ---- 단원별 학습 횟수 ---- */
 
+
+  /* =========================================================
+     v23 · 시험 탭 액션 버튼 통일
+     💾 저장 · ✅ 채점 과 따라 말하기(녹음) 문제 버튼을 같은 크기
+     (가로 150 · 세로 52 · 모서리 13 · 같은 글꼴)로 맞추고, 모든 버튼 줄을 가운데 대칭 배치.
+     ========================================================= */
+  :root{ --act-w:150px; --act-h:52px; --act-gap:10px; }
+
+  /* ① 답안 칸 아래로 채점 줄을 내려 넓은 화면에서도 저장·채점이 가운데 설 자리를 만든다 */
+  .ansrow{grid-template-columns:minmax(0,1fr);gap:12px}
+
+  /* ② 채점 줄 공통 틀 — 위에서 아래로 쌓고 가운데 정렬 (좁은 화면의 옛 가로 배치 덮어쓰기) */
+  .markcol{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:9px;min-height:0;width:100%;
+  }
+  .markcol > .markbtns{order:0}
+  .markcol > .mark{order:1;margin:0 auto}
+  .markcol > .savednote{order:2;text-align:center;width:100%;max-width:calc(var(--act-w)*2 + var(--act-gap))}
+  .markcol > .reveal{order:3;width:100%;max-width:640px;flex:0 1 auto;text-align:left}
+  .markcol > .confirm{order:4}
+  .markcol > .mnote{order:5;text-align:center}
+
+  /* ③ 저장 · 채점 — 두 칸 같은 폭으로 좌우로 길게, 가운데 대칭 */
+  .markbtns{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--act-gap);width:100%;max-width:calc(var(--act-w)*2 + var(--act-gap));
+    margin:0 auto;
+  }
+  .markbtns .savebtn,.markbtns .gradebtn{
+    width:100%;min-width:0;height:var(--act-h);min-height:var(--act-h);
+    padding:6px 12px;border-radius:13px;justify-content:center;gap:3px;font-weight:900;
+  }
+  .markbtns .savebtn .ic,.markbtns .gradebtn .ic{font-size:17px;line-height:1}
+  .markbtns .savebtn .lb,.markbtns .gradebtn .lb{font-size:11.5px;letter-spacing:-.2px}
+
+  /* ④ 따라 말하기(녹음) 문제 버튼도 같은 규격 — 세 칸 같은 폭, 가운데 대칭 */
+  .recbtns{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:var(--act-gap);width:100%;max-width:calc(var(--act-w)*3 + var(--act-gap)*2);
+    margin:12px auto 0;justify-content:center;
+  }
+  .recbtns .ibtn{
+    width:100%;min-width:0;height:var(--act-h);min-height:var(--act-h);
+    padding:6px 8px;border-radius:13px;gap:3px;font-weight:900;
+  }
+  .recbtns .ibtn .ic{font-size:17px;line-height:1}
+  .recbtns .ibtn .lb{font-size:11.5px;letter-spacing:-.2px}
+
+  /* ⑤ 정답/오답 판정도 같은 폭·높이로 나란히 */
+  .confirm{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--act-gap);width:100%;max-width:calc(var(--act-w)*2 + var(--act-gap));
+    margin:0 auto;flex:0 0 auto;
+  }
+  .confirm .vbtn{width:100%;min-height:var(--act-h);padding:12px 10px;font-size:14px;border-radius:13px}
+
+  /* ⑥ 녹음 문제의 채점 줄도 보통 문제와 똑같이 (v21 의 가로 배치 규칙 덮어쓰기) */
+  .recgrade .markcol{flex-direction:column;align-items:center;flex-wrap:nowrap;gap:9px}
+  .recgrade .markcol .gradebtn{width:100%;min-width:0}
+  .recgrade .markcol .confirm{width:100%;max-width:calc(var(--act-w)*2 + var(--act-gap));flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--act-gap)}
+
+  /* ⑥-2 따라 말하기 카드의 상자(.recbox)가 카드 폭을 꽉 채우게 — 예전엔 760px 고정이라 카드 안에서 왼쪽으로 치우쳐 보였다 */
+  .q .qbody > .recbox{width:100%;max-width:none;max-height:none}
+
+  /* ⑦ 좁은 화면 — 녹음 버튼 세 개가 한 줄에 들어가도록 같은 비율로 줄인다 */
+  @media (max-width:620px){ :root{ --act-w:96px; --act-h:48px; --act-gap:8px; } }
 </style>
 </head>
 <body>
@@ -2596,7 +2650,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.22)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.23)</span></h1>
         <p>입력 → 학습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -2623,7 +2677,6 @@
       <div class="card pad hcal-card">
         <div class="hcal-head">
           <div class="hcal-title">🗓️ 달력 <span id="homeCalRange"></span> <span class="hcal-month" id="homeCalMonth"></span></div>
-          <div class="hcal-legend" id="hcalLegend"></div>
         </div>
         <div class="hcal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
         <!-- v18j: 2주 높이만 보이는 스크롤 달력 (위로 올리면 지난 주 기록까지) -->
@@ -3027,6 +3080,9 @@
         </div>
       </div>
       <div class="cycleline" id="cycleSummaryLine"></div>
+      <div class="penrow">
+        <button class="penchip on" id="penChipSummary" type="button" aria-pressed="true" title="펜(스타일러스)으로만 써져요."><span class="ic">✏️</span>펜 전용 <b>ON</b></button>
+      </div>
       <div class="celebration" id="celebration">🎉 <span>모든 문제를 맞혔어요! 오늘 단어 완벽 정리입니다.</span></div>
       <div class="cards" id="cards"></div>
       <div class="summaryfoot">
@@ -3049,6 +3105,9 @@
       </div>
 
       <div class="cycleline" id="cycleReviewLine"></div>
+      <div class="penrow">
+        <button class="penchip on" id="penChipReview" type="button" aria-pressed="true" title="펜(스타일러스)으로만 써져요."><span class="ic">✏️</span>펜 전용 <b>ON</b></button>
+      </div>
       <div class="rv-empty" id="rvEmpty">
         <span style="font-size:26px">🎉</span>
         <span id="rvEmptyText">이번 시험에서 틀린 단어가 없어요!</span>
@@ -5557,14 +5616,16 @@ function setPenOnlyUI(){
   if(penBtn) penBtn.checked = penOnly;
   const sw = $('#penSwitch');
   if(sw){ sw.classList.toggle('on', penOnly); sw.title = penOnly ? '지금은 펜(스타일러스)만 인식해요. 누르면 손가락으로도 쓸 수 있어요.' : '지금은 펜과 손가락 모두 인식해요. 누르면 펜만 인식해요.'; }
-  const chip = $('#penChipPractice');
-  if(chip){
+  /* v23: 학습 · 정리 · 복습 탭의 펜 전용 칩을 한 상태로 함께 갱신 */
+  ['#penChipPractice', '#penChipSummary', '#penChipReview'].forEach(function(sel){
+    const chip = $(sel);
+    if(!chip) return;
     chip.classList.toggle('on', penOnly);
     chip.setAttribute('aria-pressed', penOnly ? 'true' : 'false');
     const b = chip.querySelector('b');
     if(b) b.textContent = penOnly ? 'ON' : 'OFF';
     chip.title = penOnly ? '펜(스타일러스)으로만 써져요. 누르면 손가락으로도 쓸 수 있어요.' : '손가락으로도 써져요. 누르면 펜만 인식해요.';
-  }
+  });
   document.body.classList.toggle('pen-only', penOnly);
 }
 function setPenOnly(on, silent){
@@ -6450,24 +6511,32 @@ function stampIndexFor(key){
   for(let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
   return h % HOME_STAMPS.length;
 }
-/* ---------- v20 · 연습한 과목 수에 따라 달라지는 홈 달력 칭찬 도장 (1~6단계) ---------- */
-const STAMP_MAX_TIER = 6;
+/* ---------- v23 · 날짜마다 6가지 칭찬 도장 디자인 중 하나 (같은 날은 늘 같은 도장) ----------
+   과목 수로 단계를 나누던 규칙(v20)은 없앴다. 영어 연습(학습·시험)에 참여한 날은
+   날짜(YYYY-MM-DD) 해시로 1~6번 디자인 하나가 골라져 찍히고, 숫자(1·2·6+)와 별줄은 넣지 않는다. */
+const STAMP_MAX_TIER = 6;                 /* 도장 디자인 6가지 */
 const STAMP_LABELS = {
   1: ['잘했어요!', '멋져요!', '대단해!'],
   2: ['최고예요!', '반짝반짝!', '아주 멋져!'],
-  3: ['골드!', '으뜸!', '빛나요!'],
-  4: ['보석!', '초록빛!', '훌륭해!'],
+  3: ['으뜸이야!', '금메달!', '빛나요!'],
+  4: ['보석 같아!', '초록빛!', '훌륭해!'],
   5: ['다이아!', '오로라!', '눈부셔!'],
   6: ['퍼펙트!', '레전드!', '슈퍼윤우!']
 };
-const STAMP_EMBLEM = { 1:'', 2:'', 3:'👑', 4:'💎', 5:'💠', 6:'👑' };
-function stampTierOf(subjectCount){
-  const n = Number(subjectCount) || 0;
-  if(n <= 0) return 1;
-  return Math.max(1, Math.min(STAMP_MAX_TIER, n));   /* 과목이 더 늘어도 6단계로 자동 적용 */
+const STAMP_EMBLEM = { 1:'👍', 2:'🌟', 3:'👑', 4:'💎', 5:'💠', 6:'🏆' };
+function stampDesignFor(key){
+  /* 날짜 문자열 해시 — FNV-1a 에 murmur3 마무리 믹스를 걸어 날짜들이 고르게 섞이게 한다.
+     같은 날짜는 언제 다시 그려도 같은 디자인이라 도장이 깜빡이지 않는다. */
+  const s = String(key || '');
+  let h = 2166136261;
+  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  h ^= h >>> 16; h = Math.imul(h, 2246822507) >>> 0;
+  h ^= h >>> 13; h = Math.imul(h, 3266489909) >>> 0;
+  h = (h ^ (h >>> 16)) >>> 0;             /* 부호 없는 32비트로 마무리 */
+  return (h % STAMP_MAX_TIER) + 1;        /* 1 ~ 6 */
 }
-function homeStamp(tier, key){
-  const t = Math.max(1, Math.min(STAMP_MAX_TIER, Number(tier) || 1));
+function homeStamp(design, key){
+  const t = Math.max(1, Math.min(STAMP_MAX_TIER, Number(design) || 1));
   const list = STAMP_LABELS[t] || STAMP_LABELS[1];
   let h = 0;
   for(let i = 0; i < String(key).length; i++) h = (h * 31 + String(key).charCodeAt(i)) >>> 0;
@@ -6475,26 +6544,12 @@ function homeStamp(tier, key){
 }
 function homeStampHTML(st){
   const t = st.tier;
-  const stars = '⭐'.repeat(t);
-  const emblem = STAMP_EMBLEM[t] ? '<i class="st-emblem">' + STAMP_EMBLEM[t] + '</i>' : '';
-  return '<span class="stamp t' + t + '" aria-hidden="true">' + emblem +
-    '<span class="st-stars s' + t + '">' + stars + '</span>' +
+  const emblem = STAMP_EMBLEM[t] || '⭐';
+  return '<span class="stamp t' + t + '" aria-hidden="true">' +
+    '<i class="st-emblem">' + emblem + '</i>' +
     '<span class="st-txt">' + esc(st.label) + '</span>' +
     (t >= 5 ? '<i class="st-spark">✨</i>' : '') +
   '</span>';
-}
-function renderHomeLegend(map){
-  /* v21: 달력 위 범례는 칭찬 도장 6단계만 — 과목 배지와 '연습한 과목 · 칭찬 도장' 글자는 표시하지 않는다.
-     (달력 날짜 칸 안의 과목 배지·도장은 drawHomeCalendar 가 그대로 그린다) */
-  const el = $('#hcalLegend');
-  if(!el) return;
-  el.innerHTML =
-    '<span class="lgstamp t1">⭐1</span>' +
-    '<span class="lgstamp t2">⭐⭐2</span>' +
-    '<span class="lgstamp t3">👑3</span>' +
-    '<span class="lgstamp t4">💎4</span>' +
-    '<span class="lgstamp t5">💠5</span>' +
-    '<span class="lgstamp t6">👑6+</span>';
 }
 function renderHomeSubjects(){
   /* v22: 과목 그리드 대신 영어 「학습시작」 버튼 하나만 가운데 */
@@ -6597,7 +6652,7 @@ function renderHome(){
     const subs = recordSubjectsOf(recs);
     let st = null;
     if(recs.length){
-      st = homeStamp(stampTierOf(subs.length), key);   /* v20: 연습한 과목 수로 도장 단계 결정 */
+      st = homeStamp(stampDesignFor(key), key);   /* v23: 날짜 해시로 6가지 디자인 중 하나 (과목 수와 무관) */
     }
     const cls = ['hcell'];
     if(key === todayKey) cls.push('today');
@@ -6614,7 +6669,6 @@ function renderHome(){
     '</button>');
   }
   cal.innerHTML = cells.join('');
-  renderHomeLegend(map);
   renderHomeSubjects();
   requestAnimationFrame(function(){
     fitHomeCal();
@@ -6649,7 +6703,7 @@ function renderHome(){
   document.addEventListener('click', function(e){
     const t = e.target;
     if(!t || !t.closest) return;
-    const pchip = t.closest('#penChipPractice');
+    const pchip = t.closest('#penChipPractice, #penChipSummary, #penChipReview');
     if(pchip){ setPenOnly(!penOnly); return; }
     const pspk = t.closest('#practiceSticky [data-say]');
     if(pspk){
@@ -9499,6 +9553,8 @@ const bubbleTimers = {};
 function sayBubble(who, text, ms){
   const el = (who === 'goblin') ? $('#goblinBubble') : $('#spideyBubble');
   if(!el || !text) return;
+  /* v23: 시험을 전부 채점한 뒤에는 영웅·악당 대사를 새로 띄우지 않는다 */
+  if(state.tab === 'exam' && state.exam && examAllGraded()) return;
   el.textContent = text;
   el.classList.remove('show');
   void el.offsetWidth;
@@ -9543,16 +9599,19 @@ function startExamClock(){
 }
 let gradingHoldOn = false;
 function updateGradingWait(){
-  const on = gradingWaitActive();
+  const waiting = gradingWaitActive();        /* 저장을 마치고 채점을 기다리는 중 */
+  const hold = examAllSaved();                /* v23: 저장을 모두 마쳤거나 전부 채점 — 소리·대사·초시계 정지 유지 */
   const stage = $('#battleStage');
-  if(stage) stage.classList.toggle('paused-grading', on);
+  if(stage) stage.classList.toggle('paused-grading', waiting);
   const badge = $('#gradingWaitBadge');
-  if(badge) badge.hidden = !on;
-  if(on && !gradingHoldOn){
+  if(badge) badge.hidden = !waiting;
+  if(hold && !gradingHoldOn){
     gradingHoldOn = true;
     try{ stopExamClock(); }catch(e){}
+    try{ stopBattleTalk(); }catch(e){}         /* v23: 영웅·악당 대사(말풍선·도발 웃음) 정지 */
     try{ if(typeof GameAudio !== 'undefined' && GameAudio.holdBgm) GameAudio.holdBgm(true); }catch(e){}
-  } else if(!on && gradingHoldOn){
+  } else if(!hold && gradingHoldOn){
+    /* v23: 전부 채점해도 배경음은 다시 켜지 않는다 — 새 시험·새 문제·다시 시험으로 시험이 처음부터 다시 시작될 때만 */
     gradingHoldOn = false;
     try{ if(typeof GameAudio !== 'undefined' && GameAudio.holdBgm) GameAudio.holdBgm(false); }catch(e){}
     if(state.tab === 'exam'){ try{ startExamClock(); }catch(e){} }
@@ -9589,6 +9648,19 @@ function scheduleGoblinLaugh(){
     sayBubble('goblin', pickPhrase(GOBLIN_TAUNT, 'taunt'), 2300);
     scheduleGoblinLaugh();
   }, delay);
+}
+
+/* v23: 영웅·악당 대사 정지 — 도발 웃음 예약 · 말풍선 숨김 · 말풍선 음성까지 한 번에 멈춘다 */
+function stopBattleTalk(){
+  if(goblinLaughTimer){ clearTimeout(goblinLaughTimer); goblinLaughTimer = null; }
+  Object.keys(bubbleTimers).forEach(function(k){
+    clearTimeout(bubbleTimers[k]); delete bubbleTimers[k];
+  });
+  ['#spideyBubble', '#goblinBubble'].forEach(function(sel){
+    const el = $(sel);
+    if(el) el.classList.remove('show');
+  });
+  try{ if(typeof BubbleVoice !== 'undefined') BubbleVoice.stop(); }catch(e){}
 }
 
 const GameAudio = (function(){
@@ -9800,10 +9872,16 @@ const GameAudio = (function(){
     else syncBgm();
   }
 
+  /* v23: 읽기 전용 상태 (검수·디버깅용) */
+  function bgmState(){
+    return { enabled: !!bgmEnabled, hold: !!bgmHold, running: !!timer };
+  }
+
   return {
     ensure: ensure,
     syncBgm: syncBgm,
     holdBgm: holdBgm,
+    state: bgmState,
     playFinisherSfx: playFinisherSfx,
     duckBgm: duckBgm,
     playWebSfx: playWebSfx,
@@ -11300,51 +11378,460 @@ function dlgIya(ko){
   const hasJong = c >= 0xAC00 && c <= 0xD7A3 && ((c - 0xAC00) % 28) !== 0;
   return t + (hasJong ? '이야' : '야');
 }
+/* ---------- v23 · 단어장 전 단어(466개) 실생활 A/B 2줄 대화 ----------
+   품사·뜻을 템플릿에 기계적으로 끼워 넣던 방식을 없앴다. 아래 표에 없는 단어만
+   문법이 절대 틀리지 않는 '단어 뜻 확인' 대화로 넘어간다. (예전의 "This is my stand." 같은 비문 제거) */
+const DLG_WORDS = {
+  "cat": ["Look at that cat!", "Wow, it is so cute!", "저 고양이 좀 봐!", "와, 정말 귀여워!"],
+  "dog": ["Is this your dog?", "Yes, he is my dog.", "이거 네 강아지야?", "응, 내 강아지야."],
+  "bird": ["Look at the bird in the tree!", "It is singing a song.", "나무 위에 있는 새 좀 봐!", "노래하고 있어."],
+  "fish": ["Can you see the fish?", "Yes, there are three fish.", "물고기 보여?", "응, 세 마리 있어."],
+  "tree": ["Let's sit under the tree.", "Okay, it is cool here.", "나무 밑에 앉자.", "좋아, 여기 시원해."],
+  "sun": ["The sun is so bright today!", "Yes, and it is warm too.", "오늘 해가 정말 밝다!", "응, 따뜻하기도 해."],
+  "moon": ["Look at the moon tonight!", "It is big and round.", "오늘 밤 달 좀 봐!", "크고 둥글다."],
+  "star": ["Can you see the stars?", "Yes, they are so pretty.", "별 보여?", "응, 정말 예뻐."],
+  "water": ["Can I have some water?", "Sure, here you are.", "물 좀 마셔도 돼?", "그래, 여기 있어."],
+  "milk": ["Do you want some milk?", "Yes, please. I love milk.", "우유 마실래?", "응, 나 우유 정말 좋아해."],
+  "apple": ["Do you want an apple?", "Yes, I like apples.", "사과 먹을래?", "응, 나 사과 좋아해."],
+  "banana": ["I have two bananas.", "Can I have one, please?", "나 바나나 두 개 있어.", "하나만 줘도 돼?"],
+  "cake": ["The cake looks delicious!", "Let's eat it together.", "케이크 정말 맛있어 보여!", "같이 먹자."],
+  "ball": ["Where is my ball?", "It is under the chair.", "내 공 어디 있지?", "의자 밑에 있어."],
+  "book": ["What book are you reading?", "I am reading a story about animals.", "무슨 책 읽고 있어?", "동물 이야기책을 읽고 있어."],
+  "bag": ["Is this your bag?", "Yes, it is mine.", "이거 네 가방이야?", "응, 내 거야."],
+  "school": ["How was school today?", "It was fun. I played with my friends.", "오늘 학교 어땠어?", "재밌었어. 친구들이랑 놀았어."],
+  "teacher": ["Who is your teacher?", "She is very kind to us.", "네 선생님은 누구야?", "우리에게 아주 친절하셔."],
+  "friend": ["Who is your best friend?", "Min is my best friend.", "제일 친한 친구는 누구야?", "민이가 내 제일 친한 친구야."],
+  "family": ["I love my family.", "Me too. Family is important.", "나는 우리 가족을 사랑해.", "나도. 가족은 소중하지."],
+  "mother": ["Where is your mother?", "She is in the kitchen.", "어머니는 어디 계셔?", "부엌에 계셔."],
+  "father": ["My father works at a school.", "Oh, what does he do there?", "우리 아버지는 학교에서 일하셔.", "아, 거기서 무슨 일을 하셔?"],
+  "eye": ["Close your eyes and count to ten.", "Okay, I am counting now.", "눈 감고 열까지 세 봐.", "좋아, 지금 세는 중이야."],
+  "car": ["Look at that red car!", "It is very fast.", "저 빨간 자동차 좀 봐!", "아주 빨라."],
+  "home": ["Let's go home now.", "Okay, I am tired.", "이제 집에 가자.", "좋아, 나 피곤해."],
+  "day": ["What a nice day!", "Yes, let's go outside.", "정말 좋은 날이야!", "응, 밖에 나가자."],
+  "game": ["Let's play a game!", "Okay, you go first.", "게임 하자!", "좋아, 네가 먼저 해."],
+  "name": ["What is your name?", "My name is Yunwoo.", "이름이 뭐야?", "내 이름은 윤우야."],
+  "student": ["Are you a student here?", "Yes, I am in first grade.", "여기 학생이야?", "응, 나 1학년이야."],
+  "pencil": ["Can I borrow your pencil?", "Sure, here it is.", "연필 빌려도 돼?", "그래, 여기 있어."],
+  "eraser": ["Do you have an eraser?", "Yes, I have two.", "지우개 있어?", "응, 두 개 있어."],
+  "ruler": ["Where is my ruler?", "It is next to your book.", "내 자 어디 있지?", "네 책 옆에 있어."],
+  "desk": ["Your desk is very clean.", "Thank you. I cleaned it today.", "네 책상 정말 깨끗하다.", "고마워. 오늘 치웠어."],
+  "chair": ["Please sit on this chair.", "Thank you. It is comfortable.", "이 의자에 앉아.", "고마워. 편하다."],
+  "flower": ["Look at these flowers!", "They are so beautiful.", "이 꽃들 좀 봐!", "정말 아름다워."],
+  "bread": ["Do you want some bread?", "Yes, I am hungry.", "빵 먹을래?", "응, 나 배고파."],
+  "rice": ["Let's eat rice for lunch.", "Okay, I like rice.", "점심에 밥 먹자.", "좋아, 나 밥 좋아해."],
+  "egg": ["How many eggs do we have?", "We have six eggs.", "달걀 몇 개 있어?", "여섯 개 있어."],
+  "sky": ["The sky is so blue today.", "Yes, it is beautiful.", "오늘 하늘이 정말 파랗다.", "응, 아름다워."],
+  "rain": ["It is raining outside.", "Take your umbrella with you.", "밖에 비가 와.", "우산 챙겨."],
+  "snow": ["Look, it is snowing!", "Let's make a snowman.", "봐, 눈이 와!", "눈사람 만들자."],
+  "bus": ["Which bus goes to the park?", "Number seven goes there.", "공원에 가려면 몇 번 버스 타?", "7번 버스가 가."],
+  "train": ["The train is coming.", "Let's run to the door.", "기차가 온다.", "문 쪽으로 뛰자."],
+  "bike": ["Can you ride a bike?", "Yes, I can ride very well.", "자전거 탈 수 있어?", "응, 아주 잘 타."],
+  "room": ["Please clean your room.", "Okay, I will do it now.", "방 좀 치워.", "응, 지금 할게."],
+  "door": ["Please close the door.", "Okay, it is cold outside.", "문 좀 닫아 줘.", "응, 밖이 추워."],
+  "window": ["Open the window, please.", "Sure, it is warm today.", "창문 좀 열어 줘.", "그래, 오늘 따뜻해."],
+  "table": ["Put the plates on the table.", "Okay, I will help you.", "접시를 탁자 위에 놓아라.", "응, 도와줄게."],
+  "brother": ["Is he your brother?", "Yes, he is my big brother.", "그가 네 형이야?", "응, 우리 형이야."],
+  "sister": ["My sister likes music.", "Can she sing well?", "우리 누나는 음악을 좋아해.", "노래 잘해?"],
+  "baby": ["The baby is sleeping.", "Please be quiet.", "아기가 자고 있어.", "조용히 해 줘."],
+  "hand": ["Wash your hands before you eat.", "Okay, I will wash them now.", "먹기 전에 손 씻어라.", "응, 지금 씻을게."],
+  "foot": ["My foot hurts.", "Oh, let's sit down for a minute.", "내 발이 아파.", "이런, 잠깐 앉자."],
+  "head": ["Put the hat on your head.", "Okay, it is sunny outside.", "모자를 머리에 써.", "응, 밖이 화창해."],
+  "ear": ["The rabbit has long ears.", "Yes, they are very long.", "토끼는 귀가 길어.", "응, 아주 길어."],
+  "nose": ["My nose is cold.", "Here is a tissue for you.", "내 코가 시려.", "여기 휴지 있어."],
+  "mouth": ["Open your mouth, please.", "Okay, ah.", "입 벌려 봐.", "좋아, 아."],
+  "hair": ["Your hair is very long.", "Yes, I want to cut it.", "네 머리카락 정말 길다.", "응, 자르고 싶어."],
+  "park": ["Let's go to the park.", "Great! I will bring my ball.", "공원에 가자.", "좋아! 내가 공 가져갈게."],
+  "playground": ["The playground is very big.", "Yes, let's run there!", "운동장이 정말 넓다.", "응, 저기로 뛰어가자!"],
+  "classroom": ["Where is our classroom?", "It is on the second floor.", "우리 교실 어디야?", "2층에 있어."],
+  "music": ["Do you like music?", "Yes, I listen to music every day.", "음악 좋아해?", "응, 나 매일 음악 들어."],
+  "art": ["We have art class today.", "Great! I love drawing.", "오늘 미술 수업이 있어.", "좋아! 나 그림 그리는 거 좋아해."],
+  "math": ["Math is a little hard for me.", "I can help you with math.", "나는 수학이 조금 어려워.", "내가 수학 도와줄게."],
+  "story": ["Tell me a story, please.", "Okay, I will tell you a funny story.", "이야기 하나 해 줘.", "좋아, 재미있는 이야기 해 줄게."],
+  "picture": ["Look at this picture!", "Wow, who drew it?", "이 그림 좀 봐!", "와, 누가 그렸어?"],
+  "letter": ["I got a letter from my friend.", "What does it say?", "친구에게서 편지를 받았어.", "뭐라고 써 있어?"],
+  "word": ["What does this word mean?", "It means apple in English.", "이 단어 무슨 뜻이야?", "영어로 사과라는 뜻이야."],
+  "morning": ["Good morning! How did you sleep?", "Good morning! I slept very well.", "좋은 아침! 잘 잤어?", "좋은 아침! 아주 잘 잤어."],
+  "evening": ["What do you do in the evening?", "I read a book with my mom.", "저녁에 뭐 해?", "엄마랑 책을 읽어."],
+  "night": ["It is night now. Let's go to bed.", "Okay, good night!", "지금 밤이야. 자자.", "좋아, 잘 자!"],
+  "week": ["We have a test next week.", "Oh, I should study hard.", "다음 주에 시험이 있어.", "아, 열심히 공부해야겠다."],
+  "year": ["Happy new year!", "Happy new year to you too!", "새해 복 많이 받아!", "너도 새해 복 많이 받아!"],
+  "summer": ["I like summer because I can swim.", "Me too! Summer is fun.", "나는 수영할 수 있어서 여름이 좋아.", "나도! 여름은 재밌어."],
+  "winter": ["Winter is very cold here.", "Yes, let's wear warm coats.", "여기 겨울은 아주 추워.", "응, 따뜻한 코트를 입자."],
+  "color": ["What is your favorite color?", "My favorite color is blue.", "제일 좋아하는 색이 뭐야?", "내가 제일 좋아하는 색은 파랑이야."],
+  "number": ["What number comes after seven?", "It is eight!", "7 다음에 오는 숫자가 뭐야?", "8이야!"],
+  "homework": ["Did you finish your homework?", "Yes, I finished it before dinner.", "숙제 다 했어?", "응, 저녁 먹기 전에 다 했어."],
+  "animal": ["What animal do you like?", "I like rabbits.", "무슨 동물을 좋아해?", "나는 토끼를 좋아해."],
+  "tiger": ["The tiger is very strong.", "Yes, it has big teeth.", "호랑이는 아주 힘이 세.", "응, 이빨이 크다."],
+  "lion": ["Look at the lion over there!", "It looks like a king.", "저기 사자 좀 봐!", "왕처럼 보인다."],
+  "bear": ["The bear is sleeping in the cave.", "Please be quiet then.", "곰이 동굴에서 자고 있어.", "그럼 조용히 하자."],
+  "monkey": ["Monkeys like bananas.", "Can we feed them?", "원숭이는 바나나를 좋아해.", "우리가 먹이 줘도 돼?"],
+  "rabbit": ["The rabbit is jumping.", "It is so quick!", "토끼가 뛰고 있어.", "정말 빠르다!"],
+  "duck": ["The ducks are swimming in the pond.", "They look happy.", "오리들이 연못에서 헤엄쳐.", "행복해 보인다."],
+  "frog": ["The frog is green.", "Can it jump high?", "개구리가 초록색이야.", "높이 뛸 수 있어?"],
+  "doll": ["This is my favorite doll.", "She is very pretty.", "이건 내가 제일 좋아하는 인형이야.", "정말 예쁘다."],
+  "balloon": ["Your balloon is red.", "Yes, it is flying high!", "네 풍선은 빨간색이구나.", "응, 높이 날아가고 있어!"],
+  "box": ["What is in the box?", "It is a surprise for you.", "상자 안에 뭐가 있어?", "너를 위한 선물이야."],
+  "cup": ["Can I have a cup of water?", "Sure, here is your cup.", "물 한 컵 마셔도 돼?", "그래, 여기 네 컵."],
+  "bed": ["It is time for bed.", "Okay, I am going to bed now.", "잘 시간이야.", "좋아, 지금 잘게."],
+  "birthday": ["Happy birthday!", "Thank you! Today is my birthday.", "생일 축하해!", "고마워! 오늘은 내 생일이야."],
+  "market": ["Let's go to the market.", "Okay, we need apples and eggs.", "시장에 가자.", "좋아, 사과랑 달걀이 필요해."],
+  "hospital": ["The hospital is near my house.", "Is the doctor there?", "병원이 우리 집 근처에 있어.", "의사 선생님이 거기 계셔?"],
+  "library": ["Please be quiet in the library.", "Okay, I will read quietly.", "도서관에서는 조용히 해 줘.", "응, 조용히 읽을게."],
+  "science": ["Science is my favorite subject.", "Why do you like science?", "과학이 내가 제일 좋아하는 과목이야.", "왜 과학을 좋아해?"],
+  "movie": ["Let's watch a movie tonight.", "Great! What movie?", "오늘 밤 영화 보자.", "좋아! 무슨 영화?"],
+  "zoo": ["Did you see the elephant at the zoo?", "Yes, it was very big.", "동물원에서 코끼리 봤어?", "응, 아주 컸어."],
+  "farm": ["My grandfather has a farm.", "What animals live there?", "우리 할아버지에게 농장이 있어.", "거기 무슨 동물이 살아?"],
+  "sea": ["The sea is very blue today.", "Let's swim in the sea!", "오늘 바다가 정말 파랗다.", "바다에서 수영하자!"],
+  "river": ["The river is very long.", "Can we walk along it?", "강이 아주 길다.", "강을 따라 걸어도 돼?"],
+  "mountain": ["We climbed the mountain yesterday.", "Was it hard to climb?", "우리 어제 산에 올랐어.", "오르기 힘들었어?"],
+  "forest": ["The forest is dark at night.", "Let's go home before it gets dark.", "밤에는 숲이 어두워.", "어두워지기 전에 집에 가자."],
+  "city": ["The city is very busy.", "Yes, there are many cars.", "도시는 아주 바빠.", "응, 차가 많아."],
+  "month": ["Which month is your birthday in?", "My birthday is in March.", "네 생일은 몇 월이야?", "내 생일은 3월이야."],
+  "holiday": ["Tomorrow is a holiday.", "Great! Let's go on a trip.", "내일은 휴일이야.", "좋아! 여행 가자."],
+  "weather": ["How is the weather today?", "It is sunny and warm.", "오늘 날씨 어때?", "화창하고 따뜻해."],
+  "question": ["Do you have a question?", "Yes, I have one question.", "질문 있어?", "응, 질문 하나 있어."],
+  "answer": ["Do you know the answer?", "Yes, I think I know it.", "정답 알아?", "응, 알 것 같아."],
+  "computer": ["Can I use the computer?", "Yes, but only for ten minutes.", "컴퓨터 써도 돼?", "응, 하지만 10분만."],
+  "phone": ["My phone is in my bag.", "Please answer the phone.", "내 전화기는 가방에 있어.", "전화 좀 받아 줘."],
+  "clock": ["Look at the clock.", "Oh, it is already nine.", "시계 좀 봐.", "어, 벌써 9시야."],
+  "doctor": ["The doctor is very kind.", "Yes, she helped me a lot.", "의사 선생님은 아주 친절해.", "응, 나를 많이 도와주셨어."],
+  "farmer": ["The farmer grows apples.", "Does he sell them at the market?", "그 농부는 사과를 길러.", "시장에서 파니?"],
+  "singer": ["She is a famous singer.", "Her songs are really good.", "그녀는 유명한 가수야.", "그녀의 노래는 정말 좋아."],
+  "elephant": ["The elephant has a long nose.", "Yes, it is very long.", "코끼리는 코가 길어.", "응, 아주 길어."],
+  "horse": ["Can you ride a horse?", "No, but I want to learn.", "말 탈 수 있어?", "아니, 하지만 배우고 싶어."],
+  "cow": ["The cow gives us milk.", "So milk comes from cows!", "소는 우리에게 우유를 줘.", "그래서 우유가 소에게서 오는구나!"],
+  "pig": ["The pig is very fat.", "Yes, it eats a lot.", "돼지는 아주 뚱뚱해.", "응, 많이 먹어."],
+  "bee": ["A bee is on the flower.", "Be careful! Do not touch it.", "꽃 위에 벌이 있어.", "조심해! 만지지 마."],
+  "spider": ["A spider is on the wall.", "Please take it outside.", "벽에 거미가 있어.", "밖으로 내보내 줘."],
+  "robot": ["This robot can walk.", "Wow, can it talk too?", "이 로봇은 걸을 수 있어.", "와, 말도 할 수 있어?"],
+  "kite": ["Let's fly a kite today.", "Yes, the wind is strong.", "오늘 연 날리자.", "응, 바람이 세."],
+  "gift": ["I have a gift for you.", "Thank you! What is it?", "너에게 줄 선물이 있어.", "고마워! 뭐야?"],
+  "spoon": ["I need a spoon for my soup.", "Here is a clean spoon.", "수프 먹을 숟가락이 필요해.", "여기 깨끗한 숟가락 있어."],
+  "soap": ["Wash your hands with soap.", "Okay, I will use soap now.", "비누로 손 씻어라.", "응, 지금 비누로 씻을게."],
+  "towel": ["Can I have a towel, please?", "Sure, it is on the chair.", "수건 하나 줘.", "그래, 의자 위에 있어."],
+  "island": ["We went to a small island.", "How did you get there?", "우리 작은 섬에 갔었어.", "거기 어떻게 갔어?"],
+  "country": ["Which country do you want to visit?", "I want to visit Japan.", "어느 나라에 가 보고 싶어?", "나는 일본에 가 보고 싶어."],
+  "nurse": ["The nurse gave me some water.", "She is very kind.", "간호사 선생님이 물을 주셨어.", "아주 친절하시다."],
+  "artist": ["My aunt is an artist.", "What does she draw?", "우리 이모는 화가야.", "무엇을 그려?"],
+  "writer": ["My favorite writer is Korean.", "Do you have her books?", "내가 좋아하는 작가는 한국 사람이야.", "그 작가의 책 있어?"],
+  "pilot": ["The pilot flies a big plane.", "That is a cool job!", "조종사는 큰 비행기를 조종해.", "멋진 직업이구나!"],
+  "go": ["Let's go to school.", "Okay, let's go now.", "학교에 가자.", "좋아, 지금 가자."],
+  "come": ["Come here, please.", "I am coming!", "이리 와 줘.", "지금 가는 중이야!"],
+  "run": ["Can you run fast?", "Yes, I can run very fast.", "빨리 달릴 수 있어?", "응, 아주 빨리 달릴 수 있어."],
+  "walk": ["Let's walk to the park.", "Okay, I like walking.", "공원까지 걸어가자.", "좋아, 나 걷는 거 좋아해."],
+  "jump": ["Can you jump high?", "Look! I can jump this high.", "높이 뛸 수 있어?", "봐! 이만큼 높이 뛸 수 있어."],
+  "eat": ["What did you eat for lunch?", "I ate rice and eggs.", "점심에 뭐 먹었어?", "밥이랑 달걀 먹었어."],
+  "drink": ["Drink some water, please.", "Okay, I will drink it now.", "물 좀 마셔라.", "응, 지금 마실게."],
+  "sleep": ["What time did you sleep?", "I slept at nine last night.", "몇 시에 잤어?", "어젯밤 9시에 잤어."],
+  "play": ["Let's play outside!", "Yes, let's play with the ball.", "밖에서 놀자!", "응, 공 가지고 놀자."],
+  "read": ["What do you read every day?", "I read a book every night.", "매일 뭐 읽어?", "나는 매일 밤 책을 읽어."],
+  "draw": ["Can you draw a cat?", "Yes, I can draw one for you.", "고양이 그릴 수 있어?", "응, 너를 위해 그려 줄게."],
+  "sing": ["Let's sing a song together.", "Okay, you start first.", "같이 노래 부르자.", "좋아, 네가 먼저 시작해."],
+  "dance": ["Can you dance with me?", "Yes! I love dancing.", "나랑 춤출래?", "응! 나 춤추는 거 좋아해."],
+  "like": ["Do you like ice cream?", "Yes, I like it very much.", "아이스크림 좋아해?", "응, 아주 많이 좋아해."],
+  "love": ["I love my mom.", "I love my mom too.", "나는 우리 엄마를 사랑해.", "나도 우리 엄마를 사랑해."],
+  "look": ["Look at the sky!", "Wow, it is so blue.", "하늘 좀 봐!", "와, 정말 파랗다."],
+  "see": ["Can you see the bird?", "Yes, I can see it now.", "새가 보여?", "응, 지금 보여."],
+  "help": ["Can you help me?", "Sure, I can help you.", "나 좀 도와줄래?", "그래, 도와줄게."],
+  "sit": ["Please sit here.", "Thank you. I will sit here.", "여기 앉아.", "고마워. 여기 앉을게."],
+  "write": ["Write your name here, please.", "Okay, I am writing it now.", "여기에 이름을 써 줘.", "응, 지금 쓰고 있어."],
+  "swim": ["Can you swim?", "Yes, I can swim well.", "수영할 수 있어?", "응, 잘 할 수 있어."],
+  "fly": ["Birds can fly high.", "I want to fly like a bird.", "새는 높이 날 수 있어.", "나는 새처럼 날고 싶어."],
+  "stand": ["Please stand in line.", "Okay, I am standing here.", "줄을 서 주세요.", "네, 여기 서 있어요."],
+  "open": ["Open your book, please.", "Okay, it is open now.", "책을 펴 주세요.", "네, 지금 폈어요."],
+  "close": ["Please close the window.", "Sure, I will close it.", "창문 좀 닫아 줘.", "그래, 닫을게."],
+  "watch": ["Let's watch a movie together.", "Great! I like watching movies.", "같이 영화 보자.", "좋아! 나 영화 보는 거 좋아해."],
+  "listen": ["Listen to me, please.", "Okay, I am listening.", "내 말 들어 봐.", "응, 듣고 있어."],
+  "speak": ["Can you speak English?", "Yes, I can speak a little.", "영어 할 수 있어?", "응, 조금 할 수 있어."],
+  "say": ["What did you say?", "I said hello to you.", "뭐라고 했어?", "너에게 인사했어."],
+  "ask": ["Can I ask you a question?", "Sure, please ask me.", "질문 하나 해도 돼?", "그래, 물어 봐."],
+  "make": ["Let's make a snowman.", "Okay, I will make the head.", "눈사람 만들자.", "좋아, 내가 머리를 만들게."],
+  "take": ["Take your bag with you.", "Okay, I will take it.", "가방 챙겨 가.", "응, 챙길게."],
+  "give": ["Can you give me the ball?", "Sure, here you are.", "나에게 공 좀 줘.", "그래, 여기 있어."],
+  "get": ["What did you get for your birthday?", "I got a bike.", "생일에 뭐 받았어?", "자전거를 받았어."],
+  "have": ["Do you have a pencil?", "Yes, I have one.", "연필 있어?", "응, 하나 있어."],
+  "do": ["What do you do on Sundays?", "I do my homework.", "일요일에 뭐 해?", "숙제를 해."],
+  "want": ["What do you want to eat?", "I want some noodles.", "뭐 먹고 싶어?", "국수 먹고 싶어."],
+  "find": ["Can you find my cap?", "Yes, I found it under the desk!", "내 모자 찾을 수 있어?", "응, 책상 밑에서 찾았어!"],
+  "put": ["Put your shoes here, please.", "Okay, I will put them here.", "신발을 여기 놓아라.", "응, 여기 놓을게."],
+  "cook": ["Can you cook ramen?", "Yes, I can cook it myself.", "라면 끓일 수 있어?", "응, 나 혼자 끓일 수 있어."],
+  "wash": ["Wash your face, please.", "Okay, I will wash it now.", "세수해라.", "응, 지금 씻을게."],
+  "clean": ["Let's clean the room together.", "Okay, I will clean my desk.", "방을 같이 치우자.", "좋아, 내가 책상을 치울게."],
+  "start": ["The movie starts at seven.", "Let's start getting ready.", "영화가 7시에 시작해.", "준비 시작하자."],
+  "stop": ["Please stop here, bus driver.", "Okay, we are stopping now.", "여기서 세워 주세요, 기사님.", "네, 지금 서고 있어요."],
+  "wait": ["Wait for me, please!", "Okay, I will wait here.", "나 좀 기다려 줘!", "응, 여기서 기다릴게."],
+  "learn": ["I learn English every day.", "Good! Let's learn together.", "나는 매일 영어를 배워.", "잘했어! 같이 배우자."],
+  "study": ["What do you study today?", "I study math and English.", "오늘 뭐 공부해?", "수학이랑 영어 공부해."],
+  "share": ["Let's share the snacks.", "Okay, here is some for you.", "간식 나눠 먹자.", "좋아, 네 것도 줄게."],
+  "laugh": ["Why are you laughing?", "Because the story is funny!", "왜 웃고 있어?", "이야기가 재밌어서!"],
+  "cry": ["Why is the baby crying?", "I think he is hungry.", "아기는 왜 울어?", "배가 고픈 것 같아."],
+  "smile": ["Please smile for the picture.", "Okay, I am smiling now!", "사진 찍을 거니까 웃어 봐.", "좋아, 지금 웃고 있어!"],
+  "fall": ["Be careful! Do not fall.", "I will be careful on the stairs.", "조심해! 넘어지지 마.", "계단에서 조심할게."],
+  "wake": ["What time do you wake up?", "I wake up at seven.", "몇 시에 일어나?", "일곱 시에 일어나."],
+  "work": ["My mom works at the hospital.", "Does she like her work?", "우리 엄마는 병원에서 일해.", "일이 좋으셔?"],
+  "tell": ["Tell me a story, please.", "Okay, I will tell you one.", "이야기 하나 해 줘.", "좋아, 하나 해 줄게."],
+  "need": ["I need a new pencil.", "Here, you can use mine.", "새 연필이 필요해.", "여기, 내 것 써."],
+  "carry": ["Can you carry this box?", "Yes, I can carry it.", "이 상자 옮길 수 있어?", "응, 들 수 있어."],
+  "bring": ["Bring your book to school.", "Okay, I will bring it.", "학교에 책 가져와라.", "응, 가져갈게."],
+  "buy": ["What did you buy?", "I bought some bread.", "뭐 샀어?", "빵을 샀어."],
+  "sell": ["Do they sell fruit here?", "Yes, they sell apples and bananas.", "여기서 과일 팔아?", "응, 사과랑 바나나 팔아."],
+  "pay": ["I will pay at the counter.", "Okay, let's pay together.", "내가 계산대에서 낼게.", "좋아, 같이 계산하자."],
+  "use": ["Can I use your pencil?", "Yes, you can use it.", "네 연필 써도 돼?", "응, 써도 돼."],
+  "live": ["Where do you live?", "I live in Dongtan.", "어디 살아?", "나는 동탄에 살아."],
+  "move": ["Please move this chair.", "Okay, I will move it.", "이 의자 좀 옮겨 줘.", "응, 옮길게."],
+  "turn": ["Turn left at the corner.", "Okay, but there are no cars?", "모퉁이에서 왼쪽으로 돌아라.", "알겠어. 하지만 차는 없지?"],
+  "finish": ["Did you finish your food?", "Yes, I finished it all.", "밥 다 먹었어?", "응, 다 먹었어."],
+  "teach": ["Can you teach me this game?", "Sure, I will teach you.", "이 게임 가르쳐 줄래?", "그래, 가르쳐 줄게."],
+  "think": ["I think it is going to rain.", "Yes, I think so too.", "비가 올 것 같아.", "응, 나도 그렇게 생각해."],
+  "know": ["Do you know her name?", "Yes, I know her name.", "그녀의 이름 알아?", "응, 알아."],
+  "remember": ["Do you remember me?", "Yes, I remember you well.", "나 기억해?", "응, 잘 기억해."],
+  "forget": ["Do not forget your homework.", "Okay, I remember it.", "숙제 잊지 마라.", "응, 기억해."],
+  "try": ["Try this cake, please.", "Wow, it is delicious!", "이 케이크 한번 먹어 봐.", "와, 맛있다!"],
+  "choose": ["Which one will you choose?", "I will choose the red one.", "어느 것을 고를래?", "빨간 것을 고를게."],
+  "follow": ["Follow me, please.", "Okay, I am following you.", "나를 따라와.", "응, 따라가고 있어."],
+  "meet": ["Nice to meet you!", "Nice to meet you too!", "만나서 반가워!", "나도 만나서 반가워!"],
+  "visit": ["We will visit grandma today.", "Great! I miss her.", "오늘 할머니를 방문할 거야.", "좋아! 보고 싶었어."],
+  "borrow": ["Can I borrow your book?", "Sure, you can borrow it.", "네 책 빌려도 돼?", "그래, 빌려도 돼."],
+  "return": ["Please return this book tomorrow.", "Okay, I will return it tomorrow.", "이 책 내일 돌려줘.", "응, 내일 돌려줄게."],
+  "climb": ["Let's climb the mountain!", "Okay, but let's go slowly.", "산에 오르자!", "좋아, 하지만 천천히 가자."],
+  "ride": ["Can you ride a bike?", "Yes, I can ride a bike now.", "자전거 탈 수 있어?", "응, 이제 자전거 탈 수 있어."],
+  "drive": ["My dad drives a car to work.", "How long does it take?", "우리 아빠는 차로 출근해.", "얼마나 걸려?"],
+  "travel": ["I want to travel to Japan.", "That sounds fun!", "나는 일본에 여행 가고 싶어.", "재밌겠다!"],
+  "practice": ["Let's practice English together.", "Okay, I will practice every day.", "같이 영어 연습하자.", "좋아, 나 매일 연습할게."],
+  "enjoy": ["Did you enjoy the trip?", "Yes, I enjoyed it very much.", "여행 즐거웠어?", "응, 아주 즐거웠어."],
+  "build": ["Let's build a snowman.", "Okay, I will build the body.", "눈사람을 짓자.", "좋아, 내가 몸을 만들게."],
+  "break": ["Be careful! Do not break it.", "I will hold it carefully.", "조심해! 깨뜨리지 마.", "조심히 들게."],
+  "catch": ["Can you catch the ball?", "Yes, I can catch it!", "공 잡을 수 있어?", "응, 잡을 수 있어!"],
+  "throw": ["Throw the ball to me.", "Okay, here it comes!", "나에게 공을 던져.", "좋아, 간다!"],
+  "push": ["Please push the door.", "Okay, I am pushing it now.", "문을 밀어 줘.", "응, 지금 밀고 있어."],
+  "pull": ["Pull the rope hard!", "Okay, I am pulling!", "줄을 세게 당겨!", "응, 당기고 있어!"],
+  "grow": ["The plants grow in spring.", "Yes, and they are very green.", "식물은 봄에 자라.", "응, 그리고 아주 초록색이야."],
+  "hurry": ["Hurry up! We are late.", "Okay, I am hurrying!", "서둘러! 우리 늦었어.", "응, 서두르고 있어!"],
+  "feel": ["How do you feel today?", "I feel very happy.", "오늘 기분이 어때?", "아주 행복해."],
+  "show": ["Show me your picture.", "Okay, look at this one.", "네 그림 보여 줘.", "좋아, 이거 봐."],
+  "leave": ["What time will you leave?", "I will leave at three.", "몇 시에 떠나?", "세 시에 떠날 거야."],
+  "understand": ["Do you understand me?", "Yes, I understand you well.", "내 말 이해해?", "응, 잘 이해해."],
+  "decide": ["What did you decide?", "I decided to study English.", "뭘 결정했어?", "영어 공부를 하기로 결정했어."],
+  "explain": ["Can you explain this word?", "Sure, I will explain it.", "이 단어 설명해 줄래?", "그래, 설명해 줄게."],
+  "discover": ["Look what I discovered!", "What is it? Show me!", "내가 발견한 것 좀 봐!", "뭐야? 보여 줘!"],
+  "protect": ["We must protect the animals.", "Yes, let's protect them together.", "우리는 동물을 보호해야 해.", "응, 같이 보호하자."],
+  "invite": ["I will invite my friends.", "Great! Who will you invite?", "친구들을 초대할 거야.", "좋아! 누구를 초대할 거야?"],
+  "prepare": ["Let's prepare for the test.", "Okay, I will read my notes.", "시험 준비하자.", "응, 필기 노트를 읽을게."],
+  "improve": ["Your English is improving!", "Thank you! I will practice more.", "네 영어 실력이 늘고 있어!", "고마워! 더 연습할게."],
+  "collect": ["I collect stickers.", "How many do you have?", "나는 스티커를 모아.", "몇 개 있어?"],
+  "compare": ["Let's compare our answers.", "Okay, mine is eight.", "우리 답을 비교해 보자.", "좋아, 내 건 여덟이야."],
+  "describe": ["Can you describe the picture?", "Yes, there is a big tree.", "그림을 묘사해 볼래?", "응, 큰 나무가 있어."],
+  "imagine": ["Imagine you are a bird.", "Okay, I can fly!", "네가 새라고 상상해 봐.", "좋아, 나는 날 수 있어!"],
+  "believe": ["I believe you.", "Thank you. I always tell the truth.", "나는 너를 믿어.", "고마워. 나는 항상 진실을 말해."],
+  "arrive": ["What time did you arrive?", "I arrived at nine.", "몇 시에 도착했어?", "9시에 도착했어."],
+  "solve": ["Can you solve this problem?", "Yes, I solved it!", "이 문제 풀 수 있어?", "응, 풀었어!"],
+  "create": ["Let's create a new game.", "Good idea! Let's start now.", "새 게임을 만들자.", "좋은 생각이야! 지금 시작하자."],
+  "keep": ["Keep your desk clean, please.", "Okay, I will keep it clean.", "책상을 깨끗하게 유지해라.", "응, 깨끗하게 할게."],
+  "hold": ["Hold my hand, please.", "Okay, I am holding it.", "내 손을 잡아 줘.", "응, 잡고 있어."],
+  "fill": ["Fill the glass with water.", "Okay, it is full now.", "컵을 물로 채워라.", "응, 이제 가득 찼어."],
+  "join": ["Can I join your game?", "Sure, come and join us!", "너희 게임에 나도 낄 수 있어?", "그래, 와서 같이 하자!"],
+  "big": ["Your dog is very big!", "Yes, he is big but very kind.", "네 강아지 정말 크다!", "응, 크지만 아주 착해."],
+  "small": ["This shoe is too small.", "Let's buy a bigger one.", "이 신발은 너무 작아.", "더 큰 걸 사자."],
+  "good": ["How was your test?", "It was good. I got ten!", "시험 어땠어?", "좋았어. 열 개 다 맞았어!"],
+  "bad": ["The weather is bad today.", "Yes, let's stay home.", "오늘 날씨가 안 좋아.", "응, 집에 있자."],
+  "hot": ["The soup is very hot.", "Be careful! Let it cool down.", "수프가 아주 뜨거워.", "조심해! 좀 식혀."],
+  "cold": ["It is cold outside.", "Wear your warm coat.", "밖이 추워.", "따뜻한 코트 입어."],
+  "fast": ["That car is very fast.", "Yes, it is faster than mine.", "저 차 아주 빠르다.", "응, 내 차보다 빨라."],
+  "new": ["I have a new bag.", "Wow, it looks great!", "나 새 가방 있어.", "와, 멋지다!"],
+  "happy": ["You look happy today.", "Yes, I got a present!", "오늘 행복해 보인다.", "응, 선물 받았어!"],
+  "sad": ["Why are you sad?", "I lost my pencil.", "왜 슬퍼?", "연필을 잃어버렸어."],
+  "angry": ["Mom is angry with me.", "Say sorry to her.", "엄마가 나에게 화났어.", "엄마에게 미안하다고 해."],
+  "tired": ["I am very tired.", "Let's rest for a while.", "나 아주 피곤해.", "잠깐 쉬자."],
+  "hungry": ["I am hungry.", "Let's eat some bread.", "나 배고파.", "빵 좀 먹자."],
+  "funny": ["That story is so funny.", "Yes, I laughed a lot.", "그 이야기 정말 재밌어.", "응, 많이 웃었어."],
+  "kind": ["Your teacher is very kind.", "Yes, she helps us every day.", "네 선생님은 아주 친절해.", "응, 매일 우리를 도와주셔."],
+  "quiet": ["Please be quiet in the library.", "Okay, I will be quiet.", "도서관에서는 조용히 해.", "응, 조용히 할게."],
+  "loud": ["The music is too loud.", "Sorry, I will turn it down.", "음악이 너무 커.", "미안, 줄일게."],
+  "dirty": ["Your hands are dirty.", "I will wash them now.", "네 손이 더러워.", "지금 씻을게."],
+  "easy": ["This puzzle is easy.", "Yes, I finished it in one minute.", "이 퍼즐은 쉬워.", "응, 1분 만에 다 맞췄어."],
+  "hard": ["Math is hard for me.", "Do not worry. I can help you.", "나에게 수학은 어려워.", "걱정 마. 내가 도와줄게."],
+  "slow": ["The turtle is very slow.", "Yes, but it never stops.", "거북이는 아주 느려.", "응, 하지만 멈추지 않아."],
+  "strong": ["You are very strong!", "I eat a lot of rice.", "너 정말 힘이 세다!", "나는 밥을 많이 먹어."],
+  "long": ["The snake is very long.", "Yes, it is longer than my arm.", "뱀이 아주 길어.", "응, 내 팔보다 길어."],
+  "short": ["My hair is short now.", "It looks nice on you.", "내 머리카락은 이제 짧아.", "너에게 잘 어울려."],
+  "tall": ["Your brother is very tall.", "Yes, he is taller than Dad.", "네 형은 키가 아주 커.", "응, 아빠보다 커."],
+  "old": ["This book is very old.", "But the story is still good.", "이 책은 아주 오래됐어.", "그래도 이야기는 여전히 재밌어."],
+  "young": ["My sister is young.", "How old is she?", "내 여동생은 어려.", "몇 살이야?"],
+  "warm": ["The water is warm.", "Yes, it feels nice.", "물이 따뜻해.", "응, 기분이 좋아."],
+  "cool": ["The wind is cool today.", "Yes, it feels nice outside.", "오늘 바람이 시원해.", "응, 밖이 상쾌해."],
+  "full": ["The bus is full.", "Let's take the next one.", "버스가 가득 찼어.", "다음 버스를 타자."],
+  "right": ["Is this the right answer?", "Yes, you are right!", "이게 맞는 답이야?", "응, 네 말이 맞아!"],
+  "wrong": ["This is the wrong way.", "Oh, let's go back.", "이 길이 아니야.", "이런, 돌아가자."],
+  "thirsty": ["I am thirsty.", "Here is some water for you.", "나 목말라.", "여기 물 있어."],
+  "brave": ["You are very brave.", "I am not afraid of the dark.", "너 정말 용감하다.", "나는 어둠이 무섭지 않아."],
+  "weak": ["The little bird is weak.", "Let's help it.", "작은 새가 약해 보여.", "도와주자."],
+  "busy": ["Dad is busy today.", "Okay, I will play quietly.", "아빠는 오늘 바빠.", "응, 나는 조용히 놀게."],
+  "ready": ["Are you ready for school?", "Yes, I am ready!", "학교 갈 준비 됐어?", "응, 준비됐어!"],
+  "beautiful": ["The flowers are beautiful.", "Yes, they are very pretty.", "꽃들이 아름다워.", "응, 정말 예뻐."],
+  "delicious": ["This cake is delicious.", "Thank you! I made it.", "이 케이크 맛있다.", "고마워! 내가 만들었어."],
+  "sweet": ["The candy is too sweet.", "Yes, one is enough for me.", "사탕이 너무 달아.", "응, 나는 하나면 충분해."],
+  "heavy": ["This box is heavy.", "Let me help you carry it.", "이 상자가 무거워.", "내가 들도록 도와줄게."],
+  "light": ["My bag is very light.", "Good, you can carry it alone.", "내 가방은 아주 가벼워.", "좋아, 혼자 들 수 있겠다."],
+  "same": ["We have the same shoes!", "Yes, they look the same.", "우리 신발이 같다!", "응, 똑같이 생겼어."],
+  "different": ["Our bags are different.", "Yes, mine is blue.", "우리 가방은 달라.", "응, 내 것은 파래."],
+  "safe": ["The playground is safe.", "Good, let's play there.", "운동장은 안전해.", "좋아, 거기서 놀자."],
+  "sick": ["I am sick today.", "Oh no. Let's go to the doctor.", "나 오늘 아파.", "이런. 병원에 가자."],
+  "wet": ["My shoes are wet.", "It is raining, so let's dry them.", "내 신발이 젖었어.", "비가 왔으니 말리자."],
+  "dry": ["The towel is dry.", "Good, give it to me.", "수건이 말라 있어.", "좋아, 나에게 줘."],
+  "empty": ["The box is empty.", "Let's fill it with toys.", "상자가 비었어.", "장난감으로 채우자."],
+  "best": ["You are the best!", "Thank you! You are the best too.", "네가 최고야!", "고마워! 너도 최고야."],
+  "difficult": ["This book is difficult.", "Let's read it slowly together.", "이 책은 어려워.", "천천히 같이 읽자."],
+  "careful": ["Please be careful.", "Okay, I will walk slowly.", "조심해.", "응, 천천히 걸을게."],
+  "fresh": ["The fruit is fresh.", "Yes, it came this morning.", "과일이 신선해.", "응, 오늘 아침에 왔어."],
+  "true": ["Is this story true?", "Yes, it is a true story.", "이 이야기 사실이야?", "응, 실제 이야기야."],
+  "special": ["Today is a special day.", "Why? Is it your birthday?", "오늘은 특별한 날이야.", "왜? 네 생일이야?"],
+  "important": ["It is important to wash your hands.", "Okay, I will wash them.", "손 씻는 것은 중요해.", "응, 씻을게."],
+  "popular": ["This song is popular.", "Yes, everyone sings it.", "이 노래는 인기 있어.", "응, 모두가 불러."],
+  "dangerous": ["The road is dangerous.", "Let's hold hands then.", "그 길은 위험해.", "그럼 손을 잡자."],
+  "healthy": ["Vegetables are healthy.", "Yes, they make us strong.", "채소는 건강에 좋아.", "응, 우리를 튼튼하게 해."],
+  "friendly": ["Your dog is friendly.", "Yes, he likes people.", "네 강아지는 친근해.", "응, 사람을 좋아해."],
+  "wonderful": ["We had a wonderful day.", "Yes, it was so much fun.", "우리 멋진 하루를 보냈어.", "응, 정말 즐거웠어."],
+  "colorful": ["The kite is colorful.", "Yes, I like the rainbow colors.", "연이 화려해.", "응, 나는 무지개색을 좋아해."],
+  "up": ["Please look up at the sky.", "Wow, I see a bird!", "하늘을 올려다봐.", "와, 새가 보여!"],
+  "down": ["Sit down, please.", "Thank you, I am tired.", "앉아.", "고마워, 나 피곤해."],
+  "very": ["The soup is very hot.", "Then let's wait a little.", "수프가 매우 뜨거워.", "그럼 조금 기다리자."],
+  "then": ["We will eat first, then play.", "Great, I am hungry.", "우리는 먼저 먹고 그때 놀 거야.", "좋아, 나 배고파."],
+  "tomorrow": ["We have a test tomorrow.", "I will study tonight.", "내일 시험이 있어.", "오늘 밤 공부할게."],
+  "yesterday": ["It rained yesterday.", "Yes, the ground is wet.", "어제 비가 왔어.", "응, 땅이 젖어 있어."],
+  "again": ["Can you say it again?", "Sure, I will say it slowly.", "다시 말해 줄래?", "그래, 천천히 말할게."],
+  "too": ["This bag is too heavy.", "Let me carry it for you.", "이 가방은 너무 무거워.", "내가 들어 줄게."],
+  "also": ["I like apples. I also like bananas.", "Me too!", "나는 사과를 좋아해. 바나나도 좋아해.", "나도!"],
+  "well": ["You sing very well.", "Thank you! I practice every day.", "너 노래 잘 부른다.", "고마워! 나는 매일 연습해."],
+  "back": ["Please come back soon.", "I will be back in ten minutes.", "곧 돌아와 줘.", "10분 뒤에 돌아올게."],
+  "off": ["Please turn off the light.", "Okay, I will do it.", "불 좀 꺼 줘.", "응, 내가 끌게."],
+  "often": ["I often play with Min.", "He is a good friend.", "나는 민이와 자주 놀아.", "그는 좋은 친구야."],
+  "sometimes": ["Sometimes I walk to school.", "That is good exercise.", "가끔 나는 학교까지 걸어가.", "좋은 운동이네."],
+  "never": ["I never eat too much candy.", "That is a good habit.", "나는 사탕을 너무 많이 먹은 적이 없어.", "좋은 습관이야."],
+  "soon": ["The bus will come soon.", "Okay, let's wait here.", "버스가 곧 올 거야.", "좋아, 여기서 기다리자."],
+  "still": ["Are you still hungry?", "Yes, a little.", "아직도 배고파?", "응, 조금."],
+  "only": ["I have only one pencil.", "You can borrow mine.", "나 연필이 하나밖에 없어.", "내 것 빌려도 돼."],
+  "together": ["Let's read together.", "Okay, let's sit here.", "같이 읽자.", "좋아, 여기 앉자."],
+  "quickly": ["Please come quickly!", "I am coming quickly!", "빨리 와 줘!", "지금 빨리 가고 있어!"],
+  "slowly": ["Please speak slowly.", "Okay, I will speak slowly.", "천천히 말해 줘.", "응, 천천히 말할게."],
+  "quietly": ["Please walk quietly.", "Okay, the baby is sleeping.", "조용히 걸어 줘.", "응, 아기가 자고 있어."],
+  "loudly": ["He is singing loudly.", "Yes, I can hear him.", "그가 크게 노래하고 있어.", "응, 나도 들려."],
+  "happily": ["The children are playing happily.", "They look so happy.", "아이들이 행복하게 놀고 있어.", "정말 행복해 보여."],
+  "early": ["I woke up early today.", "Good, you are not late.", "나 오늘 일찍 일어났어.", "좋아, 늦지 않았네."],
+  "late": ["You are late for school.", "Sorry, I missed the bus.", "너 학교에 늦었어.", "미안, 버스를 놓쳤어."],
+  "maybe": ["Maybe it will rain today.", "Let's take an umbrella.", "아마 오늘 비가 올지도 몰라.", "우산 챙기자."],
+  "away": ["The cat ran away.", "Let's look for it.", "고양이가 도망갔어.", "찾아보자."],
+  "usually": ["I usually eat at seven.", "Me too!", "나는 보통 7시에 먹어.", "나도!"],
+  "already": ["I already finished my homework.", "Wow, you are fast!", "나 벌써 숙제 다 했어.", "와, 빠르다!"],
+  "easily": ["You can open this box easily.", "Yes, it is not heavy.", "이 상자는 쉽게 열 수 있어.", "응, 무겁지 않아."],
+  "almost": ["We are almost there.", "Great, I can see the park!", "거의 다 왔어.", "좋아, 공원이 보여!"],
+  "suddenly": ["Suddenly it started to rain.", "Good thing we have an umbrella.", "갑자기 비가 오기 시작했어.", "우산이 있어서 다행이야."],
+  "finally": ["Finally, the rain stopped.", "Let's go outside now.", "마침내 비가 그쳤어.", "이제 밖에 나가자."],
+  "carefully": ["Please carry it carefully.", "Okay, I will hold it with two hands.", "그것을 조심스럽게 들어 줘.", "응, 두 손으로 들게."],
+  "forward": ["Please step forward.", "Okay, I will step forward.", "앞으로 나와 줘.", "응, 앞으로 나갈게."],
+  "behind": ["Where is the cat?", "It is behind the door.", "고양이 어디 있지?", "문 뒤에 있어."],
+  "near": ["Is the school near your house?", "Yes, it is very near.", "학교가 집 근처야?", "응, 아주 가까워."],
+  "about": ["What is the story about?", "It is about a brave rabbit.", "이야기가 무엇에 대한 거야?", "용감한 토끼에 대한 이야기야."],
+  "after": ["Let's play after dinner.", "Okay, I will eat quickly.", "저녁 먹고 나서 놀자.", "좋아, 빨리 먹을게."],
+  "before": ["Wash your hands before you eat.", "Okay, I will wash them.", "먹기 전에 손을 씻어라.", "응, 씻을게."],
+  "outside": ["It is snowing outside.", "Let's go outside and play!", "밖에 눈이 와.", "밖에 나가서 놀자!"],
+  "beside": ["Sit beside me, please.", "Okay, I will sit here.", "내 옆에 앉아.", "응, 여기 앉을게."],
+  "into": ["The cat jumped into the box.", "Wow, it is inside now.", "고양이가 상자 안으로 뛰어들었어.", "와, 이제 안에 있네."],
+  "without": ["We cannot go without shoes.", "Okay, I will put them on.", "우리는 신발 없이 갈 수 없어.", "응, 신발 신을게."],
+  "around": ["The children sat around the table.", "Let's sit around it too.", "아이들이 탁자 주위에 앉았어.", "우리도 주위에 앉자."],
+  "inside": ["It is raining. Let's stay inside.", "Okay, let's play inside.", "비가 와. 안에 있자.", "좋아, 안에서 놀자."],
+  "until": ["Let's wait until six.", "Okay, I can wait.", "6시까지 기다리자.", "좋아, 기다릴 수 있어."],
+  "during": ["Do not talk during the class.", "Sorry, I will be quiet.", "수업 동안에는 떠들지 마라.", "미안, 조용히 할게."],
+  "through": ["The train went through the tunnel.", "It is dark in there.", "기차가 터널을 통과했어.", "그 안은 어두워."],
+  "across": ["We walked across the bridge.", "Was the bridge long?", "우리는 다리를 가로질러 걸었어.", "다리가 길었어?"],
+  "along": ["Let's walk along the river.", "Okay, the water is pretty.", "강을 따라 걸어가자.", "좋아, 물이 예쁘다."],
+  "past": ["We walked past the bakery.", "Yes, it smelled good.", "우리는 빵집을 지나서 걸었어.", "응, 냄새가 좋았어."],
+  "toward": ["The dog ran toward me.", "He is happy to see you.", "강아지가 나 쪽으로 달려왔어.", "너를 보니 기뻐서 그래."],
+  "above": ["The bird is flying above the tree.", "It is very high.", "새가 나무 위로 날고 있어.", "아주 높다."],
+  "below": ["Look at the fish below the boat.", "Wow, there are many.", "배 아래 물고기들 좀 봐.", "와, 많다."],
+  "against": ["He put his bike against the wall.", "Okay, it will not fall.", "그는 자전거를 벽에 기대어 놓았어.", "좋아, 쓰러지지 않겠네."],
+  "among": ["There is one red flower among the white ones.", "Yes, I can see it.", "흰 꽃들 중에 빨간 꽃이 하나 있어.", "응, 나도 보여."],
+  "since": ["It has been raining since morning.", "So we should take an umbrella.", "아침부터 비가 오고 있어.", "그럼 우산을 챙겨야겠네."],
+  "what": ["What is this?", "It is a pencil case.", "이게 뭐야?", "필통이야."],
+  "who": ["Who is that boy?", "He is my cousin.", "저 남자아이는 누구야?", "내 사촌이야."],
+  "something": ["I have something for you.", "What is it?", "너에게 줄 게 있어.", "뭐야?"],
+  "these": ["These are my new shoes.", "They are very nice.", "이것들은 내 새 신발이야.", "정말 멋지다."],
+  "those": ["Those are my friends over there.", "Let's go and say hello.", "저것들은 저기 있는 내 친구들이야.", "가서 인사하자."],
+  "which": ["Which one do you like?", "I like the blue one.", "어느 것을 좋아해?", "나는 파란 것을 좋아해."],
+  "someone": ["Someone is at the door.", "I will go and see.", "누군가 문 앞에 있어.", "내가 가서 볼게."],
+  "everyone": ["Everyone is here now.", "Great, let's start the game.", "이제 모두 왔어.", "좋아, 게임 시작하자."],
+  "nothing": ["There is nothing in the box.", "Oh, it is empty.", "상자 안에 아무것도 없어.", "어, 비었네."],
+  "mine": ["Is this your cap?", "Yes, it is mine.", "이거 네 모자야?", "응, 내 거야."],
+  "myself": ["I made this card myself.", "Wow, it is beautiful!", "이 카드는 내가 직접 만들었어.", "와, 정말 예쁘다!"],
+  "a": ["I have a cat.", "What is its name?", "나 고양이 한 마리 있어.", "이름이 뭐야?"],
+  "an": ["I ate an apple.", "Was it sweet?", "나는 사과 하나를 먹었어.", "달았어?"],
+  "the": ["The bus is coming.", "Let's get on it.", "버스가 온다.", "타자."],
+  "your": ["Is this your book?", "Yes, it is mine.", "이거 네 책이야?", "응, 내 거야."],
+  "many": ["There are many stars tonight.", "Yes, I cannot count them all.", "오늘 밤 별이 많다.", "응, 다 셀 수가 없어."],
+  "all": ["All the children are playing.", "Let's play with them.", "아이들이 모두 놀고 있어.", "우리도 같이 놀자."],
+  "our": ["This is our classroom.", "It is very big.", "여기는 우리 교실이야.", "아주 넓다."],
+  "any": ["Do you have any questions?", "Yes, I have one.", "질문 있어?", "응, 하나 있어."],
+  "much": ["How much water do you need?", "Just a little, please.", "물 얼마나 필요해?", "조금만 주세요."],
+  "every": ["I read every day.", "That is a good habit.", "나는 매일 읽어.", "좋은 습관이야."],
+  "other": ["Where is the other shoe?", "It is under the bed.", "다른 신발은 어디 있지?", "침대 밑에 있어."],
+  "their": ["The children like their teacher.", "She is very kind.", "아이들은 자기 선생님을 좋아해.", "아주 친절하시니까."],
+  "few": ["Only a few people came.", "That is okay.", "몇 명만 왔어.", "괜찮아."],
+  "both": ["I like both cakes.", "Then take both!", "나는 케이크 둘 다 좋아.", "그럼 둘 다 가져!"],
+  "another": ["Can I have another cup?", "Sure, here you are.", "한 잔 더 마셔도 돼?", "그래, 여기 있어."],
+  "each": ["Each child has a book.", "Good, let's read together.", "아이마다 책이 하나씩 있어.", "좋아, 같이 읽자."],
+  "one": ["How many cats do you see?", "I see one cat.", "고양이가 몇 마리 보여?", "한 마리 보여."],
+  "two": ["I have two dogs.", "What are their names?", "나 강아지 두 마리 있어.", "이름이 뭐야?"],
+  "three": ["Count to three, please.", "One, two, three!", "셋까지 세 봐.", "하나, 둘, 셋!"],
+  "four": ["A cat has four legs.", "Yes, and a dog does too.", "고양이는 다리가 네 개야.", "응, 강아지도 그래."],
+  "five": ["I have five fingers on each hand.", "Me too!", "내 손에는 손가락이 다섯 개씩 있어.", "나도!"],
+  "six": ["There are six eggs in the box.", "Let's make a cake.", "상자에 달걀이 여섯 개 있어.", "케이크를 만들자."],
+  "seven": ["I wake up at seven.", "That is early!", "나 7시에 일어나.", "일찍 일어나네!"],
+  "eight": ["I am eight years old.", "Happy birthday!", "나는 여덟 살이야.", "생일 축하해!"],
+  "nine": ["The movie starts at nine.", "Okay, I will be ready.", "영화가 9시에 시작해.", "좋아, 준비할게."],
+  "ten": ["Count to ten with me.", "One, two... ten!", "나와 함께 열까지 세자.", "하나, 둘... 열!"],
+  "eleven": ["There are eleven students here.", "Let me count them.", "여기 학생이 열한 명 있어.", "내가 세어 볼게."],
+  "twelve": ["There are twelve months in a year.", "Yes, December is the last one.", "일 년에는 열두 달이 있어.", "응, 12월이 마지막이야."],
+  "twenty": ["I can count to twenty.", "Wow, that is great!", "나는 스물까지 셀 수 있어.", "와, 대단하다!"],
+  "hundred": ["There are a hundred people here.", "That is a lot of people!", "여기 백 명이 있어.", "정말 많은 사람이네!"],
+  "second": ["This is my second try.", "You can do it this time!", "이번이 내 두 번째 시도야.", "이번에는 할 수 있을 거야!"],
+  "third": ["He lives on the third floor.", "Then let's take the stairs.", "그는 3층에 살아.", "그럼 계단으로 가자."],
+  "hello": ["Hello! How are you?", "Hello! I am fine, thank you.", "안녕! 잘 지내?", "안녕! 잘 지내, 고마워."],
+  "hi": ["Hi! My name is Min.", "Hi, Min! Nice to meet you.", "안녕! 내 이름은 민이야.", "안녕, 민아! 만나서 반가워."],
+  "goodbye": ["Goodbye! See you tomorrow.", "Goodbye! See you!", "잘 가! 내일 봐.", "잘 가! 또 봐!"],
+  "thanks": ["Thanks for your help.", "You are welcome!", "도와줘서 고마워.", "천만에!"],
+  "sorry": ["Sorry, I am late.", "That is okay. Let's start.", "미안, 늦었어.", "괜찮아. 시작하자."],
+  "wow": ["Wow, what a big cake!", "Yes, it is for your birthday.", "와, 케이크 정말 크다!", "응, 네 생일 케이크야."],
+  "please": ["Please help me.", "Sure, I will help you.", "나 좀 도와줘.", "그래, 도와줄게."],
+  "yes": ["Can you come with me?", "Yes, I can.", "나랑 같이 갈 수 있어?", "응, 갈 수 있어."],
+  "no": ["Do you want some carrots?", "No, thank you.", "당근 먹을래?", "아니, 괜찮아."],
+  "hooray": ["We won the game!", "Hooray! Let's play again.", "우리가 경기에서 이겼어!", "만세! 다시 하자."],
+  "oh": ["Oh, I forgot my book.", "You can share mine.", "오, 나 책을 잊었어.", "내 책 같이 봐."],
+  "hey": ["Hey, wait for me!", "Okay, come quickly!", "이봐, 나 좀 기다려!", "좋아, 빨리 와!"],
+  "or": ["Do you want tea or milk?", "I want milk, please.", "차 마실래, 우유 마실래?", "우유 마실래."],
+  "so": ["It is raining, so take an umbrella.", "Okay, I will.", "비가 오니까 우산 챙겨.", "응, 챙길게."],
+  "if": ["If it is sunny, we will go out.", "I hope it is sunny!", "날씨가 좋으면 우리는 나갈 거야.", "화창하기를 바라!"],
+  "when": ["Call me when you arrive.", "Okay, I will call you.", "도착하면 전화해.", "응, 전화할게."],
+  "though": ["It is cold, though the sun is shining.", "Let's still wear a coat.", "해는 나지만 추워.", "그래도 코트를 입자."],
+  "while": ["Read a book while you wait.", "Good idea.", "기다리는 동안 책을 읽어.", "좋은 생각이야."],
+  "than": ["My brother is taller than me.", "He is very tall!", "내 형은 나보다 키가 커.", "정말 크다!"]
+};
 function dialogueFor(item){
   item = item || {};
   const en = String(item.en || '').trim();
   const key = en.toLowerCase();
   const koRaw = String(item.ko || '').trim();
   if(DLG_CURATED[key]) return DLG_CURATED[key];
-  const safe = key.replace(/[^a-z'-]/g, '');
-  const pos = tplKey(item.pos || '');
-  if(pos === 'verb'){
-    const ing = dlgKoIng(koRaw) || koRaw;
-    return { sit: '친구와 같이 "' + safe + '" 해 보기', lines: [
-      ['A', 'Let us ' + safe + ' together!', '우리 같이 ' + ing + ' 하자!'],
-      ['B', 'Yes! I can ' + safe + ' with you.', '응! 너랑 같이 ' + ing + ' 할 수 있어.'],
-      ['A', 'Great! Let us start now.', '좋아! 지금 시작하자.'] ] };
+  const w = DLG_WORDS[key];
+  if(w){
+    return {
+      sit: "'" + key + "'" + (koRaw ? '(' + koRaw + ')' : '') + '로 말해 보는 짧은 대화',
+      lines: [ ['A', w[0], w[2]], ['B', w[1], w[3]] ]
+    };
   }
-  if(pos === 'adjective'){
-    return { sit: '"' + safe + '"(' + koRaw + ') 표현으로 말해 보기', lines: [
-      ['A', 'Wow, it is so ' + safe + '!', '와, 이거 정말 ' + koRaw + ' 거야!'],
-      ['B', 'Yes! It is very ' + safe + ' today.', '응! 오늘 아주 ' + koRaw + ' 거야.'],
-      ['A', 'I like it too!', '나도 좋아!'] ] };
-  }
-  if(pos === 'adverb'){
-    return { sit: '"' + safe + '"(' + koRaw + ') 말하며 움직여 보기', lines: [
-      ['A', 'Please do it ' + safe + '.', koRaw + ' 해 줘.'],
-      ['B', 'Okay! I will do it ' + safe + '.', '좋아! ' + koRaw + ' 할게.'],
-      ['A', 'Perfect. That is the way!', '완벽해. 바로 그거야!'] ] };
-  }
-  if(pos === 'preposition'){
-    return { sit: '"' + safe + '"(' + koRaw + ')로 장소를 말해 보기', lines: [
-      ['A', 'Where is my ball?', '내 공이 어디 있지?'],
-      ['B', 'It is ' + safe + ' the box!', '상자 ' + koRaw + ' 있어!'],
-      ['A', 'Oh, I see it! Thank you.', '아, 보인다! 고마워.'] ] };
-  }
-  if(pos === 'noun'){
-    return { sit: '"' + safe + '"(' + koRaw + ')를 가리키며 말해 보기', lines: [
-      ['A', 'What is this?', '이게 뭐야?'],
-      ['B', 'This is my ' + safe + '.', '이건 내 ' + dlgIya(koRaw) + '.'],
-      ['A', 'Wow, it is really nice.', '와, 정말 멋지다.'] ] };
-  }
-  return { sit: '"' + safe + '"(' + koRaw + ') 단어로 짧게 말해 보기', lines: [
+  const safe = key.replace(/[^a-z'-]/g, '') || key;
+  return { sit: '"' + safe + '"' + (koRaw ? ' (' + koRaw + ')' : '') + ' 단어로 짧게 말해 보기', lines: [
     ['A', 'Do you know the word "' + safe + '"?', '"' + safe + '"라는 단어 알아?'],
-    ['B', 'Yes! It means "' + koRaw + '".', '응! "' + koRaw + '"라는 뜻이야.'],
-    ['A', 'Great! Please say it one more time.', '잘했어! 한 번만 더 말해 봐.'] ] };
+    ['B', 'Yes! It means "' + koRaw + '".', '응! "' + koRaw + '"라는 뜻이야.'] ] };
 }
-
 function dlgKeyOf(w){ return String(w || '').toLowerCase().trim(); }
 const DLG_STATE = {};
 const DLG_PLAIN = {};   // v12: 단어별 '강세 숨김' 상태
@@ -12283,7 +12770,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v22',
+  version: 'v23',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
@@ -12320,6 +12807,8 @@ window.__vocabApp = {
   oday: function(){ return { mode: '7-10', picks: odayPicks.slice() }; },
   stats: function(){ return wordStats; },
   clock: function(){ return { seconds: swSeconds, ticks: swTicks, timeHits: timeHits, laughs: laughCount, running: !!swTimer, laughing: !!goblinLaughTimer }; },
+  grading: function(){ return { hold: gradingHoldOn, waiting: gradingWaitActive(), allSaved: examAllSaved(), allGraded: examAllGraded() }; },
+  bgm: function(){ return (typeof GameAudio !== 'undefined' && GameAudio.state) ? GameAudio.state() : null; },
   freshExam: freshExam,
   /* v16 테스트훅 */
   reviewRetest: buildReviewExam,
