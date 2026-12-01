@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>YUNU' STUDY ROOM(v.17) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.18) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v18i (2026-12-01): 첫 화면 영어 과목 카드 심플화 — 책 아이콘(📘) 대신 알파벳 아이콘(🔤), 카드에는 '영어'만 남기고 '단어 학습 · 연습 · 시험 · 복습'·'학습지 열기 →(N개 단어)' 문구 삭제. -->
+<!-- v18h (2026-12-01): 연습 탭 맨 위에 시험 탭 배틀 아레나처럼 position:sticky 로 붙는 '✨ 오늘의 단어' 요약 패널 추가 — 단어와 뜻을 한 줄 칩으로 보여 주고, 단어 수(4~20개)에 따라 열 수(2~5열)·글자 크기(xl~xs)를 자동 조정해 4줄 안에 들어가게 함. 작은 휴대폰(560px 이하)은 3열 + 패널 안 스크롤. -->
+<!-- v18e (2026-12-01): '강세·발음 포인트' 박스에서 크게 보이는 단어 왼쪽에 카드 맨 위와 같은 스피커(🔊) 버튼을 두고, 누르면 같은 sayWord()로 그 단어 발음을 재생. (v18d에서 지운 우측 상단 '모범 발음' 버튼 자리를 대신함) -->
+<!-- v18d (2026-12-01): 정리 탭 대화 카드의 '강세·발음 포인트' 박스에서 '🔊 모범 발음' 버튼 삭제(맨 위 단어 스피커로 충분). 강세 단어·발음기호·해설은 그대로. -->
+<!-- v18c (2026-12-01): 정리 탭 '같은 어근의 파생어' 행에서 부정확한 한글 뜻(.dko)을 지우고 파생어 단어·품사·발음(🔊)·네이버 영어사전 돋보기(🔍)만 남김(돋보기는 행 오른쪽 끝). practiceRecords 변경 없음. -->
+<!-- v18b (2026-12-01): 사용자 추가 지시 — (1) '연습 기록' 명칭을 '학습 기록'으로 변경(버튼·모달 제목·안내·토스트). (2) 시험 탭 모든 문제 카드의 '채점' 왼쪽에 '저장' 버튼 추가 — 답안(필기/타이핑/녹음)만 임시 저장하고 저장됨 상태 표시, 채점 없이 다음 문제로 이동 가능, 나중에 채점 가능, 바로 채점→정답/오답도 완료 인정. (3) 10문제 전부 저장 또는 정답/오답 판정 전에는 정리 탭·단어 정리 버튼 이동 차단(🔒 표시 + 안내 토스트). (4) 단어 정리로 넘어갈 때 그날 학습 기록(practiceRecords.v1)에 연습 필기 + 시험 결과(문제 유형·답안 필기/타이핑·정답/오답/저장 상태·맞힌 개수)를 함께 저장하고, 달력 날짜 클릭·학습 기록 모달에서 함께 표시. -->
+<!-- v18 (2026-12-01): 학습 기록 화면 정리 — 첫 화면 달력 날짜 클릭 모달과 입력 탭 [학습 기록] 모달 모두에서 '미리보기'·'PDF 저장' 버튼을 없애고, 기록을 누르면 그날 연습한 단어·과목·필기 노트가 바로 펼쳐지게 변경(날짜별 묶음 + 과목 배지, 달력 날짜 클릭 시 그날 기록은 자동으로 펼침). practiceRecords.v1 을 subject 필드 기반으로 일반화 — 달력 날짜 칸·기록 목록·필터 바·범례에 과목 배지를 모두 표시하고, 다른 과목 기록을 남기면 자동으로 표시. 헤더 YUNU' STUDY ROOM(v.18), window.__vocabApp.version = 'v18'. -->
 <!-- v17 (2026-12-01): 브랜드 제목을 'YUNU' STUDY ROOM(v.17)'로 변경(모든 화면 공통 헤더, 기존 영어 학습지 제목 문구 삭제·별도 버전 배지 제거). 첫 화면(윤우 학습지)의 큰 '윤우 학습지' 제목 삭제. 영어 학습지 홈 버튼을 '🏠 홈'으로 줄이고 탭바(입력·연습·시험·정리·복습) 오른쪽 끝으로 이동 — 태블릿·PC는 탭바 바로 오른쪽 빈공간(오른쪽 끝), 760px 이하는 제목 오른쪽 위 모서리, 480px 이하 작은 휴대폰은 제목을 줄여 '🏠 홈' 유지, 330px 이하에서만 🏠 아이콘 버튼으로 겹침 없이 배치. 입력부터 복습까지 모든 탭에서 동일. window.__vocabApp.version = 'v17'. -->
-<!-- v16 (2026-12-01): 첫 화면에 '윤우 학습지' 홈을 신설 — 지난주+이번주 2줄 달력(연습한 날은 과목 배지와 날짜별로 다른 '참 잘했어요/최고예요/멋져요/대단해요/슈퍼 윤우/짝짝짝' 칭찬 도장, 누르면 그날 연습 자료·PDF), 가로 3×세로 2 과목 버튼(영어 + 빈칸 5), 영어 학습지 상단 '🏠 윤우 학습지' 홈 버튼. 입력 탭의 '최근 연습한 단어 · 바로 불러오기' 박스 제거(아래 '예전 단어' 버튼만 유지). '오늘의 단어'를 한 줄에 2개씩 5줄(10개) 전체 폭 카드로, 단어 입력칸을 한 줄에 4개씩 4열×5줄(좁은 화면 2열) 카드형 그리드로 변경. 입력 탭 '예시' 버튼을 '연습 기록' 버튼으로 변경 → 날짜별 연습 자료 목록·미리보기·PDF 저장·삭제. 연습 탭 '단어 시험'을 누르면 연습한 단어(단어·품사·뜻)와 2줄 4선 노트에 따라 쓴 필기 캔버스를 'M월 D일 연습자료'로 localStorage(practiceRecords.v1)에 자동 저장하고, 순수 JS PDF 생성기(캔버스 → JPEG 페이지 → 다중 페이지 PDF)로 M월_D일_연습자료.pdf 다운로드. 복습 탭 '다시 시험'은 틀린 단어별 2문제씩 다양한 유형으로 항상 10문제를 만들어 시험 탭으로 이동. 버전 v16. -->
+<!-- v16 (2026-12-01): 첫 화면에 '윤우 학습지' 홈을 신설 — 지난주+이번주 2줄 달력(연습한 날은 과목 배지와 날짜별로 다른 '참 잘했어요/최고예요/멋져요/대단해요/슈퍼 윤우/짝짝짝' 칭찬 도장, 누르면 그날 연습 자료·PDF), 가로 3×세로 2 과목 버튼(영어 + 빈칸 5), 영어 학습지 상단 '🏠 윤우 학습지' 홈 버튼. 입력 탭의 '최근 연습한 단어 · 바로 불러오기' 박스 제거(아래 '예전 단어' 버튼만 유지). '오늘의 단어'를 한 줄에 2개씩 5줄(10개) 전체 폭 카드로, 단어 입력칸을 한 줄에 4개씩 4열×5줄(좁은 화면 2열) 카드형 그리드로 변경. 입력 탭 '예시' 버튼을 '학습 기록' 버튼으로 변경 → 날짜별 연습 자료 목록·미리보기·PDF 저장·삭제. 연습 탭 '단어 시험'을 누르면 연습한 단어(단어·품사·뜻)와 2줄 4선 노트에 따라 쓴 필기 캔버스를 'M월 D일 연습자료'로 localStorage(practiceRecords.v1)에 자동 저장하고, 순수 JS PDF 생성기(캔버스 → JPEG 페이지 → 다중 페이지 PDF)로 M월_D일_연습자료.pdf 다운로드. 복습 탭 '다시 시험'은 틀린 단어별 2문제씩 다양한 유형으로 항상 10문제를 만들어 시험 탭으로 이동. 버전 v16. -->
 <!-- v15 (2026-12-01): 시험 탭 '예문 빈칸' 문제 카드의 🔊 버튼이 단어가 아니라 정답 단어가 채워진 영어 문장 전체(예: "It is sunny today.")를 읽어 주도록 변경. 빈칸 기호는 음성에서 제거하고, 다른 유형(단어 발음·따라 말하기)은 기존처럼 단어를 읽음. 또 시험 탭에서 '오답' 판정(수동 오답·자동 오답 채점)일 때도 정답 판정과 똑같이 아래 모범 정답·해설 박스(뜻/스펠링/완성 문장과 한국어 해석/발음 검토)가 열리도록 수정. 버전 v15. -->
 <!-- v14 (2026-12-01): 복습 탭(틀린 단어 복습)의 파생어 목록 각 행에도 정리 탭과 같은 네이버 영어사전 돋보기(🔍) 버튼 추가. 파생어가 없을 때 나오는 안내 문구가 30px 첫 칸에 갇혀 세로로 깨지던 것을 행 전체 폭으로 펼침(grid-column:1/-1). 버전 v14. -->
 <!-- v13 (2026-12-01): 모든 필기 캔버스 펜 = 하얀색(#ffffff) · 노트 배경 = 다크 슬레이트(#0f172a~#1e293b) · 4선 가이드 rgba(255,255,255,.22)/기준선 #f87171 · 점선 따라쓰기 가이드 글자 흰색 톤 · HP 살아있는 칸 = 네온 형광(영웅 #39ff14→#00ffa3 / 악당 #ff2a6d→#ff5e3a) · 깎인 칸 암회색 유지 · 버전 v13. -->
@@ -311,6 +318,18 @@
   }
   .gradebtn:hover{background:#4f46e5;border-color:#4f46e5;color:#fff}
   .gradebtn:active{transform:scale(.96)}
+  /* v18b: 시험 카드 '저장' 버튼 (채점 왼쪽) */
+  .savebtn{
+    appearance:none;font:inherit;font-weight:800;font-size:12px;cursor:pointer;
+    padding:6px 12px;border-radius:10px;border:1.5px solid #a7e0c0;
+    background:#ecfdf5;color:#047857;transition:.15s;white-space:nowrap;
+  }
+  .savebtn:hover{background:#0d9488;border-color:#0d9488;color:#fff}
+  .savebtn:active{transform:scale(.96)}
+  .savebtn.on{background:#d1fae5;border-color:#6ee7b7;color:#065f46}
+  .savednote{font-size:11px;font-weight:800;color:#0f766e;background:#ecfdf5;border:1px dashed #a7e0c0;border-radius:9px;padding:6px 8px;line-height:1.35}
+  .tab.tablock{opacity:.62}
+  .tab.tablock::after{content:"🔒";font-size:9px;margin-left:2px}
   .battle::before{
     content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
     background-image:radial-gradient(#fff 1px, transparent 1px);
@@ -857,6 +876,31 @@
 
   /* ---------- (추가) 연습 탭 · 모음 색 ---------- */  .plegend{font-size:12.5px;color:#6b7280;margin:0 0 12px}
   .plegend b{color:#374151;letter-spacing:.5px}
+  /* ---------- v18h: 연습 탭 상단 고정 '오늘의 단어' ---------- */
+  .psticky{
+    position:sticky;top:8px;z-index:24;margin:0 0 14px;padding:8px 12px 9px;
+    border-radius:16px;border:1.5px solid rgba(165,180,252,.34);
+    background:linear-gradient(135deg,rgba(30,27,75,.97) 0%,rgba(49,46,129,.97) 52%,rgba(76,29,149,.97) 100%);
+    color:#fff;box-shadow:0 12px 28px rgba(30,27,75,.3);backdrop-filter:blur(6px);
+  }
+  .pst-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .pst-lb{font-size:12px;font-weight:900;color:#c7d2fe;letter-spacing:-.2px}
+  .pst-cnt{font-size:10.5px;font-weight:900;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 8px}
+  .pst-grid{display:grid;grid-template-columns:repeat(var(--pst-cols,4),minmax(0,1fr));gap:5px 8px}
+  .pst-item{display:flex;align-items:baseline;gap:6px;min-width:0;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.09);border:1px solid rgba(165,180,252,.2)}
+  .pst-en{font-size:var(--pst-en,15px);font-weight:900;color:#fff;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
+  .pst-ko{font-size:var(--pst-ko,12.5px);font-weight:800;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psticky[data-size="xl"]{--pst-en:21px;--pst-ko:15.5px}
+  .psticky[data-size="lg"]{--pst-en:18px;--pst-ko:14px}
+  .psticky[data-size="md"]{--pst-en:15.5px;--pst-ko:13px}
+  .psticky[data-size="sm"]{--pst-en:14px;--pst-ko:12px}
+  .psticky[data-size="xs"]{--pst-en:13px;--pst-ko:11.5px}
+  @media (max-width:560px){
+    .psticky{max-height:40vh;overflow:auto;padding:7px 9px 8px}
+    .pst-grid{gap:4px 6px}
+    .pst-item{padding:2px 6px}
+    .pst-en{max-width:60%}
+  }
   .vwsample{color:#e11d48;font-weight:900}
   .b5{background:#fde8ff;color:#a21caf}
   .pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1280,6 +1324,9 @@
   /* ---------- (2-b) 파생어 · 단어 네이버 영어사전 검색(🔍) 버튼 ---------- */
   .ditem{grid-template-columns:30px minmax(0,auto) minmax(0,1fr) auto;gap:8px}
   .ditem .dword{min-width:0}
+  /* v18c: 정리 탭 파생어 행 — 한글 뜻 없이 단어·품사·🔍만 (돋보기는 오른쪽 끝) */
+  .ditem.nodko{grid-template-columns:30px minmax(0,auto) minmax(0,1fr) auto}
+  .ditem.nodko .dictbtn{grid-column:4;justify-self:end}
   .dictbtn{
     appearance:none;cursor:pointer;flex:0 0 auto;
     display:inline-flex;align-items:center;justify-content:center;
@@ -1640,7 +1687,9 @@
   }
   .sb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .sb-lb{font-size:13px;font-weight:900;color:#4338ca;letter-spacing:-.2px}
-  .sb-word{font-size:24px;font-weight:800;color:#0f172a;letter-spacing:-.3px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .sb-word{font-size:24px;font-weight:800;color:#0f172a;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  /* v18e: 강세 박스 단어 왼쪽 스피커 — 카드 맨 위 스피커와 같은 모양, 박스에 맞춰 조금 작게 */
+  .sb-word .spk.sb-spk{width:38px;height:38px;border-radius:11px;font-size:17px;box-shadow:0 2px 6px rgba(79,70,229,.12)}
   .sb-word .str{color:#7c3aed;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2.5px;text-decoration-color:rgba(124,58,237,.55)}
   .sb-ph{font-size:14px;font-weight:700;color:#64748b}
   .sb-tip{font-size:13.5px;font-weight:700;color:#334155;line-height:1.55;word-break:keep-all}
@@ -1809,7 +1858,7 @@
      v16 추가 스타일
      (1) 입력 탭 최근 연습한 단어 박스 제거 · 오늘의 단어 2열×5줄 전체 폭
      (2) 입력 탭 단어 입력칸 4열×5줄 카드형 그리드(좁은 화면 2열)
-     (3) 연습 기록 모달 · 따라쓰기 노트 미리보기
+     (3) 학습 기록 모달 · 따라쓰기 노트 미리보기
      ========================================================= */
   /* ---------- (1) 입력 탭: 전체 폭 한 줄 흐름 ---------- */
   .inputgrid{display:block}
@@ -1846,7 +1895,7 @@
     .row .findbtn{width:29px;height:29px}
   }
 
-  /* ---------- (3) 연습 기록 모달 ---------- */
+  /* ---------- (3) 학습 기록 모달 ---------- */
   .recfilter{
     display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
     font-size:12px;font-weight:800;color:#4338ca;background:#eef2ff;
@@ -1875,6 +1924,60 @@
   .recempty{font-size:13px;color:#9aa1b1;text-align:center;padding:24px 8px;line-height:1.7}
   .recfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
   .recfoot .note{font-size:11.5px;color:#a3abbb;line-height:1.5}
+  /* v18: 과목 배지 · 기록 카드 접기/펼치기 · 날짜 묶음 */
+  .subjbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;line-height:1.35;white-space:nowrap;padding:2px 8px;border-radius:999px;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe}
+  .subjbadge .si{font-size:11px;line-height:1}
+  .subjbadge.s-en{color:#1d4ed8;background:#e8f0ff;border-color:#bfd3ff}
+  .subjbadge.s-ma{color:#b45309;background:#fff7e6;border-color:#fcd9a0}
+  .subjbadge.s-ko{color:#047857;background:#e8faf3;border-color:#b5ecd8}
+  .subjbadge.s-sc{color:#0e7490;background:#e6f7fb;border-color:#b6e6f0}
+  .subjbadge.s-so{color:#7c3aed;background:#f4ecff;border-color:#dcc7ff}
+  .subjbadge.s-hj{color:#9f1239;background:#fff0f4;border-color:#ffc9d8}
+  .subjbadge.s-etc{color:#475569;background:#f1f5fb;border-color:#d7e0ee}
+  .subjbadge.hbg{font-size:10px;padding:3px 6px;border-radius:8px;gap:3px}
+  .subjbadge.hbg .si{font-size:10px}
+  .recitem{padding:0;overflow:hidden}
+  .rechit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;padding:10px 12px;cursor:pointer;user-select:none}
+  .rechit:hover{background:#f3f6ff}
+  .rechit:focus-visible{outline:2px solid #6366f1;outline-offset:-2px;border-radius:12px}
+  .rechit .recmeta{min-width:0;flex:1 1 180px;display:flex;flex-direction:column;gap:3px}
+  .rechit .rectop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rechit .cnt{font-weight:800;color:#98a1b3;font-size:11.5px}
+  .rechit .chev{font-size:10px;font-weight:900;color:#a3abbb;transition:transform .16s;flex:0 0 auto}
+  .recitem.open .rechit .chev{transform:rotate(180deg)}
+  .recitem .recprev{margin:0;border-top:1px dashed #dbe3f2;padding:10px 12px 12px}
+  .recitem:not(.open) .recprev{display:none}
+  .recday{margin:14px 0 2px;font-size:12px;font-weight:900;color:#475569;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .recday .dayt{color:#1f2937;font-size:12.5px}
+  .recday .cnt{font-weight:800;color:#a3abbb;font-size:11px}
+  .reclist>.recday:first-child{margin-top:2px}
+  .recfilter .rfbadges{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:4px}
+  .recnoink{font-size:11.5px;font-weight:800;color:#a3abbb;padding:2px 0 2px}
+  /* v18b: 학습 기록 안의 시험 결과 */
+  .recexam{margin:0 0 4px}
+  .recwords.with-exam{margin-top:12px;border-top:1px dashed #dbe3f2;padding-top:12px}
+  .recwords.with-exam:before{content:"✍️ 연습 필기 · 연습한 단어";display:block;font-size:11.5px;font-weight:900;color:#64748b;margin-bottom:8px}
+  .exhead{font-size:12.5px;font-weight:900;color:#1f2937;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .exscore{font-size:11.5px;font-weight:900;color:#4338ca;background:#eef2ff;border-radius:999px;padding:3px 9px}
+  .exlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .exrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid #e6ebf6;border-radius:10px;padding:6px 8px;background:#fbfcff}
+  .exrow.ok{border-color:#bbf7d0;background:#f6fef9}
+  .exrow.no{border-color:#fecaca;background:#fff8f8}
+  .exno{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#eef2ff;color:#4338ca;font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .exbadge{font-size:9.5px;font-weight:900;color:#475569;background:#f1f5fb;border-radius:7px;padding:2px 6px;white-space:nowrap}
+  .exword{font-size:12px;font-weight:900;color:#0f172a}
+  .exstatus{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .exstatus.ok{color:#047857;background:#d1fae5}
+  .exstatus.no{color:#b91c1c;background:#fee2e2}
+  .exstatus.saved{color:#1d4ed8;background:#e0e7ff}
+  .exstatus.none{color:#92400e;background:#fef3c7}
+  .exansrow{flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .exans{font-size:11.5px;font-weight:800;color:#334155;background:#fff;border:1px solid #e2e8f4;border-radius:8px;padding:2px 7px}
+  .exfix{font-size:10.5px;font-weight:800;color:#94a3b8;margin-left:auto}
+  #recList canvas.recAnsCv{display:block;width:100%;max-width:420px;height:46px;border-radius:8px;margin:0;background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);touch-action:none}
+  .rechit .recdel{flex:0 0 auto;min-width:0;min-height:34px;padding:4px 9px;border-radius:10px;flex-direction:row;gap:4px}
+  .rechit .recdel .ic{font-size:13px}
+  .rechit .recdel .lb{font-size:10px}
 
   /* ---------- (4) v16 홈: 윤우 학습지 ---------- */
   .homebtn{
@@ -1939,6 +2042,10 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;transition:.16s;min-width:0;
   }
   .subj:hover{transform:translateY(-2px);border-color:#a5b4fc;box-shadow:0 16px 32px rgba(99,102,241,.2)}
+  /* v18i: 과목 카드는 아이콘 + 과목 이름만 (부가 설명 없이 심플하게) */
+  .subj.simple{min-height:104px;align-items:center;justify-content:center;text-align:center;gap:8px}
+  .subj.simple .sicon{font-size:30px;line-height:1}
+  .subj.simple .sname{font-size:20px;letter-spacing:-.3px}
   .subj .sicon{font-size:26px;line-height:1}
   .subj .sname{font-size:19px;font-weight:900;color:#0f172a;letter-spacing:-.4px}
   .subj .ssub{font-size:11.5px;font-weight:800;color:#94a3b8}
@@ -1958,6 +2065,8 @@
     .hcell{min-height:88px;padding:6px 4px;gap:3px}
     .hday{font-size:11.5px}
     .hbadge{font-size:8.5px;padding:2px 5px;border-radius:6px}
+    .hbadges .subjbadge{font-size:8.5px;padding:2px 5px;border-radius:6px;gap:2px}
+    .hbadges .subjbadge .si{font-size:8.5px}
     .stamp{position:static;width:30px;height:30px;font-size:6px;letter-spacing:-.5px;padding:2px;margin-top:auto;align-self:center;transform:rotate(-10deg)}
     .homehero h2{font-size:25px}
   }
@@ -2024,7 +2133,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.17)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.18)</span></h1>
         <p>학습 → 연습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -2044,18 +2153,14 @@
     <!-- ============ 윤우 학습지 홈 (v16) ============ -->
     <section class="panel" id="panel-home">
       <div class="homehero">
-        <p class="hhint">달력에서 날짜를 누르면 그날 연습한 자료를 다시 보고 PDF로 받을 수 있어요.</p>
+        <p class="hhint">달력에서 날짜를 누르면 그날 연습한 과목과 내용을 바로 볼 수 있어요.</p>
         <div class="hhtoday" id="homeToday"></div>
       </div>
 
       <div class="card pad hcal-card">
         <div class="hcal-head">
           <div class="hcal-title">🗓️ 2주 달력 <span id="homeCalRange"></span></div>
-          <div class="hcal-legend">
-            <span class="hbadge">영어</span> 연습한 과목
-            <span class="lg-sep">·</span>
-            <span class="stamp lg">참 잘했어요!</span> 칭찬 도장
-          </div>
+          <div class="hcal-legend" id="hcalLegend"></div>
         </div>
         <div class="hcal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
         <div class="hcal" id="homeCal"></div>
@@ -2098,7 +2203,7 @@
           <button class="ibtn" id="addBtn" type="button"><span class="ic">➕</span><span class="lb">추가</span></button>
           <button class="ibtn" id="delBtn" type="button"><span class="ic">➖</span><span class="lb">줄이기</span></button>
           <button class="ibtn" id="setBtn" type="button"><span class="ic">📂</span><span class="lb">예전 단어</span></button>
-          <button class="ibtn" id="historyBtn" type="button"><span class="ic">📝</span><span class="lb">연습 기록</span></button>
+          <button class="ibtn" id="historyBtn" type="button"><span class="ic">📝</span><span class="lb">학습 기록</span></button>
           <button class="ibtn" id="resetBtn" type="button"><span class="ic">🧹</span><span class="lb">초기화</span></button>
           <span class="hint">단어를 고치면 자동 저장돼요</span>
         </div>
@@ -2120,6 +2225,14 @@
 
     <!-- ============ 연습 ============ -->
     <section class="panel" id="panel-practice">
+      <!-- v18h: 스크롤해도 위에 붙어 있는 오늘의 단어 요약 -->
+      <div class="psticky" id="practiceSticky" aria-label="오늘의 단어 요약" style="display:none">
+        <div class="pst-head">
+          <span class="pst-lb">✨ 오늘의 단어</span>
+          <span class="pst-cnt" id="practiceStickyCount"></span>
+        </div>
+        <div class="pst-grid" id="practiceStickyGrid"></div>
+      </div>
       <div class="hero">
         <div>
           <h2>단어를 눈과 귀로 먼저 익혀요</h2>
@@ -2572,15 +2685,15 @@
   </div>
 </div>
 
-<!-- v16: 연습 기록 (날짜별 연습자료 · 미리보기 · PDF) -->
-<div class="overlay" id="recordsOverlay" role="dialog" aria-modal="true" aria-label="연습 기록">
+<!-- v18: 학습 기록 (날짜·과목별 목록 · 누르면 바로 펼쳐 보기 · 별도 미리보기/PDF 버튼 없음) -->
+<div class="overlay" id="recordsOverlay" role="dialog" aria-modal="true" aria-label="학습 기록">
   <div class="ovbox recbox">
-    <h3>📝 연습 기록</h3>
-    <p class="ovsub">연습 탭에서 노트에 따라 쓰고 <b>단어 시험</b>을 누를 때마다 그날 연습한 단어와 따라쓰기 노트가 날짜별로 저장됩니다. 눌러서 보고 PDF로 저장하세요.</p>
+    <h3>📝 학습 기록</h3>
+    <p class="ovsub" id="recSub">연습 탭에서 노트에 따라 쓰고 <b>단어 시험</b>을 누를 때마다 그날 연습한 단어와 따라쓰기 노트가 과목별로 저장됩니다. 기록을 누르면 바로 펼쳐져요.</p>
     <div class="recfilter" id="recFilter" style="display:none"></div>
     <ul class="reclist" id="recList"></ul>
     <div class="recfoot">
-      <span class="note">PDF는 A4 크기로, 단어마다 4선 노트 2줄과 내가 쓴 필기가 그대로 들어갑니다.</span>
+      <span class="note" id="recFootNote">기록을 누르면 그날 연습한 단어와 내가 쓴 필기가 그대로 펼쳐집니다.</span>
       <button class="ibtn" id="recClose" type="button"><span class="ic">✖️</span><span class="lb">닫기</span></button>
     </div>
   </div>
@@ -4704,10 +4817,16 @@ function setTab(tab){
 
 function refreshTabs(){
   const filled = practiceWords().length;
+  const ready = examReadyForSummary();
   $$('.tab').forEach(function(b){
     const t = b.dataset.tab;
     if(t === 'input') return;
     if(t === 'practice'){ b.disabled = (filled < MIN_WORDS && !state.exam); return; }
+    if(t === 'summary'){
+      b.disabled = !state.exam;                       /* 시험 전에만 비활성 */
+      b.classList.toggle('tablock', !!state.exam && !ready);   /* 미완료면 🔒 표시 + 클릭 시 안내 */
+      return;
+    }
     b.disabled = !state.exam;
   });
 }
@@ -4787,6 +4906,7 @@ function renderPractice(){
   if(cnt) cnt.textContent = list.length + '개 단어';
   if(!list.length){
     box.innerHTML = '<div class="card pad empty">아직 단어가 없어요. 입력 탭에서 단어와 뜻을 적어 주세요.</div>';
+    renderPracticeSticky([]);
     return;
   }
   box.innerHTML = list.map(function(it, i){
@@ -4826,6 +4946,41 @@ function renderPractice(){
     '</article>';
   }).join('');
   paintPracticeInk();
+  renderPracticeSticky(list);
+}
+
+/* v18h: 연습 탭 상단 고정 요약 — 단어 수에 맞춰 열 수·글자 크기를 자동 조정 */
+function practiceStickyCols(n){
+  const w = (typeof window !== 'undefined' && window.innerWidth) || 1280;
+  const maxCols = w < 520 ? 3 : (w < 760 ? 4 : 5);
+  const target = Math.ceil(n / 4);                 /* 4줄 안에 들어가도록 */
+  const minCols = n <= 1 ? 1 : 2;
+  return Math.max(minCols, Math.min(maxCols, Math.max(target, 1)));
+}
+function practiceStickySize(n){
+  if(n <= 4) return 'xl';
+  if(n <= 6) return 'lg';
+  if(n <= 10) return 'md';
+  if(n <= 16) return 'sm';
+  return 'xs';
+}
+function renderPracticeSticky(list){
+  const box = $('#practiceSticky');
+  if(!box) return;
+  const items = list || practiceWords();
+  if(!items.length){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  box.dataset.count = String(items.length);
+  box.dataset.size = practiceStickySize(items.length);
+  box.style.setProperty('--pst-cols', String(practiceStickyCols(items.length)));
+  const cnt = $('#practiceStickyCount');
+  if(cnt) cnt.textContent = items.length + '개 단어';
+  const grid = $('#practiceStickyGrid');
+  if(grid){
+    grid.innerHTML = items.map(function(it){
+      return '<span class="pst-item"><b class="pst-en">' + esc(it.en) + '</b><span class="pst-ko">' + esc(it.ko) + '</span></span>';
+    }).join('');
+  }
 }
 
 let spellingNow = false;
@@ -4857,11 +5012,49 @@ async function spellSlow(word, cardEl, btn){
 }
 
 /* =========================================================
-   5.7 v16 · 연습 기록(따라쓰기 노트) 저장 · 미리보기 · PDF
+   5.7 v18 · 학습 기록(따라쓰기 노트) 저장 · 과목별 목록 · 바로 펼쳐 보기
    ========================================================= */
 const KEY_PRACTICE_RECORDS = 'practiceRecords.v1';
 const RECORD_MAX = 24;
 let recordsFilterDate = null;      // 홈 달력에서 날짜를 골랐을 때 그날 자료만 보여 준다
+
+/* ---------- v18 · 과목 레지스트리 ----------
+   practiceRecords.v1 의 각 기록은 { id, ts, title, subject, words, ink } 이고,
+   subject 값만 있으면 달력·학습 기록 어디서든 배지와 목록으로 자동 표시된다.
+   새 과목 탭을 만들 때는 SUBJECT_META 에 한 줄 추가하고 currentSubject 를 바꾼 뒤
+   capturePracticeRecord() 로 저장하면 된다. (등록되지 않은 과목도 '📝 과목명'으로 표시) */
+const SUBJECT_META = {
+  '영어': { icon:'📘', k:'en' },
+  '수학': { icon:'📐', k:'ma' },
+  '국어': { icon:'📖', k:'ko' },
+  '과학': { icon:'🔬', k:'sc' },
+  '사회': { icon:'🌏', k:'so' },
+  '한자': { icon:'🈶', k:'hj' }
+};
+const SUBJECT_ORDER = Object.keys(SUBJECT_META);
+const MAX_DAY_BADGES = 3;          // 달력 칸에는 과목 배지를 3개까지, 넘으면 +n
+let currentSubject = '영어';       // 지금 학습지의 과목
+function subjectName(v){ const t = String(v == null ? '' : v).trim(); return t || '영어'; }
+function recordSubject(r){ return subjectName(r && r.subject); }
+function subjectMeta(name){ return SUBJECT_META[subjectName(name)] || { icon:'📝', k:'etc' }; }
+function subjectRank(name){ const i = SUBJECT_ORDER.indexOf(subjectName(name)); return i < 0 ? SUBJECT_ORDER.length : i; }
+function subjectBadgeHTML(name, extra){
+  const n = subjectName(name), m = subjectMeta(n);
+  return '<span class="subjbadge s-' + m.k + (extra ? ' ' + extra : '') + '" data-subject="' + esc(n) + '">' +
+    '<span class="si">' + m.icon + '</span>' + esc(n) + '</span>';
+}
+function recordSubjectsOf(list){
+  const out = [];
+  (list || []).forEach(function(r){
+    const t = recordSubject(r);
+    if(out.indexOf(t) === -1) out.push(t);
+  });
+  out.sort(function(a, b){ return subjectRank(a) - subjectRank(b); });
+  return out;
+}
+function recWordText(w){ return String((w && (w.en || w.word || w.text || w.q)) || ''); }
+function recWordKey(w){ return recWordText(w).toLowerCase(); }
+function recWordKo(w){ return String((w && (w.ko || w.mean || w.meaning || w.a)) || ''); }
 const PDF_FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif';
 
 function pad2(n){ n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
@@ -4875,12 +5068,19 @@ function recordStamp(ts){
 }
 function pdfFileName(rec){
   const d = new Date(rec.ts);
-  return (d.getMonth() + 1) + '월_' + d.getDate() + '일_연습자료.pdf';
+  const base = (d.getMonth() + 1) + '월_' + d.getDate() + '일_연습자료.pdf';
+  const subj = recordSubject(rec);
+  return subj === '영어' ? base : subj + '_' + base;   // 과목이 다르면 파일명이 겹치지 않게
 }
 function readPracticeRecords(){
   const v = readLS(KEY_PRACTICE_RECORDS, []);
   if(!Array.isArray(v)) return [];
-  return v.filter(function(r){ return r && Array.isArray(r.words) && r.words.length; });
+  return v.filter(function(r){ return r && Array.isArray(r.words) && r.words.length; })
+    .map(function(r){                      // v16 기록처럼 subject 가 비어 있으면 영어로 본다
+      r.subject = recordSubject(r);
+      if(!r.title) r.title = recordTitle(r.ts);
+      return r;
+    });
 }
 function writePracticeRecords(list){ writeLS(KEY_PRACTICE_RECORDS, list.slice(0, RECORD_MAX)); }
 function practiceRecordById(id){
@@ -4907,16 +5107,16 @@ function capturePracticeRecord(){
   });
   const ink = {};
   words.forEach(function(w){
-    ink[String(w.en).toLowerCase()] = practiceSlots(w.en).map(function(s){
+    ink[recWordKey(w)] = practiceSlots(recWordText(w)).map(function(s){
       return { guide: !!s.guide, strokes: copyStrokes(s.strokes) };
     });
   });
   const ts = Date.now();
-  const rec = { id: 'pr' + ts, ts: ts, title: recordTitle(ts), subject: '영어', words: words, ink: ink };
-  const sig = recordTitle(ts) + '|' + words.map(function(w){ return String(w.en).toLowerCase(); }).join(',');
+  const rec = { id: 'pr' + ts, ts: ts, title: recordTitle(ts), subject: subjectName(currentSubject), words: words, ink: ink };
+  const sig = rec.subject + '|' + recordTitle(ts) + '|' + words.map(function(w){ return recWordKey(w); }).join(',');
   const rest = readPracticeRecords().filter(function(r){
-    const rSig = recordTitle(r.ts) + '|' + (r.words || []).map(function(w){ return String(w.en).toLowerCase(); }).join(',');
-    return rSig !== sig;                       // 같은 날 같은 단어 조합이면 최신 필기로 대체
+    const rSig = recordSubject(r) + '|' + recordTitle(r.ts) + '|' + (r.words || []).map(function(w){ return recWordKey(w); }).join(',');
+    return rSig !== sig;                       // 같은 날 같은 과목·단어 조합이면 최신 필기로 대체
   });
   rest.unshift(rec);
   writePracticeRecords(rest);
@@ -4925,7 +5125,7 @@ function capturePracticeRecord(){
 function savePracticeRecordForExam(){
   try{
     const rec = capturePracticeRecord();
-    if(rec) toast('📝 ' + rec.title + '로 저장했어요 · 입력 탭 [연습 기록]에서 PDF로 받을 수 있어요');
+    if(rec) toast('📝 ' + rec.title + '로 저장했어요 · [학습 기록]에서 바로 볼 수 있어요');
     return rec;
   }catch(e){ return null; }
 }
@@ -4949,9 +5149,149 @@ function refreshPracticeRecordPrep(id){
   return hit;
 }
 
+/* ---------- v18b · 시험 결과를 그날 '학습 기록'에 함께 남기기 ---------- */
+function examResultPayload(){
+  const ex = state.exam;
+  if(!ex || !Array.isArray(ex.questions)) return null;
+  const qs = ex.questions;
+  return {
+    ts: Date.now(),
+    total: qs.length,
+    correct: qs.filter(function(q){ return q.ok === true; }).length,
+    wrong: qs.filter(function(q){ return q.ok === false; }).length,
+    savedOnly: qs.filter(function(q){ return q.ok === null && q.saved; }).length,
+    questions: qs.map(function(q, i){
+      const meta = (typeof TYPE_META !== 'undefined' && TYPE_META[q.type]) || {};
+      return {
+        i: i, type: q.type, label: meta.label || '', ask: meta.ask || '',
+        word: String(q.word || ''), ko: String(q.ko || ''),
+        user: String(q.user || ''),
+        ok: (q.ok === true ? true : (q.ok === false ? false : null)),
+        saved: !!q.saved,
+        recorded: !!q.recorded,
+        mode: q.mode || (q.type === 5 ? 'rec' : 'ink'),
+        empty: !!q.empty,
+        strokes: copyStrokes(q.strokes || [])
+      };
+    })
+  };
+}
+function examScoreText(ex){
+  if(!ex) return '';
+  const total = Number(ex.total) || (ex.questions || []).length;
+  if(!total) return '';
+  return '🧪 시험 ' + (Number(ex.correct) || 0) + ' / ' + total + ' 정답';
+}
+/* 오늘·같은 과목 기록(단어 시험 때 저장한 기록)에 시험 결과를 붙이고, 없으면 새로 만든다 */
+function saveExamToStudyRecord(){
+  const ex = state.exam;
+  if(!ex) return null;
+  const exam = examResultPayload();
+  if(!exam) return null;
+  const day = dayKeyOf(exam.ts), subj = subjectName(currentSubject);
+  let list = readPracticeRecords();
+  let target = ex.recordId ? list.filter(function(r){ return r.id === ex.recordId; })[0] : null;
+  if(!target) target = list.filter(function(r){ return dayKeyOf(r.ts) === day && recordSubject(r) === subj; })[0] || null;
+  if(!target) target = capturePracticeRecord();     /* 그날 기록이 없으면 지금 연습 필기로 새로 만든다 */
+  if(!target) return null;
+  list = readPracticeRecords();
+  let hit = null;
+  for(let k = 0; k < list.length; k++){
+    if(list[k].id === target.id){ list[k].exam = exam; list[k].examAt = exam.ts; hit = list[k]; break; }
+  }
+  if(!hit) return null;
+  writePracticeRecords(list);
+  ex.recordId = hit.id;
+  ex.savedToRecords = true;
+  saveState();
+  if(state.tab === 'home') renderHome();
+  return hit;
+}
+function examStatusOf(q){
+  if(q.ok === true) return { k:'ok', t:'정답', icon:'⭕' };
+  if(q.ok === false) return { k:'no', t:'오답', icon:'❌' };
+  if(q.saved) return { k:'saved', t:'저장됨', icon:'💾' };
+  return { k:'none', t:'미완료', icon:'⏳' };
+}
+function examResultHTML(rec){
+  const ex = rec && rec.exam;
+  if(!ex) return '';
+  const qs = ex.questions || [];
+  if(!qs.length) return '';
+  const total = Number(ex.total) || qs.length;
+  const correct = (typeof ex.correct === 'number') ? ex.correct : qs.filter(function(q){ return q.ok === true; }).length;
+  const wrong = qs.filter(function(q){ return q.ok === false; }).length;
+  const savedOnly = qs.filter(function(q){ return q.ok === null && q.saved; }).length;
+  const rows = qs.map(function(q, k){
+    const st = examStatusOf(q);
+    const kind = q.type === 1 ? 'ko' : 'en';
+    const ans = [];
+    if(q.user) ans.push('<span class="exans">✍️ ' + esc(q.user) + '</span>');
+    if(q.type === 5) ans.push('<span class="exans">' + (q.recorded ? '🎤 녹음함' : '🎤 녹음 없음') + '</span>');
+    if(q.strokes && q.strokes.length) ans.push('<canvas class="ink ' + kind + ' recAnsCv" data-qi="' + k + '" data-kind="' + kind + '" aria-label="' + (k + 1) + '번 답안 필기"></canvas>');
+    if(!ans.length) ans.push('<span class="exans">(답안 없음)</span>');
+    ans.push('<span class="exfix">정답 ' + esc(q.type === 1 ? (q.ko || '') : (q.word || '')) + '</span>');
+    return '<li class="exrow ' + st.k + '">' +
+      '<span class="exno">' + (k + 1) + '</span>' +
+      '<span class="exbadge">' + esc(q.label || '') + '</span>' +
+      '<span class="exword">' + esc(q.word || '') + '</span>' +
+      '<span class="exstatus ' + st.k + '">' + st.icon + ' ' + st.t + '</span>' +
+      '<div class="exansrow">' + ans.join('') + '</div>' +
+    '</li>';
+  }).join('');
+  return '<div class="recexam">' +
+    '<div class="exhead">📝 시험 결과 <span class="exscore">' + correct + ' / ' + total + ' 정답' +
+      (wrong ? ' · 오답 ' + wrong : '') + (savedOnly ? ' · 저장만 ' + savedOnly : '') + '</span></div>' +
+    '<ol class="exlist">' + rows + '</ol>' +
+  '</div>';
+}
+
 /* ---------- 기록 목록 · 미리보기 (실제 따라쓰기 노트 캔버스) ---------- */
 function recordSlotCanvasHTML(w, si){
-  return '<canvas class="ink en recCv" data-word="' + esc(w.en) + '" data-slot="' + si + '" data-kind="en" aria-label="' + esc(w.en) + ' 따라쓰기 ' + (si + 1) + '번째 줄"></canvas>';
+  const text = recWordText(w);
+  return '<canvas class="ink en recCv" data-word="' + esc(text) + '" data-slot="' + si + '" data-kind="en" aria-label="' + esc(text) + ' 따라쓰기 ' + (si + 1) + '번째 줄"></canvas>';
+}
+function recWordHTML(rec, w, anyInk){
+  const key = recWordKey(w);
+  const text = recWordText(w);
+  const hasInk = !!(rec.ink && Object.prototype.hasOwnProperty.call(rec.ink, key));
+  const cvs = hasInk
+    ? [0, 1].map(function(si){ return recordSlotCanvasHTML(w, si); }).join('')
+    : (anyInk ? '<div class="recnoink">이 단어는 필기 없이 저장됐어요.</div>' : '');
+  return '<div class="recword">' +
+    '<div class="rwh"><span class="rwname">' + esc(text) + '</span>' +
+      (w.phonetic ? '<span class="ph">' + esc(w.phonetic) + '</span>' : '') +
+      (w.pos ? '<span class="posbadge">' + esc(w.pos) + '</span>' : '') +
+      '<span class="rwko">' + esc(recWordKo(w)) + '</span></div>' + cvs +
+  '</div>';
+}
+/* 기록 1건 = 접었다 펼 수 있는 카드 (별도 미리보기·PDF 버튼 없음, 누르면 바로 내용) */
+function recItemHTML(rec, open){
+  const subj = recordSubject(rec);
+  const words = rec.words || [];
+  const noteN = words.reduce(function(a, w){
+    const arr = (rec.ink && rec.ink[recWordKey(w)]) || [];
+    return a + arr.filter(function(s){ return s && s.strokes && s.strokes.length; }).length;
+  }, 0);
+  const anyInk = !!(rec.ink && Object.keys(rec.ink).length);
+  const exSum = examScoreText(rec.exam);
+  const cnt = recordStamp(rec.ts) + ' · ' + words.length + '개 단어' + (noteN ? ' · 필기한 노트 ' + noteN + '줄' : '') + (exSum ? ' · ' + exSum : '');
+  const title = rec.title || recordTitle(rec.ts);
+  return '<li class="recitem' + (open ? ' open' : '') + '" data-rec="' + esc(rec.id) + '" data-subj="' + esc(subj) + '">' +
+    '<div class="rechit" role="button" tabindex="0" aria-expanded="' + (open ? 'true' : 'false') + '" data-rectoggle="' + esc(rec.id) + '">' +
+      '<span class="recmeta">' +
+        '<span class="rectop">' + subjectBadgeHTML(subj) + '<span class="rectitle">📄 ' + esc(title) + '</span></span>' +
+        '<span class="cnt">' + esc(cnt) + '</span>' +
+      '</span>' +
+      '<button class="ibtn xs danger" type="button" data-recdel="' + esc(rec.id) + '" aria-label="' + esc(title) + ' 기록 지우기">' +
+        '<span class="ic">🗑️</span><span class="lb">삭제</span></button>' +
+      '<span class="chev" aria-hidden="true">▼</span>' +
+    '</div>' +
+    '<div class="recprev">' + examResultHTML(rec) +
+      '<div class="recwords' + (rec.exam ? ' with-exam' : '') + '">' +
+        (words.length ? words.map(function(w){ return recWordHTML(rec, w, anyInk); }).join('') : '<div class="recempty">저장된 단어가 없어요.</div>') +
+      '</div></div>' +
+  '</li>';
 }
 function renderPracticeRecords(){
   const box = $('#recList');
@@ -4962,38 +5302,33 @@ function renderPracticeRecords(){
   }
   if(!list.length){
     box.innerHTML = recordsFilterDate
-      ? '<li class="recempty">' + esc(dayLabelOf(recordsFilterDate)) + '에는 연습 기록이 없어요.</li>'
-      : '<li class="recempty">아직 연습 기록이 없어요.<br>연습 탭에서 4선 노트에 따라 쓰고 <b>단어 시험</b>을 누르면 그날 자료가 자동으로 저장됩니다.</li>';
+      ? '<li class="recempty">' + esc(dayLabelOf(recordsFilterDate)) + '에는 학습 기록이 없어요.</li>'
+      : '<li class="recempty">아직 학습 기록이 없어요.<br>연습 탭에서 4선 노트에 따라 쓰고 <b>단어 시험</b>을 누르면 그날 자료가 자동으로 저장됩니다.</li>';
     return;
   }
-  box.innerHTML = list.map(function(rec){
-    const words = (rec.words || []).map(function(w){
-      const slots = (rec.ink && rec.ink[String(w.en).toLowerCase()]) || [];
-      const cvs = [0, 1].map(function(si){ return recordSlotCanvasHTML(w, si); }).join('');
-      return '<div class="recword">' +
-        '<div class="rwh"><span class="rwname">' + esc(w.en) + '</span>' +
-          (w.phonetic ? '<span class="ph">' + esc(w.phonetic) + '</span>' : '') +
-          (w.pos ? '<span class="posbadge">' + esc(w.pos) + '</span>' : '') +
-          '<span class="rwko">' + esc(w.ko) + '</span></div>' + cvs +
-      '</div>';
-    }).join('');
-    const noteN = (rec.words || []).reduce(function(a, w){
-      const arr = (rec.ink && rec.ink[String(w.en).toLowerCase()]) || [];
-      return a + arr.filter(function(s){ return s && s.strokes && s.strokes.length; }).length;
-    }, 0);
-    return '<li class="recitem" data-rec="' + esc(rec.id) + '">' +
-      '<div class="recrow">' +
-        '<span class="rectitle">📄 ' + esc(rec.title) +
-          '<span class="cnt">' + esc(recordStamp(rec.ts)) + ' · ' + rec.words.length + '개 단어 · 필기한 노트 ' + noteN + '줄</span></span>' +
-        '<span class="recacts">' +
-          '<button class="ibtn xs" type="button" data-recprev="' + esc(rec.id) + '" aria-pressed="false"><span class="ic">👀</span><span class="lb">미리보기</span></button>' +
-          '<button class="ibtn xs primary" type="button" data-recpdf="' + esc(rec.id) + '"><span class="ic">🖨️</span><span class="lb">PDF 저장</span></button>' +
-          '<button class="ibtn xs danger" type="button" data-recdel="' + esc(rec.id) + '"><span class="ic">🗑️</span><span class="lb">삭제</span></button>' +
-        '</span>' +
-      '</div>' +
-      '<div class="recprev">' + words + '</div>' +
-    '</li>';
-  }).join('');
+  /* 날짜 최신순 → 같은 날은 과목 순서(영어·수학·국어…) → 늦은 시각 순 */
+  list = list.slice().sort(function(a, b){
+    const da = dayKeyOf(a.ts), db = dayKeyOf(b.ts);
+    if(da !== db) return da < db ? 1 : -1;
+    const sa = subjectRank(recordSubject(a)), sb = subjectRank(recordSubject(b));
+    if(sa !== sb) return sa - sb;
+    return (b.ts || 0) - (a.ts || 0);
+  });
+  const openAll = !!recordsFilterDate;      // 달력에서 날짜를 골랐으면 그날 기록은 바로 펼쳐 보여 준다
+  let html = '', lastDay = '';
+  list.forEach(function(rec){
+    const day = dayKeyOf(rec.ts);
+    if(!openAll && day !== lastDay){         // 날짜 모달에서는 위 필터 바가 날짜를 보여 주므로 묶음 제목 생략
+      const dayRecs = list.filter(function(r){ return dayKeyOf(r.ts) === day; });
+      html += '<li class="recday">' +
+        '<span class="dayt">🗓️ ' + esc(dayLabelOf(day)) + '</span>' +
+        recordSubjectsOf(dayRecs).map(function(t){ return subjectBadgeHTML(t); }).join('') +
+        '<span class="cnt">' + dayRecs.length + '개 기록</span></li>';
+      lastDay = day;
+    }
+    html += recItemHTML(rec, openAll);
+  });
+  box.innerHTML = html;
 }
 function paintRecordPreview(item, rec){
   if(!item || !rec) return;
@@ -5005,22 +5340,38 @@ function paintRecordPreview(item, rec){
     paintCanvasStrokes(cv, slot.strokes || [], cv.dataset.word, !!slot.guide);
   });
 }
+function paintRecordItem(item){
+  if(!item) return;
+  const rec = practiceRecordById(item.dataset.rec);
+  if(!rec) return;
+  paintRecordPreview(item, rec);
+  $$('canvas.recAnsCv', item).forEach(function(cv){
+    const q = ((rec.exam && rec.exam.questions) || [])[Number(cv.dataset.qi || 0)];
+    if(!q) return;
+    paintCanvasStrokes(cv, q.strokes || [], '', false);
+  });
+}
+function paintOpenRecordPreviews(){
+  $$('#recList .recitem.open').forEach(paintRecordItem);
+}
+function updateRecordModalCopy(){
+  const sub = $('#recSub'), foot = $('#recFootNote');
+  if(recordsFilterDate){
+    if(sub) sub.innerHTML = '<b>' + esc(dayLabelOf(recordsFilterDate)) + '</b>에 연습한 과목별 기록이에요. 그날 쓴 필기까지 그대로 펼쳐 보여 드려요.';
+    if(foot) foot.textContent = '기록을 누르면 접었다 펼 수 있어요.';
+  }else{
+    if(sub) sub.innerHTML = '연습 탭에서 노트에 따라 쓰고 <b>단어 시험</b>을 누를 때마다 그날 연습한 단어와 따라쓰기 노트가 과목별로 저장됩니다. 기록을 누르면 바로 펼쳐져요.';
+    if(foot) foot.textContent = '기록을 누르면 그날 연습한 단어와 내가 쓴 필기가 그대로 펼쳐집니다.';
+  }
+}
 function openPracticeRecords(dateKey){
   recordsFilterDate = dateKey || null;
   renderPracticeRecords();
   updateRecFilterBar();
+  updateRecordModalCopy();
   const ov = $('#recordsOverlay');
   if(ov) ov.classList.add('on');
-  if(recordsFilterDate){
-    const first = document.querySelector('#recList [data-recprev]');
-    if(first){
-      const item = first.closest('.recitem');
-      item.classList.add('open');
-      first.setAttribute('aria-pressed', 'true');
-      const rec = practiceRecordById(first.dataset.recprev);
-      requestAnimationFrame(function(){ paintRecordPreview(item, rec); });
-    }
-  }
+  requestAnimationFrame(paintOpenRecordPreviews);
 }
 function closePracticeRecords(){
   recordsFilterDate = null;
@@ -5033,11 +5384,12 @@ function updateRecFilterBar(){
   const bar = $('#recFilter');
   if(!bar) return;
   if(!recordsFilterDate){ bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  const dayRecs = readPracticeRecords().filter(function(r){ return dayKeyOf(r.ts) === recordsFilterDate; });
   bar.style.display = 'flex';
-  bar.innerHTML = '<span>📅 <b>' + esc(dayLabelOf(recordsFilterDate)) + '</b> 연습 자료를 보고 있어요</span>' +
+  bar.innerHTML = '<span>📅 <b>' + esc(dayLabelOf(recordsFilterDate)) + '</b> 연습 자료' +
+      '<span class="rfbadges">' + recordSubjectsOf(dayRecs).map(function(t){ return subjectBadgeHTML(t); }).join('') + '</span></span>' +
     '<button class="ibtn xs" type="button" data-recall><span class="ic">📚</span><span class="lb">전체 기록</span></button>';
 }
-
 /* ---------- 인쇄용 4선 노트 (종이에 맞는 밝은 버전) ---------- */
 function rrect(ctx, x, y, w, h, r){
   r = Math.min(r, w / 2, h / 2);
@@ -5187,7 +5539,7 @@ function renderPracticeRecordPages(rec){
   const words = (rec.words || []);
   const perPage = Math.max(1, Math.floor((H - M * 2 - HDR) / BLOCK));
   const totalPages = Math.max(1, Math.ceil(words.length / perPage));
-  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v17';
+  const appVer = (window.__vocabApp && window.__vocabApp.version) || 'v18';
   const pages = [];
   for(let p = 0; p < totalPages; p++){
     const cv = document.createElement('canvas');
@@ -5205,7 +5557,7 @@ function renderPracticeRecordPages(rec){
     ctx.fillStyle = '#6b7280'; ctx.font = '600 22px ' + PDF_FONT;
     ctx.fillText(recordStamp(rec.ts), M + 32, M + 90);
     ctx.fillStyle = '#94a3b8'; ctx.font = '700 22px ' + PDF_FONT;
-    ctx.fillText('·  연습한 단어 ' + words.length + '개', M + 32 + ctx.measureText(recordStamp(rec.ts)).width + 120, M + 90);
+    ctx.fillText('·  ' + recordSubject(rec) + ' · 연습한 단어 ' + words.length + '개', M + 32 + ctx.measureText(recordStamp(rec.ts)).width + 120, M + 90);
     ctx.textAlign = 'right';
     ctx.fillStyle = '#6b7280'; ctx.font = '600 22px ' + PDF_FONT;
     ctx.fillText('이름 ______________________', W - M, M + 90);
@@ -5309,36 +5661,20 @@ function downloadPracticeRecordPdf(rec){
   }
 }
 
-/* ---------- 연습 기록 모달 이벤트 ---------- */
+/* ---------- 학습 기록 모달 이벤트 ---------- */
 (function bindPracticeRecords(){
   const ov = $('#recordsOverlay');
   if(!ov) return;
+  function toggleItem(hit){
+    const item = hit.closest('.recitem');
+    if(!item) return;
+    const open = !item.classList.contains('open');
+    item.classList.toggle('open', open);
+    hit.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open) requestAnimationFrame(function(){ paintRecordItem(item); });
+  }
   ov.addEventListener('click', function(e){
-    if(e.target === ov){ closePracticeRecords(); return; }    const prev = e.target.closest('[data-recprev]');
-    if(prev){
-      const item = prev.closest('.recitem');
-      const open = !item.classList.contains('open');
-      item.classList.toggle('open', open);
-      prev.setAttribute('aria-pressed', open ? 'true' : 'false');
-      if(open){
-        const rec = practiceRecordById(prev.dataset.recprev);
-        requestAnimationFrame(function(){ paintRecordPreview(item, rec); });
-      }
-      return;
-    }
-    const pdf = e.target.closest('[data-recpdf]');
-    if(pdf){
-      const rec = practiceRecordById(pdf.dataset.recpdf);
-      if(rec) downloadPracticeRecordPdf(rec); else toast('이 연습 기록을 찾지 못했어요.');
-      return;
-    }
-    const recall = e.target.closest('[data-recall]');
-    if(recall){
-      recordsFilterDate = null;
-      renderPracticeRecords();
-      updateRecFilterBar();
-      return;
-    }
+    if(e.target === ov){ closePracticeRecords(); return; }
     const del = e.target.closest('[data-recdel]');
     if(del){
       const id = del.dataset.recdel;
@@ -5347,14 +5683,32 @@ function downloadPracticeRecordPdf(rec){
       if(!window.confirm('“' + rec.title + '” 기록을 지울까요? 되돌릴 수 없어요.')) return;
       writePracticeRecords(readPracticeRecords().filter(function(r){ return r.id !== id; }));
       renderPracticeRecords();
+      updateRecFilterBar();
       if(state.tab === 'home') renderHome();
-      toast('연습 기록을 지웠어요.');
+      toast('학습 기록을 지웠어요.');
+      return;
     }
+    const recall = e.target.closest('[data-recall]');
+    if(recall){
+      recordsFilterDate = null;
+      renderPracticeRecords();
+      updateRecFilterBar();
+      updateRecordModalCopy();
+      return;
+    }
+    const hit = e.target.closest('[data-rectoggle]');
+    if(hit){ toggleItem(hit); return; }
+  });
+  ov.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const hit = e.target.closest('[data-rectoggle]');
+    if(!hit || e.target.closest('[data-recdel]')) return;
+    e.preventDefault();
+    toggleItem(hit);
   });
   const close = $('#recClose');
   if(close) close.addEventListener('click', closePracticeRecords);
 })();
-
 /* =========================================================
    5.8 v16 · 윤우 학습지 홈 (2주 달력 · 칭찬 도장 · 과목 버튼)
    ========================================================= */
@@ -5377,7 +5731,6 @@ function dayLabelOf(key){
   const d = new Date(Number(s[0]), Number(s[1]) - 1, Number(s[2]));
   return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')';
 }
-function recordSubject(r){ return String((r && r.subject) || '영어'); }
 function homeRecordMap(){
   const map = {};
   readPracticeRecords().forEach(function(r){
@@ -5396,15 +5749,28 @@ function stampIndexFor(key){
   for(let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
   return h % HOME_STAMPS.length;
 }
+function renderHomeLegend(map){
+  const el = $('#hcalLegend');
+  if(!el) return;
+  const all = [];
+  Object.keys(map || {}).forEach(function(k){
+    (map[k] || []).forEach(function(r){
+      const t = recordSubject(r);
+      if(all.indexOf(t) === -1) all.push(t);
+    });
+  });
+  all.sort(function(a, b){ return subjectRank(a) - subjectRank(b); });
+  const shown = all.length ? all.slice(0, MAX_DAY_BADGES) : ['영어'];
+  el.innerHTML = shown.map(function(t){ return subjectBadgeHTML(t); }).join('') +
+    (all.length > MAX_DAY_BADGES ? '<span class="subjbadge s-etc">+' + (all.length - MAX_DAY_BADGES) + '</span>' : '') +
+    '<span>연습한 과목</span><span class="lg-sep">·</span><span class="stamp lg">참 잘했어요!</span><span>칭찬 도장</span>';
+}
 function renderHomeSubjects(){
   const box = $('#homeSubjects');
   if(!box) return;
-  const n = practiceWords().length;
-  let h = '<button class="subj" type="button" data-subj="english">' +
-    '<span class="sicon">📘</span>' +
+  let h = '<button class="subj simple" type="button" data-subj="english" aria-label="영어 학습지 열기">' +
+    '<span class="sicon">🔤</span>' +
     '<span class="sname">영어</span>' +
-    '<span class="ssub">단어 학습 · 연습 · 시험 · 복습</span>' +
-    '<span class="sgo">학습지 열기 →' + (n ? ' (' + n + '개 단어)' : '') + '</span>' +
   '</button>';
   for(let i = 0; i < 5; i++){
     h += '<button class="subj empty" type="button" disabled aria-label="빈 과목 자리"></button>';
@@ -5430,11 +5796,7 @@ function renderHome(){
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const key = dayKeyFromDate(d);
     const recs = map[key] || [];
-    const subs = [];
-    recs.forEach(function(r){
-      const s = recordSubject(r);
-      if(subs.indexOf(s) === -1) subs.push(s);
-    });
+    const subs = recordSubjectsOf(recs);
     let st = null;
     if(recs.length){
       let si = stampIndexFor(key);
@@ -5446,14 +5808,16 @@ function renderHome(){
     if(key === todayKey) cls.push('today');
     if(recs.length) cls.push('hasrec');
     if(key > todayKey) cls.push('future');
-    const aria = dayLabelOf(key) + (recs.length ? ' · ' + subs.join(', ') + ' 연습 기록 ' + recs.length + '개' : ' · 연습 기록 없음');
+    const aria = dayLabelOf(key) + (recs.length ? ' · ' + subs.join(', ') + ' 학습 기록 ' + recs.length + '개' : ' · 학습 기록 없음');
     cells.push('<button class="' + cls.join(' ') + '" type="button" data-day="' + key + '" aria-label="' + esc(aria) + '">' +
       '<span class="hday">' + d.getDate() + '</span>' +
-      (subs.length ? '<span class="hbadges">' + subs.map(function(s2){ return '<span class="hbadge">' + esc(s2) + '</span>'; }).join('') + '</span>' : '') +
+      (subs.length ? '<span class="hbadges">' + subs.slice(0, MAX_DAY_BADGES).map(function(s2){ return subjectBadgeHTML(s2, 'hbg'); }).join('') +
+        (subs.length > MAX_DAY_BADGES ? '<span class="subjbadge hbg s-etc">+' + (subs.length - MAX_DAY_BADGES) + '</span>' : '') + '</span>' : '') +
       (st ? '<span class="stamp ' + st.k + '">' + esc(st.t) + '</span>' : '') +
     '</button>');
   }
   cal.innerHTML = cells.join('');
+  renderHomeLegend(map);
   renderHomeSubjects();
 }
 (function bindHome(){
@@ -5466,7 +5830,7 @@ function renderHome(){
     const key = cell.dataset.day;
     const map = homeRecordMap();
     if(!map[key] || !map[key].length){
-      toast('❌ 이 날은 연습 기록이 없어요. 오늘도 연습해 볼까요?');
+      toast('❌ 이 날은 학습 기록이 없어요. 오늘도 연습해 볼까요?');
       return;
     }
     openPracticeRecords(key);
@@ -5926,6 +6290,7 @@ function inkChanged(i){
   if(!q) return;
   q.empty = false;
   if(q.ok !== null && !q.locked) q.ok = null;
+  if(!q.locked) q.saved = false;          /* v18b: 답을 고치면 저장 상태 해제 */
   updateQuestionUI(i);
   updateScorePill();
   updateSubmitMsg();
@@ -5950,8 +6315,11 @@ function markHTML(q, i){
   else if(q.ok === false){ cls += (q.empty ? ' no empty show' : ' no show'); text = '오답'; }
   else if(q.showConfirm){ cls += ' wait show'; text = '확인'; }
 
-  let h = '<button class="gradebtn ibtn sm" type="button" data-act="grade" data-i="' + i + '"><span class="ic">✅</span><span class="lb">채점</span></button>';
+  const savedOn = (q.ok === null && !!q.saved);
+  let h = '<button class="savebtn ibtn sm' + (savedOn ? ' on' : '') + '" type="button" data-act="save" data-i="' + i + '" aria-pressed="' + (savedOn ? 'true' : 'false') + '"><span class="ic">' + (savedOn ? '✔️' : '💾') + '</span><span class="lb">' + (savedOn ? '저장됨' : '저장') + '</span></button>';
+  h += '<button class="gradebtn ibtn sm" type="button" data-act="grade" data-i="' + i + '"><span class="ic">✅</span><span class="lb">채점</span></button>';
   h += '<span class="' + cls + '" aria-live="polite">' + text + '</span>';
+  if(savedOn) h += '<div class="savednote">저장됨 · 나중에 채점할 수 있어요</div>';
   if(q.showReveal && q.type !== 4 && q.type !== 5){
     h += '<div class="reveal">모범 정답<b>' + esc(answerText(q)) + '</b></div>';
   }
@@ -6424,24 +6792,26 @@ function updateSubmitMsg(){
   const ex = state.exam;
   const msg = $('#submitMsg');
   if(!ex){
-    msg.className = 'msg'; msg.innerHTML = '각 문제의 <b>✓ 채점</b> 버튼을 눌러 바로 확인하세요.';
+    msg.className = 'msg'; msg.innerHTML = '각 문제의 <b>💾 저장</b> 또는 <b>✓ 채점</b>을 눌러 마무리하세요.';
+    refreshTabs();
     return;
   }
   const total = ex.questions.length;
   const ok = ex.questions.filter(function(q){ return q.ok === true; }).length;
+  const done = ex.questions.filter(function(q){ return q.ok !== null || q.saved; }).length;
   if(ok === total){
     msg.className = 'msg good';
     msg.innerHTML = '🎉 모두 정답이에요! 고블린을 물리쳤어요.';
-    return;
-  }
-  const bad = ex.questions.filter(function(q){ return q.ok === false; }).length;
-  if(bad > 0){
-    msg.className = 'msg bad';
-    msg.innerHTML = '<b>' + bad + '문제</b>가 오답이에요. 다시 풀고 <b>✓ 채점</b>을 눌러 주세요.';
+  } else if(done === total){
+    msg.className = 'msg good';
+    msg.innerHTML = '✅ ' + total + '문제를 모두 저장하거나 채점했어요. <b>단어 정리</b>로 넘어가 볼까요?';
   } else {
-    msg.className = 'msg';
-    msg.innerHTML = '각 문제의 <b>✓ 채점</b> 버튼을 눌러 정답을 맞혀 보세요. (' + ok + '/' + total + ')';
+    const bad = ex.questions.filter(function(q){ return q.ok === false; }).length;
+    msg.className = 'msg' + (bad ? ' bad' : '');
+    msg.innerHTML = '아직 <b>' + (total - done) + '문제</b>가 남았어요. 각 문제의 <b>💾 저장</b> 또는 <b>✓ 채점</b>을 눌러 주세요.' +
+      (bad ? ' (오답 ' + bad + '문제)' : '') + ' · ' + done + '/' + total;
   }
+  refreshTabs();               /* v18b: 남은 문제 수에 따라 정리 탭 잠금 갱신 */
 }
 
 /* ---------- 채점/제출 ---------- */
@@ -6550,6 +6920,7 @@ function submitExam(){
     GameAudio.playFanfareSfx();
     setTimeout(function(){
       submitting = false;
+      try{ saveExamToStudyRecord(); }catch(e){}
       setTab('summary');
       renderSummary(true);
       window.scrollTo({ top:0, behavior:'smooth' });
@@ -6561,6 +6932,42 @@ function submitExam(){
     const el = $$('#qlist .q')[target];
     if(el) el.scrollIntoView({ behavior:'smooth', block:'center' });
   }
+}
+
+/* ---------- v18b: 문제별 임시 저장 · 정리 탭 이동 조건 ---------- */
+function saveQuestionAnswer(i){
+  const ex = state.exam;
+  if(!ex || !ex.questions[i]) return false;
+  const q = ex.questions[i];
+  if(q.ok !== null){ q.saved = true; saveState(); updateQuestionUI(i); return true; }   /* 이미 채점된 문제 */
+  q.saved = true;
+  q.savedAt = Date.now();
+  saveState();
+  updateQuestionUI(i);
+  updateScorePill();
+  updateSubmitMsg();
+  const empty = q.type === 5 ? !q.recorded : (q.mode === 'type' ? !String(q.user || '').trim() : !hasInk(q));
+  toast(empty ? ('💾 ' + (i + 1) + '번을 빈 답안으로 저장했어요. 나중에 채점할 수 있어요.')
+              : ('💾 ' + (i + 1) + '번 답안을 저장했어요. 나중에 채점할 수 있어요.'));
+  const next = $$('#qlist .q')[i + 1];
+  if(next) setTimeout(function(){ try{ next.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }, 120);
+  return true;
+}
+function examReadyForSummary(){
+  const ex = state.exam;
+  if(!ex || !Array.isArray(ex.questions) || !ex.questions.length) return false;
+  return ex.questions.every(function(q){ return q.ok !== null || q.saved; });
+}
+function goSummary(fromButton){
+  if(!examReadyForSummary()){
+    toast('모든 문제의 저장 또는 정답·오답 채점을 먼저 마쳐 주세요!');
+    return false;
+  }
+  try{ saveExamToStudyRecord(); }catch(e){}
+  renderSummary(!!fromButton);
+  setTab('summary');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  return true;
 }
 
 /* =========================================================
@@ -7147,10 +7554,9 @@ function renderSummary(celebrate){
     const derivs = (prep.derivs || []).slice(0,3);
     const rows = derivs.map(function(d){
       const hard = isHardDeriv(d.ko);
-      return '<li class="ditem' + (hard ? ' hard' : '') + '">' +
+      return '<li class="ditem nodko' + (hard ? ' hard' : '') + '">' +
         '<button class="spk" type="button" data-say="' + esc(d.word) + '" aria-label="' + esc(d.word) + ' 발음 듣기" title="발음 듣기">🔊</button>' +
         '<span class="dword">' + esc(d.word) + '<span class="dpos">' + esc(posKoEn(d.pos) || '파생어 derivative') + '</span></span>' +
-        '<span class="dko">' + esc(d.ko || '') + '</span>' +
         '<a class="dictbtn" href="' + NA_DICT + encodeURIComponent(d.word) + '" target="_blank" rel="noopener noreferrer" title="' + esc(d.word) + ' 네이버 영어사전 검색" aria-label="' + esc(d.word) + ' 네이버 영어사전 검색">🔍</a>' +
       '</li>';
     }).join('');
@@ -8328,7 +8734,7 @@ function bind(){
     if(!b || b.disabled) return;
     const t = b.dataset.tab;
     if(t === 'exam'){ renderExam(); }
-    if(t === 'summary'){ renderSummary(false); }
+    if(t === 'summary'){ if(!goSummary(false)) return; }
     if(t === 'review'){ renderReview(); }
     if(t === 'practice'){ renderPractice(); }
     setTab(t);
@@ -8416,7 +8822,12 @@ function bind(){
     }
     /* v16: 연습 탭 '단어 시험' 시점의 단어 + 따라쓰기 필기를 'M월 D일 연습자료'로 저장 */
     const rec = savePracticeRecordForExam();
-    startExam().then(function(){ if(rec) refreshPracticeRecordPrep(rec.id); }).catch(function(){});
+    startExam().then(function(){
+      if(rec){
+        refreshPracticeRecordPrep(rec.id);
+        if(state.exam){ state.exam.recordId = rec.id; saveState(); }   /* v18b: 시험 결과를 이 기록에 붙인다 */
+      }
+    }).catch(function(){});
   });
   const pBack = $('#practiceBackBtn');
   if(pBack) pBack.addEventListener('click', function(){ setTab('input'); });
@@ -8477,6 +8888,7 @@ function bind(){
     q.user = e.target.value;
     q.empty = false;
     if(q.ok !== null && !q.locked) q.ok = null;
+    if(!q.locked) q.saved = false;          /* v18b: 답을 고치면 저장 상태 해제 */
     updateQuestionUI(i);
     updateScorePill();
     updateSubmitMsg();
@@ -8517,6 +8929,7 @@ function bind(){
       const prev = q.ok;
       q.ok = vb.dataset.verdict === '1';
       q.locked = true;
+      q.saved = true;                        /* v18b: 판정 완료도 완료로 인정 */
       applyStat(q, q.ok);
       // v15: '오답'으로 판정해도 정답 때와 똑같이 모범 정답·해설을 열어 준다
       if(q.ok) q.empty = false;
@@ -8552,16 +8965,17 @@ function bind(){
     const act = ab.dataset.act;
     const cv = $('#qlist canvas.ink[data-i="' + i + '"]');
 
+    if(act === 'save'){ saveQuestionAnswer(i); return; }
     if(act === 'undo'){
       if(q.locked) return;
       if(q.strokes && q.strokes.length) q.strokes.pop();
       if(cv) paintCanvas(cv, q);
-      if(!q.locked) q.ok = null;
+      if(!q.locked){ q.ok = null; q.saved = false; }
       updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
     } else if(act === 'clear'){
       if(q.locked) return;
       q.strokes = [];
-      if(!q.locked){ q.ok = null; }
+      if(!q.locked){ q.ok = null; q.saved = false; }
       q.empty = false; q.showReveal = false; q.showConfirm = false;
       if(cv) paintCanvas(cv, q);
       updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
@@ -8569,6 +8983,7 @@ function bind(){
       if(q.locked){ toast('이미 판정한 문제예요. 답을 바꿀 수 없어요.'); return; }
       q.mode = (q.mode === 'type') ? 'ink' : 'type';
       q.ok = null;
+      q.saved = false;
       renderExam();
       saveState();
     } else if(act === 'grade'){
@@ -8659,20 +9074,14 @@ function bind(){
     clearTimeout(rzTimer);
     rzTimer = setTimeout(function(){
       if(state.tab === 'exam' && state.exam) paintAllInk();
-      if(state.tab === 'practice') paintPracticeInk();
+      if(state.tab === 'practice'){ paintPracticeInk(); renderPracticeSticky(); }
     }, 200);
   });
 
   const goSumBtn = $('#goSummaryBtn');
   if(goSumBtn){
     goSumBtn.addEventListener('click', function(){
-      const ex = state.exam;
-      const total = ex ? ex.questions.length : 0;
-      const done = ex ? ex.questions.filter(function(q){ return q.ok !== null; }).length : 0;
-      if(ex && done < total) toast('아직 ' + (total - done) + '문제가 판정 전이에요. 정리 화면에서 함께 볼 수 있어요.');
-      setTab('summary');
-      renderSummary(true);
-      window.scrollTo({ top:0, behavior:'smooth' });
+      goSummary(true);            /* v18b: 모든 문제 저장·채점 전에는 이동 막고 안내 */
     });
   }
   const toPractice = $('#toPracticeBtn');
@@ -9709,9 +10118,10 @@ function stressGuideHTML(item){
   return '<div class="stressbox" data-dlg-stress="' + esc(dlgKeyOf(word)) + '">' +
     '<div class="sb-head">' +
       '<span class="sb-lb">🔤 강세·발음 포인트</span>' +
-      '<button class="ibtn xs" type="button" data-say="' + esc(word) + '" title="모범 발음 듣기"><span class="ic">🔊</span><span class="lb">모범 발음</span></button>' +
     '</div>' +
-    '<div class="sb-word">' + spStressWordHTML(word, true, pos) +
+    '<div class="sb-word">' +
+      '<button class="spk sb-spk" type="button" data-say="' + esc(word) + '" aria-label="' + esc(word) + ' 발음 듣기" title="' + esc(word) + ' 발음 듣기">🔊</button>' +
+      spStressWordHTML(word, true, pos) +
       (prep.phonetic ? '<span class="sb-ph">' + esc(prep.phonetic) + '</span>' : '') +
     '</div>' +
     '<div class="sb-tip">' + pronKidTip(word, pos) + '</div>' +
@@ -9766,6 +10176,8 @@ function dialogueHTML(item){
 function handleDialogueClick(e){
   const root = e.target.closest ? e.target.closest('.talk') : null;
   if(!root) return false;
+  /* v18f: '강세·발음 포인트' 박스의 스피커는 대화 카드가 삼키지 않고 카드 공통 발음(sayWord)으로 넘긴다 */
+  if(e.target.closest('.stressbox [data-say]')) return false;
   const word = root.getAttribute('data-dlgs');
   const item = dlgItemFor(word);
   const say = e.target.closest('[data-dlg-say]');
@@ -10419,7 +10831,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v17',
+  version: 'v18',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
@@ -10460,7 +10872,16 @@ window.__vocabApp = {
   /* v16 테스트훅 */
   reviewRetest: buildReviewExam,
   records: readPracticeRecords,
+  recordSubjects: recordSubjectsOf,
+  subjects: function(){ return SUBJECT_ORDER.slice(); },
+  setSubject: function(s){ currentSubject = subjectName(s); return currentSubject; },
+  getSubject: function(){ return currentSubject; },
   savePracticeRecord: capturePracticeRecord,
+  saveQuestionAnswer: saveQuestionAnswer,
+  readyForSummary: examReadyForSummary,
+  goSummary: goSummary,
+  saveExamRecord: saveExamToStudyRecord,
+  examPayload: examResultPayload,
   openRecords: openPracticeRecords,
   recordPdfBase64: function(id){
     const r = practiceRecordById(id);
