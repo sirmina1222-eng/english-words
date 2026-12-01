@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>YUNU' STUDY ROOM(v.18) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v18j (2026-12-01): 홈 달력을 2주 높이(스크롤 컨테이너)로 두고, 가장 오래된 학습 기록의 주(최소 12주 전)부터 이번 달 말/다음 주까지 모든 주를 렌더. 홈 진입 시 전주+이번주(맨 아래 2줄)로 자동 스크롤, 위로 올리면 과거 날짜·도장·과목 배지가 그대로 보임. 오른쪽 위 'M월 D일 (요일)' 배지를 버튼으로 만들어 누르면 오늘 2줄 위치로 부드럽게 복귀하고, 스크롤 위치에 따라 제목 옆 'YYYY년 M월' 라벨이 바뀜. -->
 <!-- v18i (2026-12-01): 첫 화면 영어 과목 카드 심플화 — 책 아이콘(📘) 대신 알파벳 아이콘(🔤), 카드에는 '영어'만 남기고 '단어 학습 · 연습 · 시험 · 복습'·'학습지 열기 →(N개 단어)' 문구 삭제. -->
 <!-- v18h (2026-12-01): 연습 탭 맨 위에 시험 탭 배틀 아레나처럼 position:sticky 로 붙는 '✨ 오늘의 단어' 요약 패널 추가 — 단어와 뜻을 한 줄 칩으로 보여 주고, 단어 수(4~20개)에 따라 열 수(2~5열)·글자 크기(xl~xs)를 자동 조정해 4줄 안에 들어가게 함. 작은 휴대폰(560px 이하)은 3열 + 패널 안 스크롤. -->
 <!-- v18e (2026-12-01): '강세·발음 포인트' 박스에서 크게 보이는 단어 왼쪽에 카드 맨 위와 같은 스피커(🔊) 버튼을 두고, 누르면 같은 sayWord()로 그 단어 발음을 재생. (v18d에서 지운 우측 상단 '모범 발음' 버튼 자리를 대신함) -->
@@ -1990,7 +1991,23 @@
   .homehero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
   .homehero h2{margin:0;font-size:30px;letter-spacing:-.8px}
   .homehero p{margin:7px 0 0;font-size:13.5px;color:#aab3c7;line-height:1.5}
-  .hhtoday{font-size:13px;font-weight:900;color:#c7d2fe;background:rgba(99,102,241,.18);border:1.5px solid rgba(129,140,248,.4);border-radius:999px;padding:8px 16px}
+  .hhtoday{
+    appearance:none;cursor:pointer;font:inherit;
+    font-size:13px;font-weight:900;color:#c7d2fe;background:rgba(99,102,241,.18);
+    border:1.5px solid rgba(129,140,248,.4);border-radius:999px;padding:8px 16px;transition:.15s;
+  }
+  .hhtoday:hover{background:rgba(129,140,248,.32);color:#fff;border-color:rgba(165,180,252,.75)}
+  .hhtoday:active{transform:scale(.97)}
+  .hcal-scroll{overflow-y:auto;overflow-x:hidden;border-radius:12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a5b4fc transparent}
+  /* 줄 높이를 고정해 2줄 창에 딱 맞춘다 (배지·도장 때문에 줄마다 높이가 달라지지 않게) */
+  .hcal-scroll .hcal{grid-auto-rows:96px}
+  .hcal-scroll .hcell{min-height:0;height:100%}
+  @media (max-width:760px){ .hcal-scroll .hcal{grid-auto-rows:84px} }
+  @media (max-width:480px){ .hcal-scroll .hcal{grid-auto-rows:88px} }
+  .hcal-scroll::-webkit-scrollbar{width:9px}
+  .hcal-scroll::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:999px;border:2px solid transparent;background-clip:content-box}
+  .hcal-scroll::-webkit-scrollbar-track{background:transparent}
+  .hcal-month{font-size:11px;font-weight:900;color:#4338ca;background:#eef2ff;border:1px solid #dbe3ff;border-radius:999px;padding:3px 9px}
   .hcal-card{margin-bottom:18px}
   .hcal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .hcal-title{font-size:15px;font-weight:900;color:#1f2937;display:flex;align-items:center;gap:8px}
@@ -2154,16 +2171,19 @@
     <section class="panel" id="panel-home">
       <div class="homehero">
         <p class="hhint">달력에서 날짜를 누르면 그날 연습한 과목과 내용을 바로 볼 수 있어요.</p>
-        <div class="hhtoday" id="homeToday"></div>
+        <button class="hhtoday" id="homeTodayBtn" type="button" title="오늘 날짜로 돌아가기" aria-label="오늘 날짜로 돌아가기"></button>
       </div>
 
       <div class="card pad hcal-card">
         <div class="hcal-head">
-          <div class="hcal-title">🗓️ 2주 달력 <span id="homeCalRange"></span></div>
+          <div class="hcal-title">🗓️ 달력 <span id="homeCalRange"></span> <span class="hcal-month" id="homeCalMonth"></span></div>
           <div class="hcal-legend" id="hcalLegend"></div>
         </div>
         <div class="hcal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-        <div class="hcal" id="homeCal"></div>
+        <!-- v18j: 2주 높이만 보이는 스크롤 달력 (위로 올리면 지난 주 기록까지) -->
+        <div class="hcal-scroll" id="homeCalScroll">
+          <div class="hcal" id="homeCal"></div>
+        </div>
       </div>
 
       <div class="hsub-title">📚 과목</div>
@@ -5777,22 +5797,92 @@ function renderHomeSubjects(){
   }
   box.innerHTML = h;
 }
+let homeWeeks = [];          /* 달력에 그린 각 주의 일요일 */
+let homeRowH = 96;           /* 한 줄(1주) 높이 */
+function updateHomeCalMonth(){
+  const sc = $('#homeCalScroll'), el = $('#homeCalMonth');
+  if(!sc || !el) return;
+  if(!homeWeeks.length){ el.textContent = ''; return; }
+  /* 보이는 두 줄 중 아래 줄(가장 최근)의 주를 기준으로 월을 보여 준다 */
+  const idx = Math.max(0, Math.min(homeWeeks.length - 1, Math.round(sc.scrollTop / Math.max(1, homeRowH)) + 1));
+  const d = homeWeeks[idx];
+  const sat = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6);   /* 보이는 마지막 날(토) 기준 월 */
+  el.textContent = sat.getFullYear() + '년 ' + (sat.getMonth() + 1) + '월';
+}
+function homeRowStep(){
+  const cal = $('#homeCal');
+  if(cal && cal.children.length >= 8){
+    const a = cal.children[0].getBoundingClientRect().top;
+    const b = cal.children[7].getBoundingClientRect().top;
+    const step = Math.round(b - a);
+    if(step > 20) return step;
+  }
+  return homeRowH;
+}
+function homeCalScrollToToday(smooth){
+  const sc = $('#homeCalScroll');
+  if(!sc) return;
+  /* 전주 + 이번주(오늘이 있는 줄)가 보이도록 그 두 줄 위치로 */
+  const now = new Date();
+  const curWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()).getTime();
+  let idx = homeWeeks.length - 2;
+  for(let i = 0; i < homeWeeks.length; i++){ if(homeWeeks[i].getTime() === curWeek){ idx = i; break; } }
+  const maxTop = Math.max(0, sc.scrollHeight - sc.clientHeight);
+  const top = Math.max(0, Math.min(maxTop, (idx - 1) * homeRowStep()));
+  if(smooth && sc.scrollTo) sc.scrollTo({ top: top, behavior:'smooth' });
+  else sc.scrollTop = top;
+  updateHomeCalMonth();
+}
+function fitHomeCal(){
+  const sc = $('#homeCalScroll'), cal = $('#homeCal');
+  if(!sc || !cal) return;
+  const cells = cal.children;
+  if(!cells.length) return;
+  const gap = parseFloat(getComputedStyle(cal).rowGap) || 8;
+  const first = cells[0].getBoundingClientRect();
+  if(cells.length >= 14){
+    const second = cells[7].getBoundingClientRect();
+    homeRowH = Math.round(second.top - first.top) || Math.round(first.height + gap);
+    sc.style.height = Math.round(cells[13].getBoundingClientRect().bottom - first.top) + 'px';
+  }else{
+    homeRowH = Math.round(first.height + gap);
+    sc.style.height = Math.round(first.height) + 'px';
+  }
+}
 function renderHome(){
   const now = new Date();
-  const todayEl = $('#homeToday');
-  if(todayEl) todayEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WD_KO[now.getDay()] + ')';
+  const todayBtn = $('#homeTodayBtn');
+  if(todayBtn) todayBtn.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WD_KO[now.getDay()] + ')';
   const cal = $('#homeCal');
   if(!cal) return;
   const map = homeRecordMap();
-  const startCur = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-  const start = new Date(startCur.getFullYear(), startCur.getMonth(), startCur.getDate() - 7);
-  const end = new Date(startCur.getFullYear(), startCur.getMonth(), startCur.getDate() + 6);
+  const startCur = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());   /* 이번 주 일요일 */
+  /* 가장 오래된 학습 기록의 주 (없으면 최소 12주 전부터) */
+  let oldest = null;
+  Object.keys(map).forEach(function(k){
+    const p = String(k).split('-');
+    const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if(!oldest || d < oldest) oldest = d;
+  });
+  let start = new Date(startCur.getFullYear(), startCur.getMonth(), startCur.getDate() - 11 * 7);
+  if(oldest){
+    const os = new Date(oldest.getFullYear(), oldest.getMonth(), oldest.getDate() - oldest.getDay());
+    if(os < start) start = os;
+  }
+  /* 이번 달 말과 다음 주 중 늦은 쪽까지 */
+  const nextWeekSat = new Date(startCur.getFullYear(), startCur.getMonth(), startCur.getDate() + 13);
+  const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const lastDay = monthEnd > nextWeekSat ? monthEnd : nextWeekSat;
+  const end = new Date(lastDay.getFullYear(), lastDay.getMonth(), lastDay.getDate() + (6 - lastDay.getDay()));
+  const totalDays = Math.round((end - start) / 86400000) + 1;
   const range = $('#homeCalRange');
   if(range) range.textContent = (start.getMonth() + 1) + '.' + start.getDate() + ' ~ ' + (end.getMonth() + 1) + '.' + end.getDate();
+  homeWeeks = [];
+  for(let i = 0; i < totalDays; i += 7) homeWeeks.push(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
   const todayKey = dayKeyFromDate(now);
   const cells = [];
   let prevStamp = -1;
-  for(let i = 0; i < 14; i++){
+  for(let i = 0; i < totalDays; i++){
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
     const key = dayKeyFromDate(d);
     const recs = map[key] || [];
@@ -5819,10 +5909,23 @@ function renderHome(){
   cal.innerHTML = cells.join('');
   renderHomeLegend(map);
   renderHomeSubjects();
+  requestAnimationFrame(function(){
+    fitHomeCal();
+    homeCalScrollToToday(false);      /* 홈에 들어오면 전주+이번주(맨 아래 2줄)로 */
+    setTimeout(function(){            /* 글꼴·레이아웃이 자리 잡은 뒤 한 번 더 맞춘다 */
+      if(state.tab !== 'home') return;
+      fitHomeCal();
+      homeCalScrollToToday(false);
+    }, 90);
+  });
 }
 (function bindHome(){
   const homeBtn = $('#homeBtn');
   if(homeBtn) homeBtn.addEventListener('click', function(){ setTab('home'); });
+  const todayBtn = $('#homeTodayBtn');
+  if(todayBtn) todayBtn.addEventListener('click', function(){ homeCalScrollToToday(true); });   /* v18j: 오늘 2줄로 복귀 */
+  const sc = $('#homeCalScroll');
+  if(sc) sc.addEventListener('scroll', updateHomeCalMonth);
   const cal = $('#homeCal');
   if(cal) cal.addEventListener('click', function(e){
     const cell = e.target.closest('[data-day]');
@@ -9075,6 +9178,7 @@ function bind(){
     rzTimer = setTimeout(function(){
       if(state.tab === 'exam' && state.exam) paintAllInk();
       if(state.tab === 'practice'){ paintPracticeInk(); renderPracticeSticky(); }
+      if(state.tab === 'home'){ fitHomeCal(); homeCalScrollToToday(false); updateHomeCalMonth(); }
     }, 200);
   });
 
