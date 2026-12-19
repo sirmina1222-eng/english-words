@@ -2,9 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>YUNU' STUDY ROOM(v.26) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.27) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v27 (2026-12-19): 사용자 요청 4건 — (1) 시험 탭 채점 즉시 정답 표시 — 글씨(필기) 문제에서 '채점'을 누르면 모범 정답을 바로 보여 주고, 답안과 눈으로 비교하며 ⭕ 정답 · ❌ 오답을 고를 수 있다(채점 전에는 정답이 보이지 않는다. 답을 고치면 다시 닫힌다). (2) 모든 화면에서 확대 방지 — viewport maximum-scale=1·user-scalable=no, CSS touch-action, 핀치(멀티터치)·iOS gesture·더블탭·Ctrl+휠 확대 차단, iOS 입력칸 자동 확대 방지(16px). 펜 필기·탭 버튼·입력창은 그대로. (3) 모든 탭 우측 고정 스크롤바(.appsb) — 24px 넓이의 손가락·펜 드래그/탭 스크롤바를 화면 오른쪽에 두어 펜 필기 캔버스 때문에 스와이프 스크롤이 안 되는 화면에서도 쉽게 스크롤한다. 펜 전용(✏️) 모드에서도 동작, 팝업/모달이 열리면 배경 스크롤을 가로채지 않는다. (4) 시험 문제의 정답 유추 힌트 숨김 — '예문 빈칸' 카드의 끊어 읽기(🐢 천천히)·마디 칩·문장 전체 듣기를 채점(정답 공개) 전에는 넣지 않아 정답이 보이거나 들리지 않게 했다. 학습·정리·복습 탭의 끊어 읽기는 그대로. (5) [추가 요청] 시험 탭 '예문 빈칸' 문제의 영어 빈칸 문장 바로 아래에 정답 자리를 ______ 로 가린 한국어 해석(.prompt .sentko)을 채점 전부터 표시 — 템플릿 문장은 내장 해석(TEMPLATE_KO)을 쓰고, 예문은 정답 자리를 ______ 로 바꾼 영어 문장을 번역해 빈칸을 그대로 살리며, 번역이 없거나 빈칸이 사라지면 완성 문장 해석에서 정답의 한국어 뜻을 ______ 로 가려 쓴다. 빈칸(______)이 확인되지 않은 해석은 채점 전에 보여 주지 않는다. 채점 후 '모범 정답' 박스(영어 정답·완성 문장·한국어 해석)는 그대로. window.__vocabApp.version = 'v27'. -->
 <!-- v26 (2026-12-03): 사용자 요청 — 학습 기록 팝업을 3버튼(✍️ 학습 · 🎯 시험 · 📚 정리) 화면으로 통일.
      (1) 달력에서 기록 있는 날짜를 누르면 처음부터 내용이 펼쳐지지 않고 '✍️ 학습' · '🎯 시험' · '📚 정리' 3버튼만 보이며, 누른 버튼의 자료만 펼쳐진다(다시 누르면 접힘 · 다른 버튼을 누르면 그 자료로 전환).
      (2) 가운데 '🎯 시험'을 누르면 그날 시험 결과(점수 · 맞은/틀린 개수 · 문제별 정답/오답 · 시험에서 필기한 답안 캔버스)를 보고, 시험 기록이 없는 날은 '이 날 시험 기록이 없어요' 안내를 보여 준다.
@@ -1509,9 +1510,23 @@
   .sent .bl{letter-spacing:2px}
   .hintko{font-size:14.5px;margin-top:9px;font-weight:700}
   .hintko b{font-weight:900}
+  /* ---- v27 추가: 예문 빈칸 문제 — 영어 빈칸 문장 아래, 채점 전부터 보이는 한글 해석(정답 자리는 ______) ---- */
+  .prompt .sentko{
+    display:block;margin:9px 0 0;padding:8px 12px;border-radius:12px;max-width:760px;box-sizing:border-box;
+    background:#f3f0ff;border:1.5px solid #d8ccfb;
+    font-size:clamp(15px,1.65vw,18px);font-weight:800;line-height:1.55;letter-spacing:-.1px;
+    color:#4c1d95;word-break:keep-all;
+  }
+  .prompt .sentko .skl{
+    display:inline-block;margin-right:7px;padding:1px 8px 2px;border-radius:999px;
+    background:#7c3aed;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.3px;vertical-align:2px;
+  }
+  .prompt .sentko .blk{color:#7c3aed;font-weight:900;letter-spacing:1px}
+  .prompt .sentko.pending,.prompt .sentko.none{background:#f5f6fa;border-color:#e2e6f0;color:#94a0b8;font-weight:700}
   @media (max-width:560px){
     .sent{font-size:22px;line-height:1.5}
     .hintko{font-size:13.5px;margin-top:8px}
+    .prompt .sentko{font-size:14px;padding:7px 10px;margin-top:8px}
   }
 
   /* ---- (4) 배틀 HP 바: 두껍게 · 카드 위쪽 고정 위치 · 양쪽 균형 ---- */
@@ -2768,6 +2783,56 @@
 
   /* ⑦ 좁은 화면 — 녹음 버튼 세 개가 한 줄에 들어가도록 같은 비율로 줄인다 */
   @media (max-width:620px){ :root{ --act-w:96px; --act-h:48px; --act-gap:8px; } }
+
+  /* =========================================================
+     v27 · (1) 모든 화면 확대 방지  (2) 우측 고정 스크롤바
+            (3) 시험 정답 공개 전 힌트 숨김
+     ========================================================= */
+  html{
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+    scrollbar-width:none;-ms-overflow-style:none;
+    touch-action:pan-x pan-y;
+  }
+  html::-webkit-scrollbar, body::-webkit-scrollbar{width:0;height:0;display:none}
+  body{touch-action:pan-x pan-y}
+  button, a, label, .tab, .ibtn, .switch, .penchip, .vbtn, .mini{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .row input.txt{font-size:16px}   /* v27: iOS Safari 입력칸 포커스 자동 확대 방지(16px 미만이면 확대됨) */
+
+  /* 우측 고정 스크롤바가 들어갈 자리를 .wrap 오른쪽에 비워 둔다 */
+  .wrap{padding:0 26px 80px 18px}
+  @media (max-width:760px){ .wrap{padding:0 24px 70px 12px} }
+  .appsb{
+    position:fixed;top:0;right:0;bottom:0;width:24px;z-index:70;
+    pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    touch-action:none;
+  }
+  .appsb.on{pointer-events:auto}
+  .appsb.blocked{pointer-events:none}
+  .appsb.off{opacity:0;visibility:hidden;pointer-events:none}
+  .appsb-track{
+    position:absolute;top:10px;right:4px;bottom:10px;width:14px;border-radius:999px;
+    background:rgba(79,70,229,.12);box-shadow:inset 0 0 0 1px rgba(79,70,229,.14);
+    touch-action:none;cursor:pointer;transition:background .15s;
+  }
+  .appsb.dragging .appsb-track{background:rgba(79,70,229,.2)}
+  .appsb-thumb{
+    position:absolute;left:0;right:0;top:0;height:60px;border-radius:999px;
+    background:linear-gradient(180deg,#818cf8,#6366f1 52%,#7c3aed);
+    border:1.5px solid rgba(255,255,255,.92);
+    box-shadow:0 3px 10px rgba(79,70,229,.42), inset 0 1px 0 rgba(255,255,255,.5);
+    touch-action:none;cursor:grab;transition:background .15s, box-shadow .15s;
+    will-change:transform;
+  }
+  .appsb-thumb:before{
+    content:"";position:absolute;left:50%;top:50%;width:4px;height:18px;margin:-9px 0 0 -2px;border-radius:999px;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.95) 0 2px, rgba(255,255,255,0) 2px 5px);
+  }
+  .appsb.dragging .appsb-thumb{
+    cursor:grabbing;background:linear-gradient(180deg,#6366f1,#4f46e5 52%,#6d28d9);
+    box-shadow:0 4px 14px rgba(79,70,229,.6), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .appsb-thumb:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+  .q.nospk{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -2776,7 +2841,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.26)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.27)</span></h1>
         <p>입력 → 학습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -3369,6 +3434,13 @@
 <div class="wordpop" id="wordPop" role="dialog" aria-label="단어 스펠링·뜻 확인"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- v27: 모든 탭 우측 고정 스크롤바 — 손가락·펜으로 드래그/탭해서 스크롤 -->
+<div class="appsb" id="appScrollbar">
+  <div class="appsb-track" id="appScrollTrack" role="scrollbar" aria-label="화면 우측 스크롤바" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div class="appsb-thumb" id="appScrollThumb"></div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -3970,22 +4042,28 @@ function cleanSentKo(t){
   if(t.length < 3 || t.length > 200) return '';
   return t;
 }
+const sentKoInflight = {};   /* v27 추가: 같은 문장을 두 번 요청하지 않도록 진행 중인 번역을 공유 */
 async function translateSentence(en){
   const k = sentKey(en);
   if(!k) return '';
   const hit = cachedSentKo(k);
   if(hit) return hit;
-  try{
-    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(en) + '&langpair=en%7Cko';
-    const d = await fetchJSON(url, 7000);
-    let t = cleanSentKo(d && d.responseData && d.responseData.translatedText);
-    if(!t){
-      const ms = ((d && d.matches) || []).map(function(m){ return cleanSentKo(m && m.translation); }).filter(Boolean);
-      if(ms.length) t = ms[0];
-    }
-    if(t){ sentKoCache[k] = t; writeLS(KEY_SENTKO, sentKoCache); return t; }
-  }catch(e){ /* 폴백 */ }
-  return '';
+  if(sentKoInflight[k]) return sentKoInflight[k];
+  const job = (async function(){
+    try{
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(en) + '&langpair=en%7Cko';
+      const d = await fetchJSON(url, 7000);
+      let t = cleanSentKo(d && d.responseData && d.responseData.translatedText);
+      if(!t){
+        const ms = ((d && d.matches) || []).map(function(m){ return cleanSentKo(m && m.translation); }).filter(Boolean);
+        if(ms.length) t = ms[0];
+      }
+      if(t){ sentKoCache[k] = t; writeLS(KEY_SENTKO, sentKoCache); return t; }
+    }catch(e){ /* 폴백 */ }
+    return '';
+  })();
+  sentKoInflight[k] = job;
+  try{ return await job; } finally { delete sentKoInflight[k]; }
 }
 /* 시험 시작 시 예문 문제 해석을 미리 받아 둠 */
 function prefetchSentenceKo(){
@@ -3993,6 +4071,16 @@ function prefetchSentenceKo(){
   const list = qs.filter(function(q){ return q && q.type === 4; });
   if(!list.length) return;
   (async function(){
+    /* v27 추가: 채점 전에 보여 줄 '빈칸 한국어 해석'(정답 자리를 ______ 로 바꾼 문장)을 먼저 받아 둔다 */
+    for(let i=0;i<list.length;i++){
+      const q = list[i];
+      if(builtinSentKo(q)) continue;          // 내장 해석이 있으면 그대로
+      const bl = blankedSent(q);
+      if(!String(bl).trim()) continue;
+      if(cachedSentKo(bl) && cachedSentKo(bl).indexOf('______') !== -1) continue;
+      await translateSentence(bl);
+    }
+    /* 채점 후 '모범 정답' 박스에 보여 줄 완성 문장 해석 */
     for(let i=0;i<list.length;i++){
       const full = sentFull(list[i]);
       if(!full) continue;
@@ -5906,6 +5994,8 @@ function setTab(tab){
   if(typeof GameAudio !== 'undefined') GameAudio.syncBgm();
   saveState();
   window.scrollTo({ top:0, behavior:'smooth' });
+  /* v27: 탭이 바뀌면 우측 스크롤바 길이·위치를 새 화면에 맞춘다 */
+  if(window.__appScrollbar){ window.__appScrollbar.sync(); setTimeout(window.__appScrollbar.sync, 80); setTimeout(window.__appScrollbar.sync, 380); }
 }
 
 /* =========================================================
@@ -7816,7 +7906,22 @@ const TEMPLATE_KO = {
   'She looked {blank} after the long trip.': '그녀는 긴 여행 뒤에 ______ 보였어요.',
   'She explained the plan {blank}.': '그녀는 그 계획을 ______ 설명했어요.',
   'He finished the work {blank}.': '그는 그 일을 ______ 끝냈어요.',
-  'They answered {blank} during the game.': '그들은 경기 중에 ______ 대답했어요.'
+  'They answered {blank} during the game.': '그들은 경기 중에 ______ 대답했어요.',
+  /* v27 추가: TEMPLATES 의 나머지 템플릿까지 모두 채워 오프라인에서도 채점 전 한글 해석이 항상 보이게 */
+  'It was a very {blank} day for our team.': '그것은 우리 팀에게 아주 ______한 날이었어요.',
+  'The story was really {blank}.': '그 이야기는 정말 ______했어요.',
+  'My cat is hiding {blank} the table.': '우리 고양이는 탁자 ______ 숨어 있어요.',
+  'The little ball rolled {blank} the sofa.': '작은 공이 소파 ______ 굴러갔어요.',
+  'I like apples {blank} bananas.': '나는 사과 ______ 바나나를 좋아해요.',
+  'It was raining, {blank} we stayed inside.': '비가 와서 ______ 우리는 안에 머물렀어요.',
+  'Please give the book to {blank}.': '그 책을 ______ 주세요.',
+  '{blank} is my best friend.': '______은(는) 나의 가장 친한 친구예요.',
+  'I can see {blank} birds in the tree.': '나는 나무에서 ______ 새들을 볼 수 있어요.',
+  'Please give me {blank} water.': '저에게 물을 ______ 주세요.',
+  '{blank}, my name is Min.': '______, 제 이름은 민이에요.',
+  '{blank}! That was a great game.': '______! 정말 멋진 경기였어요.',
+  'I have {blank} pencils in my bag.': '내 가방에 연필이 ______개 있어요.',
+  'She read {blank} books last week.': '그녀는 지난주에 책을 ______권 읽었어요.'
 };
 function sentFull(q){
   const form = (q && (q.form || q.word)) || '';
@@ -7855,6 +7960,110 @@ function fillSentenceKo(root){
     });
   });
 }
+/* ---------- v27 추가: 채점 전 한글 해석(정답 자리는 ______) ----------
+   사용자 요청: "문장 같은 경우 영어로 나오고 읽은 다음에 빈칸을 쓰는 경우 한글로 해석이 영어 밑에 나와서
+   한글로는 어떤 의미인지 알고 영어 정답을 작성할 수 있게 해줘."
+   · 템플릿 문장 : TEMPLATE_KO 내장 해석에 이미 ______ 가 들어 있다.
+   · 예문 문장   : 정답 자리를 ______ 로 바꾼 영어 문장을 번역한다(번역기가 ______ 를 그대로 살린다).
+   · 번역이 없거나 번역문에서 ______ 가 사라지면: 완성 문장 해석에서 정답의 한국어 뜻을 ______ 로 가린다.
+   · 빈칸(______)이 확인된 해석만 보여 준다 — 정답의 뜻이 그대로 드러난 해석은 채점 전에 절대 넣지 않는다. */
+function blankedSent(q){
+  return String((q && q.before) || '') + '______' + String((q && q.after) || '');
+}
+/* 정답의 한국어 뜻(q.ko)에서 가려낼 어간 후보 — '행복한'→'행복', '달리다'→'달리', '빠르게'→'빠르' */
+function koMaskStems(ko){
+  const out = [];
+  const add = function(s){
+    s = String(s || '').replace(/^[\s~～]+|[\s~～]+$/g, '');
+    if(s.length < 2) return;
+    if(out.indexOf(s) === -1) out.push(s);
+  };
+  String(ko || '').split(/[,/;·|]/).forEach(function(part){
+    part = String(part).replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[~～]/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!part) return;
+    add(part);
+    const ws = part.split(' ');
+    const head = ws.slice(0, -1).join(' ');
+    const last = ws[ws.length - 1];
+    const withHead = function(v){ return (head ? head + ' ' : '') + v; };
+    if(/하다$/.test(last) && last.length > 2){ add(withHead(last.slice(0, -1))); add(withHead(last.slice(0, -2))); }
+    if(/[가-힣]다$/.test(last) && last.length > 1) add(withHead(last.slice(0, -1)));
+    const m = last.match(/^(.{2,}?)(에서|에게|한|운|른|은|는|을|를|의|가|게|히|이|로|에)$/);
+    if(m) add(withHead(m[1]));
+  });
+  out.sort(function(a, b){ return b.length - a.length; });
+  return out;
+}
+function maskSentKo(ko, q){
+  let t = String(ko || '');
+  if(!t) return '';
+  koMaskStems(q && q.ko).forEach(function(s){
+    if(t.indexOf(s) === -1) return;
+    t = t.replace(new RegExp(escapeRe(s), 'g'), '______');
+  });
+  return t;
+}
+/* 즉시 보여 줄 수 있는 해석(내장·캐시) — 없으면 '' */
+function preSentKoNow(q){
+  if(!q || q.type !== 4) return '';
+  const built = builtinSentKo(q);
+  if(built) return built;
+  const bl = cachedSentKo(blankedSent(q));
+  if(bl && bl.indexOf('______') !== -1) return bl;
+  const full = cachedSentKo(sentFull(q));
+  if(full){
+    const masked = maskSentKo(full, q);
+    if(masked.indexOf('______') !== -1) return masked;
+  }
+  return '';
+}
+/* 번역 요청까지 해서 해석 얻기 — 빈칸(______)이 확인되지 않으면 '' */
+async function resolvePreSentKo(q){
+  if(!q || q.type !== 4) return '';
+  const built = builtinSentKo(q);
+  if(built) return built;
+  const bl = blankedSent(q);
+  let ko = cachedSentKo(bl);
+  if(ko && ko.indexOf('______') !== -1) return ko;
+  ko = await translateSentence(bl);
+  if(ko && ko.indexOf('______') !== -1) return ko;
+  let full = cachedSentKo(sentFull(q));
+  if(!full) full = await translateSentence(sentFull(q));
+  const masked = maskSentKo(full, q);
+  return masked.indexOf('______') !== -1 ? masked : '';
+}
+function escapeBlankMarks(ko){
+  return esc(ko).replace(/_{3,}/g, '<span class="blk">______</span>');
+}
+function preSentKoHTML(q){
+  const ko = preSentKoNow(q);
+  if(ko) return '<p class="sentko" data-sentko="' + esc(blankedSent(q)) + '"><span class="skl">한글 해석</span>' + escapeBlankMarks(ko) + '</p>';
+  return '<p class="sentko pending" data-sentko="' + esc(blankedSent(q)) + '">한글 해석을 불러오는 중…</p>';
+}
+function fillPreSentKo(root){
+  if(!root || !root.querySelectorAll || !state.exam) return;
+  const nodes = root.querySelectorAll('.prompt .sentko.pending');
+  if(!nodes.length) return;
+  nodes.forEach(function(el){
+    const card = el.closest ? el.closest('.q') : null;
+    const i = card ? Number(card.dataset.i) : -1;
+    const q = state.exam.questions && state.exam.questions[i];
+    if(!q || el.dataset.loading === '1') return;
+    el.dataset.loading = '1';
+    resolvePreSentKo(q).then(function(ko){
+      delete el.dataset.loading;
+      if(!el.isConnected) return;
+      if(ko){
+        el.classList.remove('pending', 'none');
+        el.innerHTML = '<span class="skl">한글 해석</span>' + escapeBlankMarks(ko);
+      } else {
+        el.classList.remove('pending');
+        el.classList.add('none');
+        el.textContent = '한글 해석을 불러오지 못했어요.';
+      }
+    });
+  });
+}
 function hasInk(q){ return !!(q.strokes && q.strokes.some(function(st){ return st && st.length; })); }
 
 function questionPromptHTML(q){
@@ -7875,6 +8084,7 @@ function questionPromptHTML(q){
     return '<div class="letters">' + boxes + '</div><span class="hintko">뜻 · ' + esc(q.ko) + '</span>';
   }
   return '<p class="sent">' + esc(q.before) + '<span class="bl">______</span>' + esc(q.after) + '</p>' +
+         preSentKoHTML(q) +   /* v27 추가: 영어 빈칸 문장 바로 아래, 정답 자리를 ______ 로 가린 한글 해석(채점 전부터) */
          '<span class="hintko">뜻 · ' + esc(q.ko) + '</span>';
 }
 
@@ -8015,7 +8225,7 @@ function inkChanged(i){
   if(!q) return;
   q.empty = false;
   if(q.ok !== null && !q.locked) q.ok = null;
-  if(!q.locked) q.saved = false;          /* v18b: 답을 고치면 저장 상태 해제 */
+  if(!q.locked){ q.saved = false; q.showReveal = false; q.showConfirm = false; }   /* v27: 채점 전에 답을 고치면 정답·판정 버튼을 다시 닫는다 */
   updateQuestionUI(i);
   updateScorePill();
   updateSubmitMsg();
@@ -8260,6 +8470,30 @@ function playRecording(i){
   }catch(e){ toast('녹음을 재생하지 못했어요.'); }
 }
 
+/* v27: 시험 카드의 스피커(문장 듣기·끊어 읽기) — 정답 공개(showReveal) 전에는 정답을 알려 주는 스피커와 끊어 읽기를 만들지 않는다 */
+function examSpeakerHTML(q){
+  if(!q) return '';
+  const rev = q.showReveal ? '1' : '0';
+  if(q.type === 4){
+    const sentText = sentFull(q);
+    if(!String(sentText).trim()){
+      return '<button class="spk" type="button" data-rev="' + rev + '" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>';
+    }
+    if(!q.showReveal) return '';   /* v27: 채점 전에는 문장 전체 듣기·🐢 끊어 읽기를 숨긴다(정답이 그대로 들리고 보이므로) */
+    return '<div class="spkcol" data-rev="' + rev + '">' +
+      '<button class="spk sent" type="button" data-say-sentence="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 문장 듣기" title="문장 전체 듣기">🔊</button>' +
+      '<button class="spk chunk" type="button" data-say-chunks="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 더 천천히 끊어 읽기" title="더 천천히 끊어 읽기"><span class="ci">🐢</span><span class="clb">천천히</span></button>' +
+    '</div>';
+  }
+  return '<button class="spk" type="button" data-rev="' + rev + '" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>';
+}
+function examPromptHTML(q, i){
+  let h = questionPromptHTML(q);
+  /* v27: 마디 칩(끊어 읽기 문장)은 정답이 그대로 적히므로 정답 공개 전에는 넣지 않는다 */
+  if(q.type === 4 && q.showReveal) h += '<div class="chunkbar" data-chunkbar="' + i + '"></div>';
+  return h;
+}
+
 function renderExam(){
   const ex = state.exam;
   const list = $('#qlist');
@@ -8282,23 +8516,17 @@ function renderExam(){
     if(!q.mode) q.mode = 'ink';
     const typing = q.mode === 'type';
     const cls = q.ok === true ? ' correct' : (q.ok === false ? ' wrong' : '');
-    // v15: '예문 빈칸'(4번) 문제의 스피커는 정답이 채워진 문장 전체를 읽는다
-    const sentText = q.type === 4 ? sentFull(q) : '';
-    const spkBtn = (q.type === 4 && String(sentText).trim())
-      ? '<div class="spkcol">' +
-          '<button class="spk sent" type="button" data-say-sentence="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 문장 듣기" title="문장 전체 듣기">🔊</button>' +
-          '<button class="spk chunk" type="button" data-say-chunks="' + esc(sentText) + '" aria-label="' + esc(sentText) + ' 더 천천히 끊어 읽기" title="더 천천히 끊어 읽기"><span class="ci">🐢</span><span class="clb">천천히</span></button>' +
-        '</div>'
-      : '<button class="spk" type="button" data-say="' + esc(q.word) + '" aria-label="' + esc(q.word) + ' 발음 듣기" title="발음 듣기">🔊</button>';
-    return '<article class="q' + cls + '" data-i="' + i + '">' +
+    /* v27: 스피커·끊어 읽기·문제 힌트는 정답 공개 여부에 맞춰 examSpeakerHTML·examPromptHTML 이 만든다 */
+    const spkBtn = examSpeakerHTML(q);
+    const hideSpk = !spkBtn;
+    return '<article class="q' + cls + (hideSpk ? ' nospk' : '') + (q.showReveal ? ' revealed' : '') + '" data-i="' + i + '">' +
       spkBtn +
       '<div class="qbody">' +
         '<div class="qtop"><span class="qno">' + (i+1) + '</span>' +
           '<span class="badge ' + meta.cls + '">' + meta.label + '</span>' +
           '<span class="ask">' + meta.ask + '</span>' +
         '</div>' +
-        '<div class="prompt">' + questionPromptHTML(q) +
-          (q.type === 4 ? '<div class="chunkbar" data-chunkbar="' + i + '"></div>' : '') + '</div>' +
+        '<div class="prompt" data-rev="' + (q.showReveal ? '1' : '0') + '">' + examPromptHTML(q, i) + '</div>' +
         '<div class="ansrow' + (typing ? ' typing' : '') + '">' +
           '<div class="inkwrap">' +
             '<canvas class="ink ' + kind + '" data-i="' + i + '" data-kind="' + kind + '" aria-label="' + (i+1) + '번 답 쓰는 칸"></canvas>' +
@@ -8318,6 +8546,7 @@ function renderExam(){
   }).join('');
   paintAllInk();
   fillSentenceKo(list);
+  fillPreSentKo(list);   /* v27 추가: 채점 전 한글 해석(빈칸) 채우기 */
   updateScorePill();
   updateSubmitMsg();
 }
@@ -8330,12 +8559,30 @@ function updateQuestionUI(i){
   if(!card) return;
   card.classList.toggle('correct', q.ok === true);
   card.classList.toggle('wrong', q.ok === false);
+  card.classList.toggle('revealed', !!q.showReveal);
+  /* v27: 정답 공개(showReveal) 상태에 맞춰 스피커·끊어 읽기·문제 힌트를 갱신한다(채점 전에는 정답 힌트 없음) */
+  if(q.type !== 5){
+    const head = card.querySelector(':scope > .spk, :scope > .spkcol');
+    const wantHead = examSpeakerHTML(q);
+    const revFlag = q.showReveal ? '1' : '0';
+    if(wantHead && (!head || head.dataset.rev !== revFlag)){
+      if(head) head.outerHTML = wantHead;
+      else card.insertAdjacentHTML('afterbegin', wantHead);
+    } else if(!wantHead && head){ head.remove(); }
+    card.classList.toggle('nospk', !wantHead);
+    const prompt = card.querySelector('.prompt');
+    if(prompt && prompt.dataset.rev !== revFlag){
+      prompt.innerHTML = examPromptHTML(q, i);
+      prompt.dataset.rev = revFlag;
+    }
+  }
   const col = card.querySelector('.markcol');
   if(col) col.innerHTML = markHTML(q, i);
   const rrow = card.querySelector('.revealrow');
   if(rrow) rrow.innerHTML = (q.type === 4 && q.showReveal) ? revealSentenceHTML(q)
     : ((q.type === 5 && q.showReveal) ? recPronounceHTML(q) : '');
   fillSentenceKo(card);
+  fillPreSentKo(card);   /* v27 추가: 다시 그려진 문제 영역의 한글 해석(빈칸) 채우기 */
 }
 
 function updateScorePill(){
@@ -8597,11 +8844,16 @@ function submitExam(){
       return;
     }
     if(q.mode === 'type'){
-      q.ok = gradeQuestion(q, i);
-      applyStat(q, q.ok);
-      q.empty = !String(q.user || '').trim();
-      q.showReveal = true;   // v15: 제출 후 오답도 모범 정답 표시
-      q.showConfirm = false;
+      /* v27: 타이핑 답안도 채점을 누르면 모범 정답을 바로 보여 주고, 답안과 비교하며 정답/오답을 고른다 */
+      if(!String(q.user || '').trim()){
+        q.ok = false; q.empty = true;
+        q.showReveal = true; q.showConfirm = false;
+      } else {
+        q.empty = false;
+        q.showReveal = true;
+        q.showConfirm = true;
+        if(q.ok === null && firstPending === -1) firstPending = i;
+      }
     } else if(!hasInk(q)){
       q.ok = false; q.empty = true;
       q.showReveal = true; q.showConfirm = false;
@@ -10987,6 +11239,11 @@ function saySentenceChunks(text, btn){
   if(!chunks.length) return;
   const card = btn && btn.closest ? btn.closest('.q') : null;
   const qIdx = card ? card.getAttribute('data-i') : null;
+  /* v27: 시험 문제 카드에서는 정답 공개(채점) 전에 끊어 읽기 문장을 만들지 않는다 */
+  if(card && qIdx != null && state.exam && state.exam.questions[Number(qIdx)]){
+    const qq = state.exam.questions[Number(qIdx)];
+    if(qq.type === 4 && !qq.showReveal) return;
+  }
   /* 정리·시험 카드가 다시 그려져도 마디 칩이 살아나도록 매번 지금 DOM 에서 찾는다 */
   const barNow = function(){
     const b = (qIdx != null)
@@ -11424,7 +11681,7 @@ function bind(){
     q.user = e.target.value;
     q.empty = false;
     if(q.ok !== null && !q.locked) q.ok = null;
-    if(!q.locked) q.saved = false;          /* v18b: 답을 고치면 저장 상태 해제 */
+    if(!q.locked){ q.saved = false; q.showReveal = false; q.showConfirm = false; }   /* v27: 답을 고치면 정답·판정 버튼을 다시 닫는다 */
     updateQuestionUI(i);
     updateScorePill();
     updateSubmitMsg();
@@ -11508,7 +11765,7 @@ function bind(){
       if(q.locked) return;
       if(q.strokes && q.strokes.length) q.strokes.pop();
       if(cv) paintCanvas(cv, q);
-      if(!q.locked){ q.ok = null; q.saved = false; }
+      if(!q.locked){ q.ok = null; q.saved = false; q.showReveal = false; q.showConfirm = false; }
       updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
     } else if(act === 'clear'){
       if(q.locked) return;
@@ -11522,6 +11779,7 @@ function bind(){
       q.mode = (q.mode === 'type') ? 'ink' : 'type';
       q.ok = null;
       q.saved = false;
+      q.showReveal = false; q.showConfirm = false; q.empty = false;   /* v27: 모드 변경 시 정답·판정 닫기 */
       renderExam();
       saveState();
     } else if(act === 'grade'){
@@ -11538,28 +11796,18 @@ function bind(){
       }
       const prev = q.ok;
       if(q.mode === 'type'){
-        q.ok = gradeQuestion(q, i);
-        applyStat(q, q.ok);
-        q.empty = !String(q.user || '').trim();
-        q.showReveal = true;   // v15: 오답 자동 채점이어도 모범 정답 표시
-        q.showConfirm = false;
-        updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
-        if(q.ok === true){
-          if(prev !== true){
-            examCombo += 1;
-            triggerCorrectFx(i, examCombo);
-          } else {
-            updateBattle('correct');
-            GameAudio.playWebSfx();
-            GameAudio.playCorrectSfx(examCombo || 1);
-          }
-          if(state.exam && state.exam.questions.every(function(it){ return it.ok === true; })){
-            state.exam.allCorrect = true; saveState();
-            confetti(); GameAudio.playFanfareSfx();
-          }
-        } else {
+        /* v27: 타이핑 답안도 채점을 누르면 모범 정답을 바로 보여 주고 ⭕ 정답 · ❌ 오답을 고르게 한다 */
+        if(!String(q.user || '').trim()){
+          q.ok = false; q.empty = true; q.showReveal = true; q.showConfirm = false;
+          applyStat(q, false);
+          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
           examCombo = 0; wrongHits += 1; updateComboPill();
           triggerWrongFx(i); updateBattle('wrong');
+        } else {
+          q.empty = false; q.ok = null;
+          q.showReveal = true; q.showConfirm = true;
+          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
+          toast('모범 정답과 답안을 비교한 뒤 ⭕ 정답 · ❌ 오답을 눌러 주세요.');
         }
       } else {
         if(!hasInk(q)){
@@ -11569,9 +11817,10 @@ function bind(){
           examCombo = 0; wrongHits += 1; updateComboPill();
           triggerWrongFx(i); updateBattle('wrong');
         } else {
-          q.empty = false; q.showReveal = (q.ok === true); q.showConfirm = true;
+          /* v27: 채점을 누르면 모범 정답을 즉시 보여 주고, 답안과 비교하며 ⭕ 정답 · ❌ 오답을 고른다 */
+          q.empty = false; q.showReveal = true; q.showConfirm = true;
           updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
-          toast('확인 후 정답·오답을 눌러 주세요. 정답·오답 모두 모범 답안이 열려요!');
+          toast('모범 정답과 답안을 비교한 뒤 ⭕ 정답 · ❌ 오답을 눌러 주세요.');
         }
       }
     }
@@ -13995,6 +14244,173 @@ const VILLAIN_HIT = ['Nooo!', 'Ouch! That hurts!', 'Ugh, you got me!', 'Argh! No
 
 
 /* =========================================================
+   v27 · 확대 방지 — 핀치 줌 · 더블탭 줌 · Ctrl+휠/단축키 확대
+   · 단일 손가락 스크롤·펜 필기·버튼 탭·입력창 키보드는 건드리지 않는다.
+   ========================================================= */
+let zoomGuardOn = false;
+function initZoomGuard(){
+  if(zoomGuardOn) return;
+  zoomGuardOn = true;
+  const block = function(e){ try{ e.preventDefault(); }catch(err){} };
+  /* iOS Safari 전용 제스처 이벤트 */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(n){
+    document.addEventListener(n, block, { passive:false });
+  });
+  /* 두 손가락 이상(핀치)만 막는다 — 한 손가락 스크롤은 그대로 */
+  document.addEventListener('touchstart', function(e){
+    if(e.touches && e.touches.length > 1) block(e);
+  }, { passive:false });
+  document.addEventListener('touchmove', function(e){
+    if(e.touches && e.touches.length > 1) block(e);
+  }, { passive:false });
+  /* 더블탭 줌 — 같은 자리를 짧은 간격에 두 번 탭(버튼·입력칸이 아닌 곳)만 막는다(빠른 버튼 연타는 살린다) */
+  let lastEnd = 0, lastX = 0, lastY = 0;
+  document.addEventListener('touchend', function(e){
+    if(e.touches && e.touches.length){ lastEnd = 0; return; }
+    const t = (e.changedTouches && e.changedTouches[0]) || null;
+    const now = Date.now();
+    const x = t ? t.clientX : 0, y = t ? t.clientY : 0;
+    const near = lastEnd && (now - lastEnd < 320) && Math.abs(x - lastX) < 34 && Math.abs(y - lastY) < 34;
+    const ui = e.target && e.target.closest ? e.target.closest('button, a, input, textarea, select, label, [role="button"], [tabindex]') : null;
+    if(near && !ui) block(e);
+    lastEnd = now; lastX = x; lastY = y;
+  }, { passive:false });
+  /* PC 트랙패드 핀치(ctrl+휠) · 더블클릭 · 브라우저 확대 단축키 */
+  document.addEventListener('wheel', function(e){ if(e.ctrlKey) block(e); }, { passive:false });
+  document.addEventListener('dblclick', function(e){
+    if(e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    block(e);
+  }, { passive:false });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].indexOf(e.key) !== -1) block(e);
+  }, { passive:false });
+}
+
+/* =========================================================
+   v27 · 우측 고정 스크롤바 — 모든 탭에서 손가락·펜으로 스크롤
+   · window 스크롤과 동기화(썸 위치·길이). 캔버스(pener-only) 위에서도 잡힌다.
+   · 팝업/모달(.overlay.on, #wordPop.on)이 열려 있으면 배경 스크롤을 가로채지 않는다.
+   ========================================================= */
+let sbInited = false;
+function initAppScrollbar(){
+  if(sbInited) return;
+  const bar = document.getElementById('appScrollbar');
+  const track = document.getElementById('appScrollTrack');
+  const thumb = document.getElementById('appScrollThumb');
+  if(!bar || !track || !thumb) return;
+  sbInited = true;
+  let raf = 0, dragging = false, dragPid = null, grabDy = 0, dragThumbH = 56;
+  function modalOpen(){ return !!document.querySelector('.overlay.on, #wordPop.on'); }
+  function docScrollHeight(){
+    const doc = document.documentElement, body = document.body;
+    return Math.max(doc.scrollHeight, body ? body.scrollHeight : 0);
+  }
+  function viewportH(){ return window.innerHeight || document.documentElement.clientHeight || 1; }
+  function scrollMax(){ return Math.max(0, docScrollHeight() - viewportH()); }
+  function scrollTopNow(){ return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function paint(){
+    const max = scrollMax();
+    const trackH = track.clientHeight;
+    bar.classList.toggle('blocked', modalOpen());
+    if(max < 12 || trackH < 40){
+      bar.classList.remove('on');
+      bar.classList.add('off');
+      return;
+    }
+    bar.classList.remove('off');
+    bar.classList.add('on');
+    const sh = docScrollHeight(), ih = viewportH();
+    const h = Math.max(56, Math.min(Math.round(trackH * ih / sh), Math.round(trackH * 0.72)));
+    dragThumbH = h;
+    const top = Math.round(Math.min(1, Math.max(0, scrollTopNow() / max)) * (trackH - h));
+    thumb.style.height = h + 'px';
+    thumb.style.transform = 'translateY(' + top + 'px)';
+    const pct = Math.round(Math.min(1, Math.max(0, scrollTopNow() / max)) * 100);
+    track.setAttribute('aria-valuenow', String(pct));
+  }
+  function sync(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; paint(); });
+  }
+  function scrollFromPointer(clientY){
+    const max = scrollMax();
+    if(max <= 0) return;
+    const r = track.getBoundingClientRect();
+    const th = (dragThumbH && dragging) ? dragThumbH : (thumb.getBoundingClientRect().height || 56);
+    const span = Math.max(0, r.height - th);
+    const top = Math.max(0, Math.min(span, clientY - grabDy - r.top));
+    const ratio = span > 0 ? top / span : 0;
+    window.scrollTo(0, Math.round(ratio * max));
+    paint();
+  }
+  function onDown(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(modalOpen() || bar.classList.contains('off')) return;
+    const r = track.getBoundingClientRect();
+    const th = thumb.getBoundingClientRect().height || 56;
+    dragThumbH = th;
+    const max = scrollMax();
+    const curTop = r.top + (max > 0 ? (scrollTopNow() / max) * Math.max(0, r.height - th) : 0);
+    const onThumb = e.clientY >= curTop - 4 && e.clientY <= curTop + th + 4;
+    grabDy = onThumb ? (e.clientY - curTop) : (th / 2);
+    dragging = true; dragPid = e.pointerId;
+    e.preventDefault();
+    try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+    bar.classList.add('dragging');
+    scrollFromPointer(e.clientY);
+  }
+  function onMove(e){
+    if(!dragging || e.pointerId !== dragPid) return;
+    e.preventDefault();
+    scrollFromPointer(e.clientY);
+  }
+  function onUp(e){
+    if(e && e.pointerId !== undefined && dragPid !== null && e.pointerId !== dragPid) return;
+    if(!dragging) return;
+    dragging = false; dragPid = null;
+    bar.classList.remove('dragging');
+    try{ if(e && e.pointerId !== undefined) bar.releasePointerCapture(e.pointerId); }catch(err){}
+  }
+  bar.addEventListener('pointerdown', onDown, { passive:false });
+  bar.addEventListener('pointermove', onMove, { passive:false });
+  bar.addEventListener('pointerup', onUp);
+  bar.addEventListener('pointercancel', onUp);
+  bar.addEventListener('lostpointercapture', onUp);
+  track.addEventListener('keydown', function(e){
+    const step = Math.round(viewportH() * 0.8);
+    let y = null;
+    if(e.key === 'ArrowDown') y = scrollTopNow() + 80;
+    else if(e.key === 'ArrowUp') y = scrollTopNow() - 80;
+    else if(e.key === 'PageDown' || e.key === ' ') y = scrollTopNow() + step;
+    else if(e.key === 'PageUp') y = scrollTopNow() - step;
+    else if(e.key === 'Home') y = 0;
+    else if(e.key === 'End') y = scrollMax();
+    if(y !== null){ e.preventDefault(); window.scrollTo(0, Math.max(0, Math.min(scrollMax(), y))); paint(); }
+  });
+  window.addEventListener('scroll', sync, { passive:true });
+  window.addEventListener('resize', sync);
+  window.addEventListener('orientationchange', function(){ setTimeout(sync, 150); });
+  window.addEventListener('load', sync);
+  if(typeof ResizeObserver !== 'undefined'){
+    try{
+      const ro = new ResizeObserver(sync);
+      ro.observe(document.body);
+      const wrap = document.querySelector('.wrap');
+      if(wrap) ro.observe(wrap);
+    }catch(err){}
+  }
+  ['#overlay', '#heroOverlay', '#setsOverlay', '#recordsOverlay', '#wordPop'].forEach(function(sel){
+    const el = document.querySelector(sel);
+    if(el && typeof MutationObserver !== 'undefined'){
+      try{ new MutationObserver(sync).observe(el, { attributes:true, attributeFilter:['class', 'style'] }); }catch(err){}
+    }
+  });
+  setTimeout(sync, 60);
+  setTimeout(sync, 400);
+  window.__appScrollbar = { sync: sync, paint: paint };
+}
+
+/* =========================================================
    12. 초기화
    ========================================================= */
 let inited = false;
@@ -14034,6 +14450,8 @@ function init(){
   if(bgmBtn){ bgmBtn.checked = bgmEnabled; $('#bgmSwitch').classList.toggle('on', bgmEnabled); }
 
   bind();
+  try{ initAppScrollbar(); }catch(e){}
+  try{ initZoomGuard(); }catch(e){}
   renderRows();
   renderRecentBar();
   updateRandomExamBtn();
@@ -14062,7 +14480,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v26',
+  version: 'v27',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
@@ -14090,6 +14508,11 @@ window.__vocabApp = {
   saySentence: saySentence,
   sentenceSpeechText: sentenceSpeechText,
   sentFull: sentFull,
+  /* v27 추가: 채점 전 한글 해석(빈칸) 테스트 훅 */
+  blankedSent: blankedSent,
+  preSentKo: preSentKoNow,
+  maskSentKo: maskSentKo,
+  resolvePreSentKo: function(q){ return resolvePreSentKo(q); },
   timePenalty: timePenalty,
   goblinLaugh: function(){ GameAudio.playGoblinLaugh(); },
   renderPractice: renderPractice,
