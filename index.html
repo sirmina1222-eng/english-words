@@ -9,7 +9,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>YUNU' STUDY ROOM(v.28) · 윤우 영어 학습 &amp; 시험</title>
+<title>YUNU' STUDY ROOM(v.29) · 윤우 영어 학습 &amp; 시험</title>
+<!-- v29 (2026-12-24): 감사 결과 수정 2건 — (1) 저장 유실 방지: 시험 채점 판정(⭕ 정답 / ❌ 오답)·시험 제출(submitExam)을 누르면 바로 saveStateNow()로 저장하고, pagehide와 visibilitychange(hidden)에서도 saveStateNow()로 대기 중인 저장을 즉시 기록해 채점 직후 150ms 안에 새로고침·종료해도 마지막 판정이 남는다. 입력·편집의 150ms 디바운스 saveState()는 그대로. (2) 짧은 가로 화면(높이 1000px 이하 · 폭 761px 이상)에서 홈 달력 칸·여백·학습 시작 버튼을 컴팩트하게 줄여 1280×800·1024×800에서 헤더·한 달 달력·🚀 학습 시작! 버튼 전체가 스크롤 없이 한 화면에 들어온다(6줄 달도 포함, 휴대폰·세로 태블릿은 기존 그대로). window.__vocabApp.version = 'v29'. -->
 <!-- v27 (2026-12-19): 사용자 요청 4건 — (1) 시험 탭 채점 즉시 정답 표시 — 글씨(필기) 문제에서 '채점'을 누르면 모범 정답을 바로 보여 주고, 답안과 눈으로 비교하며 ⭕ 정답 · ❌ 오답을 고를 수 있다(채점 전에는 정답이 보이지 않는다. 답을 고치면 다시 닫힌다). (2) 모든 화면에서 확대 방지 — viewport maximum-scale=1·user-scalable=no, CSS touch-action, 핀치(멀티터치)·iOS gesture·더블탭·Ctrl+휠 확대 차단, iOS 입력칸 자동 확대 방지(16px). 펜 필기·탭 버튼·입력창은 그대로. (3) 모든 탭 우측 고정 스크롤바(.appsb) — 24px 넓이의 손가락·펜 드래그/탭 스크롤바를 화면 오른쪽에 두어 펜 필기 캔버스 때문에 스와이프 스크롤이 안 되는 화면에서도 쉽게 스크롤한다. 펜 전용(✏️) 모드에서도 동작, 팝업/모달이 열리면 배경 스크롤을 가로채지 않는다. (4) 시험 문제의 정답 유추 힌트 숨김 — '예문 빈칸' 카드의 끊어 읽기(🐢 천천히)·마디 칩·문장 전체 듣기를 채점(정답 공개) 전에는 넣지 않아 정답이 보이거나 들리지 않게 했다. 학습·정리·복습 탭의 끊어 읽기는 그대로. (5) [추가 요청] 시험 탭 '예문 빈칸' 문제의 영어 빈칸 문장 바로 아래에 정답 자리를 ______ 로 가린 한국어 해석(.prompt .sentko)을 채점 전부터 표시 — 템플릿 문장은 내장 해석(TEMPLATE_KO)을 쓰고, 예문은 정답 자리를 ______ 로 바꾼 영어 문장을 번역해 빈칸을 그대로 살리며, 번역이 없거나 빈칸이 사라지면 완성 문장 해석에서 정답의 한국어 뜻을 ______ 로 가려 쓴다. 빈칸(______)이 확인되지 않은 해석은 채점 전에 보여 주지 않는다. 채점 후 '모범 정답' 박스(영어 정답·완성 문장·한국어 해석)는 그대로. window.__vocabApp.version = 'v27'. -->
 <!-- v28 (2026-12-19): 사용자 요청 반영 — (1) 📁 예전 단어 불러오기: 단어별 체크박스(22px, 단어 글자 클릭도 토글)·세트별 '전체 선택/선택 해제'·체크 없으면 세트 전체 불러오기·체크 시 '불러오기 (N개)'로 선택 단어만·하단 '선택한 N개 불러오기'(여러 세트 중복 제거). (2) 우측 고정 스크롤바(.appsb) 굵게: 터치 44px·트랙/썸 28px(모바일 36px/20px), 그립 눈금 확대, 스크롤바가 보이면 body.has-app-scrollbar 로 .wrap 오른쪽 여백 확대(52px/모바일 44px). (3) 예문 품질 가드: dictionaryapi·wiktionary 예문을 품사별(examplesByPos)로 보관, inferPosFromKo·WORD_POS 기반 품사 일치 필터, 구어체/속어(wanna·gonna 등)와 문맥-품사 가드, 완성 문장 한글 해석에 사용자 뜻(q.ko) 어간이 없으면 다음 후보 검사 후 안전한 내장 템플릿(TEMPLATES+TEMPLATE_KO)으로 교체(crow 동사 예문→까마귀, right angle→직각 같은 불일치 차단). WORD_EX(curated) 우선, crow/right 내장 예문 추가. (4) 채점 직후 '모범 정답과 답안을 비교한 뒤 ⭕ 정답 · ❌ 오답을 눌러 주세요' 안내 토스트 제거. (5) 저장(💾)한 답안만 채점 가능 — 미저장 채점 버튼 disabled(흐림·점선), 답안을 고치면 다시 미저장·비활성. (6) 학습 카드 헤더를 한 줄로(boat /bəʊt/ [명사] 배) · 품사 배지는 한글만(명사·동사…). (7) 정리·복습 탭에서 '같은 어근의 파생어' 섹션·기록 팝업 파생어 목록 제거, 정리 카드 '강세·발음 포인트' 박스 제거. 정리 탭 실생활 대화를 품사별 다중 템플릿(단어 순서 라운드로빈)으로 다양화 + boat·float·goal·bowl·row·crow·right 대화 보강(쉼표 뜻은 첫 대표 뜻만 사용). (8) 복습 탭 하단 [다시 시험]—[학습 완료]—[초기화] 3버튼: 학습 완료 → 오늘 기록(학습·시험·정리·복습 필기) 저장 후 달력 홈으로. (9) 홈 달력 한 달 전체 보기(◀ ▶ 달 이동·이번 달 도장 수 배지·오늘 버튼) + 새 '학습 시작!' 3D 그라데이션 버튼. 기존 localStorage 키·id·함수 전부 유지. window.__vocabApp.version = 'v28'. -->
 <!-- v26 (2026-12-03): 사용자 요청 — 학습 기록 팝업을 3버튼(✍️ 학습 · 🎯 시험 · 📚 정리) 화면으로 통일.
@@ -2955,6 +2956,27 @@
     .subj.simple.startbig .sname{font-size:23px}
     .subj.simple.startbig .ssub{font-size:11.5px}
   }
+  /* =========================================================
+     v29 · 짧은 가로 화면(1280×800 · 1024×800 등)에서도
+           헤더 · 한 달 달력 · '🚀 학습 시작!' 버튼이 한 화면에
+           스크롤 없이 들어오도록 홈 달력과 버튼을 컴팩트하게
+     ========================================================= */
+  @media (min-width: 761px) and (max-height: 1000px){
+    .top{padding:12px 0 8px}
+    .homehero{margin:2px 0 10px}
+    .card.pad.hcal-card{padding:14px 18px 14px}
+    .hcal-card{margin-bottom:12px}
+    .hcal-head{margin-bottom:8px}
+    .hcal-week{margin-bottom:4px}
+    .hcal-week span{padding:2px 0}
+    .hcal-scroll .hcal{gap:6px}
+    .hcal-scroll .hcell{min-height:60px;padding:5px 8px 4px;gap:3px}
+    .hcell .stamp{right:3px;bottom:2px}
+    .subj.simple.startbig{min-height:96px;padding:10px 24px 12px;gap:2px}
+    .subj.simple.startbig .sicon{font-size:30px}
+    .subj.simple.startbig .sname{font-size:24px}
+    .subj.simple.startbig .ssub{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -2963,7 +2985,7 @@
     <div class="brand">
       <div class="logo">📚</div>
       <div>
-        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.28)</span></h1>
+        <h1>YUNU' STUDY ROOM<span class="verbadge" id="verBadge" title="지금 화면에 열린 파일 버전">(v.29)</span></h1>
         <p>입력 → 학습 → 시험 → 정리 → 복습, 5분이면 끝</p>
       </div>
     </div>
@@ -9364,7 +9386,7 @@ function submitExam(){
   const total = ex.questions.length;
   const ok = ex.questions.filter(function(q){ return q.ok === true; }).length;
   ex.allCorrect = (ok === total);
-  saveState();
+  saveStateNow();   /* v29: 시험 제출·채점 결과는 바로 저장 */
 
   for(let i=0;i<total;i++) updateQuestionUI(i);
   updateScorePill();
@@ -12215,13 +12237,13 @@ function bind(){
       updateQuestionUI(i);
       updateScorePill();
       updateSubmitMsg();
-      saveState();
+      saveStateNow();   /* v29: 채점 판정은 디바운스를 기다리지 않고 바로 저장한다 */
       if(q.ok === true && prev !== true){
         examCombo += 1;
         triggerCorrectFx(i, examCombo);
         const ex = state.exam;
         if(ex && ex.questions.every(function(it){ return it.ok === true; })){
-          ex.allCorrect = true; saveState();
+          ex.allCorrect = true; saveStateNow();
           confetti();
           GameAudio.playFanfareSfx();
         }
@@ -12283,7 +12305,7 @@ function bind(){
         if(!String(q.user || '').trim()){
           q.ok = false; q.empty = true; q.showReveal = true; q.showConfirm = false;
           applyStat(q, false);
-          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
+          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveStateNow();   /* v29: 빈 답안 자동 오답도 바로 저장 */
           examCombo = 0; wrongHits += 1; updateComboPill();
           triggerWrongFx(i); updateBattle('wrong');
         } else {
@@ -12296,7 +12318,7 @@ function bind(){
         if(!hasInk(q)){
           q.ok = false; q.empty = true; q.showReveal = true; q.showConfirm = false;   // v15: 미입력 오답도 해설 표시
           applyStat(q, false);
-          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveState();
+          updateQuestionUI(i); updateScorePill(); updateSubmitMsg(); saveStateNow();   /* v29: 빈 답안 자동 오답도 바로 저장 */
           examCombo = 0; wrongHits += 1; updateComboPill();
           triggerWrongFx(i); updateBattle('wrong');
         } else {
@@ -12325,12 +12347,14 @@ function bind(){
     if(state.tab === 'exam' && bgmEnabled) GameAudio.syncBgm();
   });
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ try{ captureCurrentSet(); }catch(e){} }
+    if(document.hidden){ try{ captureCurrentSet(); }catch(e){}; try{ saveStateNow(); }catch(e){} }   /* v29: 탭이 가려져도 대기 중인 판정을 즉시 저장 */
     if(document.hidden) stopExamClock();
     else if(state.tab === 'exam') startExamClock();
     GameAudio.syncBgm();
   });
   window.addEventListener('beforeunload', function(){ try{ captureCurrentSet(); }catch(e){} });
+  /* v29: 새로고침·앱 종료·뒤로가기로 페이지가 떠날 때 디바운스(150ms)에 대기 중인 상태를 바로 저장 */
+  window.addEventListener('pagehide', function(){ try{ saveStateNow(); }catch(e){} });
 
   /* v18k: 활동 감지 — 4선 노트 필기 / 발음·대화 듣기 / 녹음 */
   document.addEventListener('pointerdown', function(e){
@@ -15130,7 +15154,7 @@ if(document.readyState === 'interactive' || document.readyState === 'complete') 
 
 // 테스트/디버그용 (앱 동작에는 영향 없음)
 window.__vocabApp = {
-  version: 'v28',
+  version: 'v29',
   getState: function(){ return state; },
   getPrep: function(){ return prepCache; },
   startExam: startExam,
